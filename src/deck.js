@@ -1,5 +1,5 @@
 /* Turns every lesson into a slide deck in three parts:
-   1. Understand it: one idea at a time in everyday words, then the technical term (from EZ).
+   1. Understand it: one idea at a time, explained simply with the exam wording built in (from EZ).
    2. Exam details: the fuller tables and the wording the exam wants.
    3. Finish: In short, Check yourself, and the real exam questions on the topic.
    Nothing here asks the reader to open anything else. */
@@ -23,13 +23,9 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function ezCard(c) {
-    var o = '<div class="ez-c"><h3>' + c.n + (c.a ? '<small>also called ' + c.a + '</small>' : '') + '</h3>';
-    o += '<div class="ez-r p"><b>In everyday words</b><p>' + c.p + '</p></div>';
-    o += '<div class="ez-r t"><b>The technical meaning</b><p>' + c.t + '</p></div>';
-    if (c.u) o += '<div class="ez-r u"><b>' + (c.ul || 'Use it when') + '</b><p>' + c.u + '</p></div>';
-    if (c.e) o += '<div class="ez-r e"><b>Example</b><p>' + c.e + '</p></div>';
-    return o + '</div>';
+  function ezCard(c, title, only) {
+    var same = only && c.n === title && !c.a;
+    return '<div class="ez-c">' + (same ? '' : '<h3>' + c.n + (c.a ? '<small>also called ' + c.a + '</small>' : '') + '</h3>') + '<div class="ez-x">' + c.x + '</div></div>';
   }
 
   [].slice.call(document.querySelectorAll('article.page')).forEach(function (p) {
@@ -38,7 +34,7 @@
     (window.EZ && EZ[p.id] || []).forEach(function (z) {
       var s = el('article', 'slide ez');
       if (z.lead) s.appendChild(el('p', 'sl-lead', z.lead));
-      s.appendChild(el('div', 'ez-g n' + z.cards.length, z.cards.map(ezCard).join('')));
+      s.appendChild(el('div', 'ez-g n' + z.cards.length, z.cards.map(function (c) { return ezCard(c, z.t, z.cards.length === 1); }).join('')));
       slides.push({ title: z.t, node: s, part: 'Understand it' });
     });
     (window.CMP && CMP[p.id] || []).forEach(function (c) {
@@ -60,7 +56,7 @@
 
     var hasEz = slides.some(function (s) { return s.part === 'Understand it'; }), hasCmp = slides.some(function (s) { return s.part === 'Compare'; });
     var deck = el('section', 'deck'), top = el('div', 'dk-top');
-    top.appendChild(el('div', 'dk-read', '<b>Start here</b><span>' + (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.') + '</span><em>' + (hasEz ? (hasCmp ? 'Part 1 explains every idea in everyday words. Part 2 compares them side by side. Part 3 has the exam details.' : 'Part 1 explains every idea in everyday words, so you can understand it first. Part 2 has the exam details.') : 'Everything you need is on this page.') + ' You do not need your lecture slides.</em>'));
+    top.appendChild(el('div', 'dk-read', '<b>Start here</b><span>' + (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.') + '</span><em>' + (hasEz ? (hasCmp ? 'Part 1 explains every idea simply. Part 2 compares them side by side. Part 3 has the exam details.' : 'Part 1 explains every idea simply, so you can understand it first. Part 2 has the exam details.') : 'Everything you need is on this page.') + ' You do not need your lecture slides.</em>'));
     var steps = el('ol', 'dk-steps'), last = '';
     slides.forEach(function (s, i) {
       if (s.part !== last && hasEz) { steps.appendChild(el('li', 'dk-sep', esc(s.part))); last = s.part; }

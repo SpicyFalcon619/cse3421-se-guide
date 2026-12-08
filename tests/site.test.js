@@ -52,7 +52,7 @@ var EZ = vm.runInContext('EZ', ctx), nz = 0;
 Object.keys(EZ).forEach(function (pid) {
   EZ[pid].forEach(function (z, i) {
     ok(z.t && z.cards && z.cards.length >= 1 && z.cards.length <= 5, pid + ' slide ' + (i + 1) + ' has 1 to 5 cards');
-    z.cards.forEach(function (c) { nz++; ok(c.n && c.p && c.t, pid + ' card "' + c.n + '" has a name, everyday words and the technical meaning'); ok(c.p.length < 330, pid + ' card "' + c.n + '" keeps the everyday words short (' + c.p.length + ')'); });
+    z.cards.forEach(function (c) { nz++; ok(c.n && c.x, pid + ' card "' + c.n + '" has a name and an explanation'); ok(c.x.length > 40 && c.x.length < 760, pid + ' card "' + c.n + '" explanation is a sensible length (' + (c.x || '').length + ')'); });
   });
 });
 console.log(nz + ' plain-language cards checked');

@@ -1,6 +1,6 @@
 # CSE 3421 Software Engineering: midterm guide
 
-**A step-by-step study guide for the CSE 3421 midterm at United International University. Every idea is explained in everyday words first, then the technical term, then the exam details. It has the real questions from eleven past midterms with answers, side-by-side comparisons, and simulators you can practise in.**
+**A step-by-step study guide for the CSE 3421 midterm at United International University. Every idea is explained simply, with the exam wording built in, before the exam details. It has the real questions from eleven past midterms with answers, side-by-side comparisons, and simulators you can practise in.**
 
 ### [Open the guide: spicyfalcon619.github.io/cse3421-se-guide](https://spicyfalcon619.github.io/cse3421-se-guide/)
 
@@ -29,12 +29,12 @@ It needs nothing else: no lecture slides, no sign-up, no install. Open the link 
 
 All the slides of a topic are visible by default, so you can scroll through them or jump with the numbered buttons. A switch at the top shows one slide at a time instead (Previous and Next, or the arrow keys), and the choice is remembered. Each topic has four parts:
 
-1. **Understand it**: one idea per card. *In everyday words*, then *the technical meaning*, then *use it when*, then an example. This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
+1. **Understand it**: one idea per card, explained simply the way a teacher would say it, with the exam terms, when to use it and an example woven in. This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
 2. **Compare**: side-by-side tables that make things easy to judge: all seven process models, all six API styles, every attack, merge types, revert against reset, push against pull, verification against validation, and more.
 3. **Exam details**: the fuller tables and the wording the exam wants.
 4. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
 
-![A topic: ideas in everyday words first](docs/screenshots/understand.png)
+![A topic: each idea explained simply](docs/screenshots/understand.png)
 
 ![Side-by-side comparison of all seven process models](docs/screenshots/compare.png)
 
@@ -91,7 +91,7 @@ Pushing to `main` runs the workflow: all tests, the build, then deploy to GitHub
 src/shell.html          page frame and navigation
 src/pages/*.html        the lessons (each beat becomes a slide)
 src/deck.js             turns lessons into slide decks
-src/data-ez.js          the plain-language cards: every concept in everyday words and technical terms
+src/data-ez.js          the plain-language explanation cards: every concept explained simply
 src/data-cmp.js         the side-by-side comparison tables
 src/data-papers.js      every question of the eleven papers, pointing at its answer
 src/widgets-*.js        the simulators and the question and comparison browsers

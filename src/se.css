@@ -369,3 +369,9 @@
 .deck.all .dk-steps button.on i { background: var(--tint); color: var(--muted); }
 .deck.all .dk-steps button.seen i { background: var(--tint); color: var(--muted); }
 .deck.all .dk-nav { display: none; }
+
+/* Plain explanations: a short, natural paragraph per idea, no labelled boxes */
+.ez-c { gap: 8px; }
+.ez-x { font-size: 1.06rem; line-height: 1.65; }
+.ez-x b { color: var(--ink); }
+.ez-x code { font-size: .88em; }
