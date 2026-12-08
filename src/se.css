@@ -359,3 +359,13 @@
 .cmp-blk { margin: 0 0 30px; }
 .cmp-blk h3 { margin: 0 0 10px; font: 400 1.35rem var(--display); }
 .slide.cmpslide .scroll { margin-top: 4px; }
+
+/* All slides visible by default: each slide is its own card; the numbered buttons jump to a slide */
+.deck.all .dk-steps { display: flex; }
+.deck.all .dk-read { background: var(--Sbg); border-left-color: var(--S); }
+.deck.all .dk-stage { border: 0; box-shadow: none; background: none; display: flex; flex-direction: column; gap: 20px; }
+.deck.all .slide { display: block; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-1); animation: none; scroll-margin-top: 80px; }
+.deck.all .dk-steps button.on { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.deck.all .dk-steps button.on i { background: var(--tint); color: var(--muted); }
+.deck.all .dk-steps button.seen i { background: var(--tint); color: var(--muted); }
+.deck.all .dk-nav { display: none; }

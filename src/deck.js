@@ -16,6 +16,10 @@
     waterfall: 'waterfall', agile: 'agile', xp: 'xp', scrum: 'scrum', kanban: 'kanban', spiral: 'spiral', choose: 'models', requirements: 'req', docs: 'docs',
     'git-concepts': 'git-theory', 'git-branch': 'git-theory', 'git-exam': 'git', 'sec-basics': 'principles', 'sec-attacks': 'attacks', 'refactor-why': 'refactor-theory', 'refactor-catalog': 'refactor-code'
   };
+  /* Every slide is visible by default. The reader can switch to one at a time, and the choice is remembered. */
+  var decks = [], MODE_KEY = 'cse3421-deck-mode';
+  function wantAll() { try { return localStorage.getItem(MODE_KEY) !== 'one'; } catch (e) { return true; } }
+  function setAll(on) { try { localStorage.setItem(MODE_KEY, on ? 'all' : 'one'); } catch (e) { } decks.forEach(function (f) { f(on); }); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -85,22 +89,29 @@
       if (cur === nodes.length - 1 && nx) nextB.innerHTML = 'Next topic: ' + nx.querySelector('b').textContent + ' &#8594;'; else nextB.innerHTML = 'Next &#8594;';
       if (scroll) { var r = deck.getBoundingClientRect(); if (r.top < 70 || r.top > 300) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' }); }
     }
+    function apply(on) {
+      deck.classList.toggle('all', on);
+      allBtn.textContent = on ? 'Show one slide at a time' : 'Show all slides on one page';
+      deck.querySelector('.dk-read span').textContent = on ? 'All the slides are shown below. Scroll down, or jump with the numbered buttons.' : (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.');
+    }
+    decks.push(apply);
+    function jump(i) { var r = nodes[i].getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' }); }
     deck.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !deck.contains(b)) return;
-      if (b.dataset.i !== undefined && b.closest('.dk-steps')) show(+b.dataset.i, true);
+      if (b.dataset.i !== undefined && b.closest('.dk-steps')) { if (deck.classList.contains('all')) jump(+b.dataset.i); else show(+b.dataset.i, true); }
       else if (b.dataset.d === 'prev') show(cur - 1, true);
       else if (b.dataset.d === 'next') { if (cur === nodes.length - 1 && nx) { location.hash = nx.getAttribute('href'); } else show(cur + 1, true); }
       else if (b.dataset.d === 'all') {
-        var on = deck.classList.toggle('all'); b.textContent = on ? 'Back to one slide at a time' : 'Show all slides on one page';
-        deck.querySelector('.dk-read span').textContent = on ? 'Showing all ' + nodes.length + ' slides on one page. Scroll down through them.' : (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.');
+        setAll(!deck.classList.contains('all'));
         var r = deck.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' });
       }
     });
     document.addEventListener('keydown', function (e) {
-      if (p.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (p.hidden || deck.classList.contains('all') || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
       if (e.key === 'ArrowRight' && cur < nodes.length - 1) { show(cur + 1, true); } else if (e.key === 'ArrowLeft' && cur > 0) { show(cur - 1, true); }
     });
     show(0);
+    apply(wantAll());
   });
 })();

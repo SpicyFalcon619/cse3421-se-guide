@@ -6,7 +6,7 @@ Live site: https://spicyfalcon619.github.io/cse3421-se-guide/
 
 ## How it works
 
-Every topic is a short **slide deck**, and the guide is fully self-contained: you do not need the lecture slides. Each deck has four parts:
+Every topic is a short **slide deck**, and the guide is fully self-contained: you do not need the lecture slides. All the slides of a topic are visible by default, so you can scroll through them or jump with the numbered buttons. A switch at the top of each topic shows one slide at a time instead (Previous and Next, or the arrow keys), and the choice is remembered. Each deck has four parts:
 
 1. **Understand it**: one idea per card, in everyday words first, then the technical meaning, when to use it, and an example (for every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique).
 2. **Compare**: side-by-side tables that make the things easy to judge (all seven models, all six API styles, every attack, merge types, revert against reset, push against pull, verification against validation, and more: 43 tables).
