@@ -106,6 +106,7 @@ Progress ticks, the theme and your refactoring drafts are stored in your own bro
 
 ## Related
 
-- [CSE 3811 Artificial Intelligence guide](https://spicyfalcon619.github.io/cse3811-ai-guide/), the same kind of guide for the AI midterm.
+- [CSE 3811 Artificial Intelligence guide](https://spicyfalcon619.github.io/cse3811-ai-guide/): search, CSP and games with visualisers and solved midterms.
+- [CSE 3313 Computer Architecture guide](https://spicyfalcon619.github.io/cse3313-ca-guide/): MIPS, performance and arithmetic, with runnable listings.
 
 Made by [Ahmad Maruf Hossain](https://github.com/SpicyFalcon619), CSE, United International University.
