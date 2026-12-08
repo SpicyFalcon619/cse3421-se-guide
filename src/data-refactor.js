@@ -1,6 +1,8 @@
 /* Refactoring lab data: the real code from the past papers, what it needs, and a model refactoring.
-   The papers' official rubric (Summer 2025): rename all variables (2), encapsulate fields with access modifiers (1), substitute an algorithm (1). */
-var RF_TECH = ['Rename', 'Encapsulate Field', 'Extract Method', 'Substitute Algorithm', 'Extract Superclass', 'Pull Up Method', 'Split Temporary Variable', 'Remove Assignments to Parameter', 'Replace Magic Number with Constant', 'Replace Temp with Query', 'Introduce Explaining Variable', 'Extract Class', 'Move Method', 'Hide Delegate', 'Remove Middle Man', 'Inline Method'];
+   Your syllabus (the lecturer's list): Extract Method, Inline Method, Introduce Explaining Variable,
+   Replace Method with Method Object, and Extract Class. Every model answer below uses only those.
+   Two questions (out: true) need techniques that are not in the syllabus and are kept only for completeness. */
+var RF_TECH = ['Extract Method', 'Inline Method', 'Introduce Explaining Variable', 'Replace Method with Method Object', 'Extract Class'];
 
 var REFACTOR = [
   { id: 'r262', src: 'Summer 2026 Q5b', marks: 4, code:
@@ -19,30 +21,28 @@ var REFACTOR = [
         // SMS operation
     }
 }`,
-  needs: [['Rename', 'Y, A and X say nothing: OrderProcessor, processOrder, total.'], ['Extract Method', 'One method calculates the total, saves to a database and sends an SMS: split into calculateTotal, saveOrder, sendConfirmationSms.'], ['Replace Magic Number with Constant', '5000 and 0.90 are unexplained: DISCOUNT_THRESHOLD and DISCOUNT_FACTOR.']],
+  needs: [['Extract Method', 'One method calculates the total, saves to a database and sends an SMS. Each job becomes its own method: calculateTotal, saveOrder, sendConfirmationSms.'], ['Introduce Explaining Variable', 'The condition X > 5000 hides its meaning: name it isLargeOrder.']],
   model:
 `public class OrderProcessor {
-    private static final double DISCOUNT_THRESHOLD = 5000;
-    private static final double DISCOUNT_FACTOR = 0.90;
-
     public void processOrder(double price, int quantity) {
         double total = calculateTotal(price, quantity);
         System.out.println("Order Total: " + total);
         if (total > 0) {
-            saveOrder(total);
+            saveOrder();
         }
         sendConfirmationSms();
     }
 
     private double calculateTotal(double price, int quantity) {
         double total = price * quantity;
-        if (total > DISCOUNT_THRESHOLD) {
-            total = total * DISCOUNT_FACTOR;
+        boolean isLargeOrder = total > 5000;
+        if (isLargeOrder) {
+            total = total * 0.90;
         }
         return total;
     }
 
-    private void saveOrder(double total) {
+    private void saveOrder() {
         System.out.println("Saving order to database...");
         // database operation
     }
@@ -51,7 +51,7 @@ var REFACTOR = [
         System.out.println("Sending confirmation SMS...");
         // SMS operation
     }
-}`, note: 'Behaviour is the same: same output in the same order. Each new method has one job, so each can be changed or tested alone.' },
+}`, note: 'Same output in the same order. Each new method has one job, so each can be changed or tested alone. The names Y, A and X were also replaced by names that say what they do.' },
 
   { id: 'r261', src: 'Spring 2026 Q5b', marks: 4, code:
 `public class A {
@@ -73,7 +73,7 @@ var REFACTOR = [
         System.out.println("Fibonacci sum: " + s);
     }
 }`,
-  needs: [['Rename', 'A, X, f, a, b, s, t: MathReport, printReport, result, current, next, sum.'], ['Extract Method', 'The comments “factorial” and “fibonacci sum” mark two jobs in one method: factorial(n) and fibonacciSum(n).']],
+  needs: [['Extract Method', 'The comments “factorial” and “fibonacci sum” mark two jobs in one method. Each comment becomes a method name: factorial(n) and fibonacciSum(n).']],
   model:
 `public class MathReport {
     public void printReport(int n) {
@@ -99,7 +99,7 @@ var REFACTOR = [
         }
         return sum;
     }
-}`, note: 'A comment that names a block of code is the clue for Extract Method: the comment becomes the method name.' },
+}`, note: 'A comment that names a block of code is the clue for Extract Method: the comment becomes the method name, and the comment itself is no longer needed.' },
 
   { id: 'r253', src: 'Fall 2025 Q5b', marks: 4, code:
 `public class A {
@@ -127,7 +127,7 @@ public class B {
         System.out.println("Result of division: " + c);
     }
 }`,
-  needs: [['Rename', 'A, B, x, y, z, a, b, c: PrimeSumCalculator, limit, sum, Division, dividend, divisor, quotient.'], ['Encapsulate Field', 'Package-private fields x, a, b: make them private.'], ['Extract Method', 'The constructor does the work of two jobs: sumOfPrimes() and isPrime(number).'], ['Substitute Algorithm', 'Counting every divisor to find a prime is slow; test divisors only up to the square root and stop at the first one.']],
+  needs: [['Extract Method', 'The constructor of A does two jobs: summing and testing for a prime. Extract sumOfPrimes() and isPrime(number). In B, extract the division into quotient().'], ['Introduce Explaining Variable', 'z == 2 means “has exactly two divisors”, which means prime: name it isPrime.']],
   model:
 `public class PrimeSumCalculator {
     private int limit;
@@ -141,19 +141,21 @@ public class B {
         int sum = 0;
         for (int candidate = 2; candidate <= limit; candidate++) {
             if (isPrime(candidate)) {
-                sum += candidate;
+                sum = sum + candidate;
             }
         }
         return sum;
     }
 
     private boolean isPrime(int number) {
-        for (int divisor = 2; divisor * divisor <= number; divisor++) {
+        int divisorCount = 0;
+        for (int divisor = 1; divisor <= number; divisor++) {
             if (number % divisor == 0) {
-                return false;
+                divisorCount++;
             }
         }
-        return true;
+        boolean hasExactlyTwoDivisors = divisorCount == 2;
+        return hasExactlyTwoDivisors;
     }
 }
 
@@ -170,7 +172,7 @@ public class Division {
     private int quotient() {
         return dividend / divisor;
     }
-}`, note: 'Same answers as before for every input. The prime test now stops early, which is the algorithm substitution the rubric rewards.' },
+}`, note: 'The prime test keeps the original idea (count the divisors) so the behaviour is certainly the same; it only has a name now.' },
 
   { id: 'r252', src: 'Summer 2025 Q5b', marks: 4, code:
 `public class X {
@@ -205,7 +207,7 @@ public class Y {
         System.out.println("Total number of matches: " + n);
     }
 }`,
-  needs: [['Rename', 'X, Y, x, y, z, k, n, m: Sport, name, playerCount, Tournament, teamCount, matches, printMatchCount (2 marks in the rubric).'], ['Encapsulate Field', 'All four fields are package-private: make them private (1 mark).'], ['Substitute Algorithm', 'The double loop counts every pair twice; the number of matches is simply k(k-1)/2 (1 mark).'], ['Extract Method', 'The size messages can move into printTeamSize().']],
+  needs: [['Extract Method', 'In X, the three size messages become printTeamSize(). In Y, the nested loops that count become countMatches(), so m() only prints.'], ['Introduce Explaining Variable', 'i == j is “the team plays itself”: name it isSameTeam.']],
   model:
 `public class Sport {
     private String name;
@@ -236,10 +238,21 @@ public class Tournament {
     }
 
     public void printMatchCount() {
-        int matches = teamCount * (teamCount - 1) / 2;
-        System.out.println("Total number of matches: " + matches);
+        System.out.println("Total number of matches: " + countMatches());
     }
-}`, note: 'Check the algorithm: the loops give n = 1 + k(k-1), and (1 + k(k-1)) / 2 in integer division equals k(k-1)/2 because k(k-1) is always even. The three if statements are kept as they were, so the output is identical.' },
+
+    private int countMatches() {
+        int pairs = 1;
+        for (int first = 1; first <= teamCount; first++) {
+            for (int second = 1; second <= teamCount; second++) {
+                boolean isSameTeam = first == second;
+                if (isSameTeam) pairs = pairs + 0;
+                else pairs = pairs + 1;
+            }
+        }
+        return pairs / 2;
+    }
+}`, note: 'Everything printed is identical. The official rubric for this paper also rewarded renaming every variable, making fields private and replacing the double loop with k*(k-1)/2; the first two are done here, and the loop shortcut is a Substitute Algorithm, which is outside your syllabus.' },
 
   { id: 'r251', src: 'Spring 2025 Q5b', marks: 4, code:
 `public class A {
@@ -260,7 +273,7 @@ public class B {
         x = x/4;
         return x;}
 }`,
-  needs: [['Rename', 'A, B, a, b, p1, x: Student, name, cgpa, GradeAverage, grades, average, sum.'], ['Encapsulate Field', 'Package-private fields a, b: make private.'], ['Extract Method', 'The grade messages move into printGrade().'], ['Split Temporary Variable', 'x is first a sum and then an average: use sum and average.'], ['Substitute Algorithm', 'Adding four array items by hand becomes a loop over the array.']],
+  needs: [['Extract Method', 'The three grade messages become printGrade().'], ['Introduce Explaining Variable', 'In B, the sum of the four grades gets the name sum, and the division gets the name average, instead of one variable x used twice.']],
   model:
 `public class Student {
     private String name;
@@ -284,13 +297,11 @@ public class GradeAverage {
     private double[] grades = new double[4];
 
     public double average() {
-        double sum = 0;
-        for (double grade : grades) {
-            sum += grade;
-        }
-        return sum / grades.length;
+        double sum = grades[0] + grades[1] + grades[2] + grades[3];
+        double average = sum / 4;
+        return average;
     }
-}`, note: 'The original is not valid Java: an array size cannot appear in a declaration, and a double cannot be assigned to an int without a cast. The model fixes both, and also keeps the average as a double instead of cutting it to an int.' },
+}`, note: 'The original is not valid Java: an array size cannot appear in a declaration, and a double cannot be assigned to an int without a cast. The model fixes both and keeps the average as a double.' },
 
   { id: 'r243', src: 'Fall 2024 Q5b', marks: 4, code:
 `public class A {
@@ -341,21 +352,19 @@ public class C {
         else System.out.println("Moderate");
     }
 }`,
-  needs: [['Extract Superclass', 'A, B and C share fields a and b and the same three methods: create Movie.'], ['Pull Up Method', 'f3 is identical in all three, and f2 does the same thing: move them up into Movie.'], ['Substitute Algorithm', 'The for and while loops add b, a times: return quantity * price.'], ['Rename', 'a, b, f1, f2, f3, star: title, price, printDetails, totalPrice, printRating, stars.'], ['Encapsulate Field', 'Make title and price private.']],
+  needs: [['Extract Class', 'A, B and C repeat the same fields and the same three methods; only the genre word differs. Move them into one new class, MovieInfo, and let each genre class hold one and delegate.']],
   model:
-`public abstract class Movie {
+`public class MovieInfo {
     private String title;
     private double price;
 
-    protected Movie(String title, double price) {
+    public MovieInfo(String title, double price) {
         this.title = title;
         this.price = price;
     }
 
-    protected abstract String genre();
-
-    public void printDetails() {
-        System.out.print(genre() + " - ");
+    public void printDetails(String genre) {
+        System.out.print(genre + " - ");
         System.out.println("Name: " + title + ", Price: " + price);
     }
 
@@ -369,22 +378,34 @@ public class C {
     }
 }
 
-public class ComedyMovie extends Movie {
-    public ComedyMovie(String title, double price) { super(title, price); }
-    protected String genre() { return "Comedy"; }
+public class ComedyMovie {
+    private MovieInfo info;
+
+    public ComedyMovie(String title, double price) { info = new MovieInfo(title, price); }
+    public void printDetails() { info.printDetails("Comedy"); }
+    public double totalPrice(int quantity) { return info.totalPrice(quantity); }
+    public void printRating(int stars) { info.printRating(stars); }
 }
 
-public class HorrorMovie extends Movie {
-    public HorrorMovie(String title, double price) { super(title, price); }
-    protected String genre() { return "Horror"; }
+public class HorrorMovie {
+    private MovieInfo info;
+
+    public HorrorMovie(String title, double price) { info = new MovieInfo(title, price); }
+    public void printDetails() { info.printDetails("Horror"); }
+    public double totalPrice(int quantity) { return info.totalPrice(quantity); }
+    public void printRating(int stars) { info.printRating(stars); }
 }
 
-public class ScienceFictionMovie extends Movie {
-    public ScienceFictionMovie(String title, double price) { super(title, price); }
-    protected String genre() { return "Science Fiction"; }
-}`, note: 'Only the genre differs, so only the genre stays in the subclasses. In class C the original kept the running total in an int, which silently cut the cents off; the single pulled-up method fixes that, so say so if asked.' },
+public class ScienceFictionMovie {
+    private MovieInfo info;
 
-  { id: 'r242', src: 'Summer 2024 Q5a', marks: 6, code:
+    public ScienceFictionMovie(String title, double price) { info = new MovieInfo(title, price); }
+    public void printDetails() { info.printDetails("Science Fiction"); }
+    public double totalPrice(int quantity) { return info.totalPrice(quantity); }
+    public void printRating(int stars) { info.printRating(stars); }
+}`, note: 'The duplicated code now exists once. Where the three f2 methods differed (a multiplication, a for loop and a while loop that all compute the same thing), the model keeps the multiplication. In class C the original kept the total in an int, which silently cut the cents off; say so if you notice it.' },
+
+  { id: 'r242', src: 'Summer 2024 Q5', marks: 6, code:
 `class Food {
     String a;
     int b;
@@ -429,41 +450,58 @@ class Burger {
         }
     }
 }`,
-  needs: [['Extract Superclass', 'Burger repeats everything in Food and adds one field: Burger extends Food.'], ['Pull Up Method', 'f1 is identical, so it lives once in Food.'], ['Substitute Algorithm', 'The loop adds a, b times: quantity * price.'], ['Rename', 'a, b, c, f1, temp: name, price, meatType, totalPrice.'], ['Encapsulate Field', 'Make the fields private.']],
+  needs: [['Extract Class', 'Food and Burger repeat the name, the price and the total-price method. Move them into a new class MenuItem; Food and Burger each hold one and delegate. Burger keeps only its own meatType.'], ['Extract Method', 'The text “Name: ..., Price: ...” is built the same way twice: make it MenuItem.describe().']],
   model:
-`public class Food {
+`public class MenuItem {
     private String name;
     private int price;
 
-    public Food(String name, int price) {
+    public MenuItem(String name, int price) {
         this.name = name;
         this.price = price;
     }
 
-    public void printDetails() {
-        System.out.println("Name: " + name + ", Price: " + price);
+    public String describe() {
+        return "Name: " + name + ", Price: " + price;
     }
 
     public int totalPrice(int quantity) {
         if (quantity < 0) return 0;
-        return quantity * price;
+        int total = 0;
+        for (int i = 0; i < price; i++) {
+            total += quantity;
+        }
+        return total;
     }
 }
 
-public class Burger extends Food {
+public class Food {
+    private MenuItem item;
+
+    public Food(String name, int price) {
+        item = new MenuItem(name, price);
+        System.out.println(item.describe());
+    }
+
+    public int totalPrice(int quantity) {
+        return item.totalPrice(quantity);
+    }
+}
+
+public class Burger {
+    private MenuItem item;
     private String meatType;
 
     public Burger(String name, int price, String meatType) {
-        super(name, price);
+        item = new MenuItem(name, price);
         this.meatType = meatType;
+        System.out.println(item.describe() + "Meat Type: " + meatType);
     }
 
-    @Override
-    public void printDetails() {
-        super.printDetails();
-        System.out.println("Meat Type: " + meatType);
+    public int totalPrice(int quantity) {
+        return item.totalPrice(quantity);
     }
-}`, note: 'One honest change: constructors that print make a subclass print twice, so the printing moves into printDetails(), which the caller invokes after creating the object. Say that in the exam if you make the same choice.' },
+}`, note: 'Identical output. The loop in totalPrice simply multiplies price by quantity; replacing it with quantity * price is a Substitute Algorithm, which is outside your syllabus, so the model leaves it.' },
 
   { id: 'r241', src: 'Spring 2024 Q5b', marks: 4, code:
 `class c1{
@@ -502,7 +540,7 @@ class c2
         return fact;
     }
 }`,
-  needs: [['Rename', 'c1, c2, a, b, ans, f1, fact: Calculator, first, second, power, Factorial.'], ['Encapsulate Field', 'a, b and ans are public: make them private (and ans disappears).'], ['Replace Temp with Query', 'ans is reused for five different results: drop the field and compute each value where it is printed.'], ['Extract Method', 'The constructor prints five results: move them into printResults().']],
+  needs: [['Extract Method', 'The constructor of c1 prints five results as well as storing two numbers: move the printing into printResults().'], ['Extract Class', 'c1 also holds an unrelated job, raising a to the power b. A separate class Power makes each class do one thing.']],
   model:
 `public class Calculator {
     private int first;
@@ -521,11 +559,13 @@ class c2
         System.out.println("Product = " + (first * second));
         System.out.println("Quotient = " + (first / second));
     }
+}
 
-    public int power() {
+public class Power {
+    public int raise(int base, int exponent) {
         int result = 1;
-        for (int i = 1; i <= second; i++) {
-            result *= first;
+        for (int i = 1; i <= exponent; i++) {
+            result = result * base;
         }
         return result;
     }
@@ -539,9 +579,9 @@ public class Factorial {
         }
         return result;
     }
-}`, note: 'The fields ans and fact were really local variables: results should not be stored in the object. As before, printing moves out of the constructor into printResults().' },
+}`, note: 'The fields ans and fact were really local variables, so the model computes each value where it is needed instead of storing it in the object. Printing moves out of the constructor into printResults(); call it right after creating the object to get the same output.' },
 
-  { id: 'r233', src: 'Fall 2023 Q5', marks: 6, code:
+  { id: 'r233', src: 'Fall 2023 Q5', marks: 6, out: true, code:
 `public class FairPhone {
     private double displaySize;
     private Battery battery;
@@ -569,7 +609,7 @@ public class ElectricVehicle {
     private double engine capcity;
     public void swapBattery() { System.out.println("Swap done"); }
 }`,
-  needs: [['Extract Superclass', 'Three devices share displaySize, battery and swapBattery: Gadget. Two vehicles share the engine field: Vehicle.'], ['Pull Up Method', 'The “Error! Swap not possible” body is repeated four times: it becomes the default in the superclass, and only the swappable ones override it.'], ['Extract Class', 'networkProvider belongs to phones only: a Phone class between Gadget and the two phones.'], ['Rename', 'The misspelt engineCapcity and the invalid “engine capcity” become engineCapacity.']],
+  needs: [['Extract Superclass', 'This question needs Extract Superclass and Pull Up Method, which are not in your syllabus.']],
   model:
 `public class Battery {
     private int capacity;
@@ -616,9 +656,9 @@ public class ElectricVehicle extends Vehicle {
     public void swapBattery() {
         System.out.println("Swap done");
     }
-}`, note: 'Every class now states only what makes it different. IPad, IPhone and ICEVehicle are empty because they use the default.' },
+}`, note: 'Every class now states only what makes it different. Skip this one: it belongs to an older version of the course.' },
 
-  { id: 'r231', src: 'Spring 2023 Q3ii', marks: 4, code:
+  { id: 'r231', src: 'Spring 2023 Q3ii', marks: 4, out: true, code:
 `class XYZ{
     public int v;
     private int x;
@@ -642,7 +682,7 @@ class Z extends XYZ{
         return x*x;
     }
 }`,
-  needs: [['Remove Assignments to Parameter', 'cl changes its parameters k and m: use local variables.'], ['Encapsulate Field', 'v and x are public: make them private with getters and setters.'], ['Pull Up Method', 'sqr in Z repeats cl2 in XYZ, and Z hides the parent field x with its own: keep one.'], ['Rename', 'XYZ, Z, cl, cl2, sqr, k, m, v, x: Calculator, compute, square, first, second.']],
+  needs: [['Extract Method', 'This question needs Remove Assignments to Parameter, Encapsulate Field and Pull Up Method, which are not in your syllabus.']],
   model:
 `class Calculator {
     private int base;
@@ -665,7 +705,7 @@ class ExtendedCalculator extends Calculator {
     public int sum(int a, int b) {
         return a + b;
     }
-}`, note: 'The subclass had its own public x that hid the parent’s x, so sqr and cl2 read different fields: a bug waiting to happen. One field and one square() fixes it. The field v was never used, so it is removed; say that you checked.' }
+}`, note: 'Skip this one: it belongs to an older version of the course.' }
 ];
 
 if (typeof module !== 'undefined') module.exports = { REFACTOR: REFACTOR, RF_TECH: RF_TECH };

@@ -1,107 +1,186 @@
-<article class="page" id="refactor-why" data-title="Why and when to refactor" data-group="Refactoring" hidden>
-  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; in 11 of 11 papers</p><h1>What refactoring is, and when to do it</h1><p class="lede">Q5 is always refactoring: two marks of explanation, then four to six marks of code. This page is the two marks. The next pages are the code.</p></header>
+<article class="page" id="refactor-why" data-title="What refactoring is" data-group="Refactoring" hidden>
+  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; Q5 of every paper</p><h1>What refactoring is, and when to do it</h1><p class="lede">Refactoring means cleaning up code without changing what it does. Q5 of every midterm has two marks of explanation and then a piece of Java to clean up.</p></header>
   <section class="lesson">
-    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
-      <div class="beat"><span class="bn">1</span><div><h3>The definition</h3>
-        <div class="write"><span class="k">DEFINITION (FOWLER)</span><div><b>Noun:</b> a change made to the <b>internal structure</b> of software to make it <b>easier to understand and cheaper to modify</b> without changing its <b>observable behaviour</b>.<br><b>Verb:</b> to restructure software by applying a series of refactorings without changing its observable behaviour.</div></div>
-        <p>A refactoring is a software transformation that <b>preserves the external behaviour</b> and <b>improves the internal structure</b>. It is a disciplined way to clean up code that minimises the chance of introducing bugs.</p>
-        <p class="note"><b class="k">KEY WORD</b>If the question says refactor, the program must still do exactly what it did. Do not add features or fix unrelated things silently.</p></div></div>
-      <div class="beat"><span class="bn">2</span><div><h3>Why refactor (write four of these)</h3>
-        <ul><li>To <b>improve the design</b> of the software.</li><li>To <b>counter code decay</b> (software ageing): it keeps the code in shape.</li><li>To <b>increase comprehensibility</b>: code is read far more often than written.</li><li>To <b>find bugs</b> and write more robust code.</li><li>To <b>increase productivity</b> over the long term (not the short term).</li><li>To <b>reduce maintenance cost</b>, and to reduce testing, since tool-supported refactorings preserve behaviour.</li><li>To <b>prepare for future changes</b>, and to introduce design patterns without changing behaviour.</li></ul></div></div>
-      <div class="beat"><span class="bn">3</span><div><h3>When to refactor</h3>
-        <ul><li><b>The rule of three:</b> the first time, write it; the second time, copy it if you must; the <b>third time, refactor</b>.</li><li><b>When adding a feature</b> that is hard to fit into the existing code.</li><li><b>When fixing a bug</b> that is hard to trace: make the code clearer first, then find the bug.</li><li><b>During code review.</b></li><li>In small bursts, all the time, not on a set schedule. It fits Agile, which says &ldquo;maintain simplicity&rdquo;.</li></ul></div></div>
-      <div class="beat"><span class="bn">4</span><div><h3>When not to refactor</h3>
-        <ul><li>When the code is such a mess that it is <b>easier to rewrite it from scratch</b>.</li><li>When you are <b>too close to a deadline</b>: the productivity gain arrives after the deadline, so it is too late.</li></ul>
-        <p>The slide adds a caution: when you are <em>not</em> near a deadline, never put it off because you have no time. Having no time is usually the sign that the code needs refactoring. This links to <b>technical debt</b>: skipping refactoring is borrowing time that you repay with interest later.</p></div></div>
-      <div class="beat"><span class="bn">5</span><div><h3>The short answers the papers want</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
-          <tr><td>Explain refactoring and why we need it (Spring 2023, 2+4)</td><td>The definition above, then four reasons: design, comprehensibility, maintenance cost, bug finding, with one example each.</td></tr>
-          <tr><td>Why and when should you refactor (Summer 2023, 2)</td><td>Why: easier to understand and cheaper to modify without changing behaviour. When: the rule of three, before adding a feature, when fixing a hard bug, in code review.</td></tr>
-          <tr><td>One reason to refactor and one not to (Spring 2024, 2)</td><td>Refactor when the same code is repeated a third time (rule of three). Do not refactor when a deadline is very close or when rewriting is easier.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">1</span><div><h3>What it is, in plain words</h3>
+        <p>Imagine a kitchen where everything works but nothing is labelled and every tool is in a random drawer. You can still cook, but it is slow and mistakes happen. Tidying the kitchen without changing the food is <b>refactoring</b>.</p>
+        <div class="write"><span class="k">DEFINITION</span><div>Refactoring is a change to the <b>internal structure</b> of software to make it <b>easier to understand and cheaper to modify</b>, without changing its <b>observable behaviour</b>.</div></div>
+        <p>Two things are always true: the program does exactly the same thing afterwards, and the code is easier to read. If either is false, it is not a refactoring.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>What your syllabus asks you to do</h3>
+        <p>You do not need the whole refactoring catalogue. Your lecturer&rsquo;s list is five techniques:</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Technique</th><th>One line</th></tr></thead><tbody>
+          <tr><td><b>Extract Method</b></td><td>Turn a chunk of code into a method with a good name</td></tr>
+          <tr><td><b>Inline Method</b></td><td>The opposite: put a pointless method back into its caller</td></tr>
+          <tr><td><b>Introduce Explaining Variable</b></td><td>Give a confusing expression a named variable</td></tr>
+          <tr><td><b>Replace Method with Method Object</b></td><td>Turn a huge method into its own class so it can be split up</td></tr>
+          <tr><td><b>Extract Class</b></td><td>Split a class that does two jobs into two classes</td></tr></tbody></table></div>
+        <p>The next page teaches each one with a before and after. The exam then asks you to apply them to a piece of code.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Why refactor</h3>
+        <ul><li>It <b>improves the design</b> and counters <b>code decay</b>: code gets messier over time unless you clean it.</li><li>It makes code <b>easier to understand</b>, and code is read far more often than it is written.</li><li>It helps you <b>find bugs</b>: a bug is easier to see in clean code.</li><li>It <b>reduces maintenance cost</b>: changing clean code is cheaper and safer.</li><li>It <b>prepares for future changes</b>.</li></ul></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>When to refactor, and when not to</h3>
+        <div class="cols">
+          <div class="rule" style="border-top-color:var(--G)"><span class="k" style="color:var(--G)">Do it when</span><ul><li><b>Rule of three:</b> write it once; copy it the second time; the third time, refactor.</li><li>Before <b>adding a feature</b> that is hard to fit into the code.</li><li>When <b>fixing a bug</b> you cannot trace: clean first, then find it.</li><li>During <b>code review</b>.</li></ul></div>
+          <div class="rule" style="border-top-color:var(--R)"><span class="k" style="color:var(--R)">Do not when</span><ul><li>You are <b>too close to a deadline</b>: the benefit comes after it.</li><li>The code is such a mess that it is <b>easier to rewrite</b> from scratch.</li></ul></div></div>
+        <p class="note"><b class="k">CAUTION</b>When you are not near a deadline, never skip refactoring &ldquo;because there is no time&rdquo;. Having no time usually means the code needs it. This is technical debt: you borrow time now and pay it back with interest.</p></div></div>
     </div><aside class="ls-side">
-      <div class="ls-card"><b>In one line</b><p>Change the inside, never the outside: same behaviour, cleaner structure.</p></div>
-      <div class="ls-card"><b>Rule of three</b><p>Write it. Copy it. Third time: refactor it.</p></div>
-      <div class="ls-card"><b>Do not</b><p>Refactor right before a deadline, or when a rewrite is easier.</p></div>
+      <div class="ls-card"><b>In one line</b><p>Change the inside, never the outside: same behaviour, cleaner code.</p></div>
+      <div class="ls-card"><b>Rule of three</b><p>Write it. Copy it. The third time, refactor it.</p></div>
+      <div class="ls-card"><b>Not when</b><p>A deadline is close, or a rewrite is easier.</p></div>
     </aside></div>
     <div class="ls-check"><b class="k">Check yourself</b>
-      <details><summary>Does refactoring add features?</summary><p>No. It must preserve the external behaviour. Features are added separately, usually after refactoring makes room for them.</p></details>
-      <details><summary>Why is &ldquo;no time to refactor&rdquo; a warning sign?</summary><p>The mess slows every later change, so lack of time usually means the code needs refactoring. Skipping it is technical debt.</p></details>
+      <details><summary>Does refactoring add features?</summary><p>No. It must preserve the external behaviour. Features are added separately.</p></details>
+      <details><summary>Give one reason to refactor and one reason not to.</summary><p>Refactor when the same code appears for the third time. Do not refactor when a deadline is very close, or when a rewrite would be easier.</p></details>
     </div>
   </section>
 </article>
 
-<article class="page" id="refactor-catalog" data-title="Techniques" data-group="Refactoring" hidden>
-  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; Fowler's catalogue, the parts the papers use</p><h1>The techniques, and the smell that calls for each</h1><p class="lede">A smell is a sign in the code that something should change. Each smell has a standard technique. The papers use about a dozen. Learn them as pairs: the smell you see, the technique you name.</p></header>
+<article class="page" id="refactor-catalog" data-title="The five techniques" data-group="Refactoring" hidden>
+  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; the techniques on your syllabus</p><h1>The five techniques</h1><p class="lede">Each slide has the same shape: what it is, when you see it, the steps, and a before and after. Learn to spot the sign, name the technique, and write the result.</p></header>
   <section class="lesson">
-    <div class="ls-bar"><b>Learn it</b><span>about 30 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
-      <div class="beat"><span class="bn">1</span><div><h3>Smell to technique: the table to memorise</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>You see&hellip;</th><th>Technique</th></tr></thead><tbody>
-          <tr><td>Names like <code>a</code>, <code>b</code>, <code>f1</code>, <code>X</code>, <code>c1</code></td><td><b>Rename</b> (variables, methods, classes)</td></tr>
-          <tr><td>A <code>public</code> or package-private field</td><td><b>Encapsulate Field</b>: private, with getters and setters</td></tr>
-          <tr><td>A long method that does several jobs, or a commented block</td><td><b>Extract Method</b></td></tr>
-          <tr><td>A loop or condition that has a simpler way</td><td><b>Substitute Algorithm</b></td></tr>
-          <tr><td>The same fields and methods in several classes</td><td><b>Extract Superclass</b> and <b>Pull Up Method</b></td></tr>
-          <tr><td>A method that assigns to its own parameter</td><td><b>Remove Assignments to Parameter</b></td></tr>
-          <tr><td>One temp variable reused for different things</td><td><b>Split Temporary Variable</b></td></tr>
-          <tr><td>A temp holding an expression that is used in many places</td><td><b>Replace Temp with Query</b></td></tr>
-          <tr><td>A long condition or expression</td><td><b>Introduce Explaining Variable</b></td></tr>
-          <tr><td>Numbers like 5000 or 0.9 in the code</td><td><b>Replace Magic Number with Constant</b></td></tr>
-          <tr><td>A class doing the work of two (a large class)</td><td><b>Extract Class</b></td></tr>
-          <tr><td>A method that uses another class more than its own</td><td><b>Move Method</b></td></tr>
-          <tr><td>A client reaching through one object to another</td><td><b>Hide Delegate</b></td></tr>
-          <tr><td>A class that only passes calls along</td><td><b>Remove Middle Man</b></td></tr></tbody></table></div></div></div>
-      <div class="beat"><span class="bn">2</span><div><h3>Composing methods</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Technique</th><th>What and why</th><th>Before and after</th></tr></thead><tbody>
-          <tr><td><b>Extract Method</b></td><td>A fragment that can be grouped becomes a method named for its purpose. Clarity, less repetition. Watch the local variables.</td><td><code>if (p.getAddressee() == this &amp;&amp; isASCII(p.getContents()))</code> becomes <code>if (isDestFor(p))</code></td></tr>
-          <tr><td><b>Inline Method</b></td><td>The opposite: the body is as clear as the name, so put it into the caller. Removes needless indirection.</td><td><code>return moreThanFiveLateDeliveries();</code> becomes <code>return lateDeliveries &gt; 5;</code></td></tr>
-          <tr><td><b>Replace Temp with Query</b></td><td>A temp holds an expression: move the expression into a method and call it.</td><td><code>double basePrice = qty * price;</code> becomes <code>basePrice()</code></td></tr>
-          <tr><td><b>Introduce Explaining Variable</b></td><td>Put parts of a complex expression into named variables.</td><td><code>isMacOs &amp;&amp; isIEBrowser &amp;&amp; wasResized</code></td></tr>
-          <tr><td><b>Split Temporary Variable</b></td><td>A temp assigned twice for different purposes gets one variable per purpose.</td><td><code>temp</code> becomes <code>perimeter</code> and <code>area</code></td></tr>
-          <tr><td><b>Remove Assignments to Parameter</b></td><td>Use a local variable instead. Avoids confusion between pass by value and by reference.</td><td><code>inputVal -= 2;</code> becomes <code>int result = inputVal; result -= 2;</code></td></tr>
-          <tr><td><b>Substitute Algorithm</b></td><td>Replace a complicated algorithm with a clearer one.</td><td>a loop adding <code>b</code>, <code>a</code> times becomes <code>a * b</code></td></tr></tbody></table></div></div></div>
-      <div class="beat"><span class="bn">3</span><div><h3>Moving features between classes</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Technique</th><th>What and why</th></tr></thead><tbody>
-          <tr><td><b>Move Method / Move Field</b></td><td>A feature is used by another class more than its own: create it there and redirect references. The essence of refactoring.</td></tr>
-          <tr><td><b>Extract Class</b></td><td>One class does the work of two: make a new class and move the relevant fields and methods. Large classes are hard to understand. (A Person with office and home phone fields gets a PhoneNumber class.)</td></tr>
-          <tr><td><b>Inline Class</b></td><td>A class that does too little: move its features into another and delete it.</td></tr>
-          <tr><td><b>Hide Delegate</b></td><td>A client calls <code>person.getDepartment().getManager()</code>: add <code>person.getManager()</code> so the client does not know about Department. Increases encapsulation and lowers coupling.</td></tr>
-          <tr><td><b>Remove Middle Man</b></td><td>A class does too much simple delegation: let the client call the delegate directly. Removes indirection.</td></tr></tbody></table></div>
-        <p class="note"><b class="k">WHY A MIDDLE CLASS</b>Fall 2025 Q5a asks why we sometimes keep a middle class and sometimes remove it. <b>Keep it</b> (Hide Delegate) so clients depend on one class and the inner structure can change. <b>Remove it</b> (Remove Middle Man) when it only forwards calls and adds nothing, because the extra layer hurts clarity.</p></div></div>
-      <div class="beat"><span class="bn">4</span><div><h3>Organising data and generalisation</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Technique</th><th>What and why</th></tr></thead><tbody>
-          <tr><td><b>Encapsulate Field</b></td><td>A public field becomes private with accessors. The internal representation can change without changing the interface.</td></tr>
-          <tr><td><b>Replace Magic Number with Symbolic Constant</b></td><td><code>0.9</code> becomes <code>DISCOUNT_FACTOR</code>.</td></tr>
-          <tr><td><b>Pull Up Method / Field</b></td><td>Subclasses have the same method: move it to the superclass so it is written once. Problem: duplication. Subclasses then inherit it.</td></tr>
-          <tr><td><b>Push Down Method</b></td><td>Behaviour in a superclass is relevant to only some subclasses: move it into them.</td></tr>
-          <tr><td><b>Extract Superclass</b></td><td>Two classes with similar features: create a superclass and pull up the common parts.</td></tr>
-          <tr><td><b>Replace Type Code with Subclass</b></td><td>A coded type field triggers different behaviour in conditionals: make a subclass per value and use polymorphism.</td></tr>
-          <tr><td><b>Replace Error Code with Exception</b></td><td>A method returns -1 for an error: throw an exception so normal and error processing stay apart.</td></tr></tbody></table></div></div></div>
-      <div class="beat"><span class="bn">5</span><div><h3>The Q5a short answers</h3>
-        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Paper</th><th>Question</th><th>Answer</th></tr></thead><tbody>
-          <tr><td>252</td><td>Methods in several subclasses behave similarly: what problem, how to refactor?</td><td><b>Duplication.</b> <b>Pull up the method</b> into the superclass; subclasses inherit it instead of redefining it. <span class="m">1 + 1</span> (official solution)</td></tr>
-          <tr><td>251</td><td>What problems come from editing a function&rsquo;s parameters? How to refactor?</td><td>It is unclear and confuses pass by value with pass by reference; the original input is lost. <b>Remove Assignments to Parameter</b>: copy it into a local variable and change that.</td></tr>
-          <tr><td>243</td><td>A repeating temp variable for almost every operation?</td><td>One variable has many meanings, so it is confusing. <b>Split Temporary Variable</b>: one well-named variable per purpose (or Replace Temp with Query).</td></tr>
-          <tr><td>253</td><td>Why keep a middle class sometimes, and remove it at other times?</td><td>See the note above: Hide Delegate against Remove Middle Man.</td></tr>
-          <tr><td>261</td><td>A Customer class has grown too large: personal details, billing and address formatting.</td><td><b>Extract Class</b>: a PersonalDetails class, a Billing class and an AddressFormatter class, with Customer holding them and delegating. Each class has one reason to change, so it is easier to read, test and maintain.</td></tr>
-          <tr><td>262</td><td>A Student class computes CGPA, builds an email, saves to the database and prints the profile.</td><td>The class has <b>too many responsibilities</b> (low cohesion). <b>Extract Class</b>: CgpaCalculator, EmailComposer, StudentRepository and ProfilePrinter; Student keeps its own data.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">1</span><div><h3>Extract Method</h3>
+        <div class="write"><span class="k">WHAT</span><div>You have a fragment of code that belongs together. Turn it into a <b>method</b> named for its <b>purpose</b>. This improves clarity and removes repetition.</div></div>
+        <p><b>The signs:</b> a method that is long; a block with a comment above it saying what it does (&ldquo;// factorial&rdquo;); the same lines in two places; a constructor that also prints and calculates.</p>
+        <p><b>The steps:</b></p>
+        <ol><li>Pick the fragment that does one job.</li><li>Create a new method. Name it for <b>what it does</b>, not how.</li><li>Move the code into it.</li><li>Replace the original code with a call.</li><li>Watch the local variables: a variable the fragment only reads becomes a <b>parameter</b>; a variable it changes and the caller needs becomes the <b>return value</b>.</li></ol>
+        <div class="cols">
+          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">public void accept(Packet p) {
+    if ((p.getAddressee() == this) &amp;&amp;
+        (this.isASCII(p.getContents())))
+        this.print(p);
+    else super.accept(p);
+}</pre></div>
+          <div class="card"><span class="k">After</span><pre class="rf-code">public void accept(Packet p) {
+    if (this.isDestFor(p)) this.print(p);
+    else super.accept(p);
+}
+public boolean isDestFor(Packet p) {
+    return (p.getAddressee() == this) &amp;&amp;
+           (this.isASCII(p.getContents()));
+}</pre></div></div>
+        <p><b>In the exam:</b> this is the technique you will use most. A constructor or method that does two or three jobs becomes one short method that calls one method per job.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Inline Method</h3>
+        <div class="write"><span class="k">WHAT</span><div>The opposite of Extract Method. When a method&rsquo;s body is <b>just as clear as its name</b>, put the body into the caller and delete the method. This removes needless indirection.</div></div>
+        <p><b>The signs:</b> a method that is one line and only calls another method; a set of tiny methods that make you jump around to follow one idea.</p>
+        <div class="cols">
+          <div class="card"><span class="k">Before</span><pre class="rf-code">int getRating() {
+    return moreThanFiveLateDeliveries();
+}
+boolean moreThanFiveLateDeliveries() {
+    return _numberOfLateDeliveries &gt; 5;
+}</pre></div>
+          <div class="card"><span class="k">After</span><pre class="rf-code">int getRating() {
+    return (_numberOfLateDeliveries &gt; 5);
+}</pre></div></div>
+        <p><b>The steps:</b> check that no subclass overrides the method, replace every call with the method&rsquo;s body, then delete the method.</p>
+        <p class="note"><b class="k">TOGETHER</b>Extract Method and Inline Method undo each other. Use Extract when a method is too big and Inline when a method is too small to be worth having. If a question gives you a pile of one-line methods, the answer is Inline Method.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Introduce Explaining Variable</h3>
+        <div class="write"><span class="k">WHAT</span><div>You have a <b>complex expression</b>. Put the result of the expression, or of parts of it, into a <b>temporary variable with a name that explains the purpose</b>. This breaks a hard expression into readable pieces.</div></div>
+        <p><b>The signs:</b> a long condition with several <code>&amp;&amp;</code> or <code>||</code>; a formula you have to read three times; a number comparison whose meaning is not obvious (<code>X &gt; 5000</code>).</p>
+        <div class="cols">
+          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">if ((platform.toUpperCase().indexOf("MAC") &gt; -1) &amp;&amp;
+    (browser.toUpperCase().indexOf("IE") &gt; -1) &amp;&amp;
+    wasInitialized() &amp;&amp; resize &gt; 0) {
+    // ACTION
+}</pre></div>
+          <div class="card"><span class="k">After</span><pre class="rf-code">final boolean isMacOs     = platform.toUpperCase().indexOf("MAC") &gt; -1;
+final boolean isIEBrowser = browser.toUpperCase().indexOf("IE") &gt; -1;
+final boolean wasResized  = resize &gt; 0;
+if (isMacOs &amp;&amp; isIEBrowser &amp;&amp; wasInitialized() &amp;&amp; wasResized) {
+    // ACTION
+}</pre></div></div>
+        <p><b>The steps:</b> declare a variable, assign it the expression (or a part of it), replace that part with the variable, and name it for its <b>meaning</b>, not its value.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Replace Method with Method Object</h3>
+        <div class="write"><span class="k">WHAT</span><div>You have a long method with many local variables that are tangled together, so you <b>cannot use Extract Method</b>. Turn the method into <b>its own object</b> (a class) with the local variables as its <b>fields</b>. Now you can split it freely.</div></div>
+        <p><b>Why it is needed:</b> Extract Method is hard when the fragment uses many locals, because each one would have to be passed in or returned. If the locals are fields, every new method can see them.</p>
+        <p><b>The steps:</b></p>
+        <ol><li>Create a new class named after the method, such as <code>PriceCalculator</code>.</li><li>Give it a field for the original object and a field for every local variable and parameter.</li><li>Write a constructor that takes the original object and the parameters.</li><li>Copy the method body into a method called <code>compute()</code>, replacing local variables with the fields.</li><li>In the original class, replace the method body with <code>return new PriceCalculator(this).compute();</code>.</li><li>Now use <b>Extract Method</b> inside <code>compute()</code>.</li></ol>
+        <div class="cols">
+          <div class="card"><span class="k">Before</span><pre class="rf-code">class Order {
+    private double quantity, itemPrice;
+    double price() {
+        double basePrice = quantity * itemPrice;
+        double discount = 0;
+        if (basePrice &gt; 1000)
+            discount = basePrice * 0.05;
+        double shipping =
+            Math.min(basePrice * 0.1, 100);
+        return basePrice - discount + shipping;
+    }
+}</pre></div>
+          <div class="card"><span class="k">After</span><pre class="rf-code">class Order {
+    private double quantity, itemPrice;
+    double price() {
+        return new PriceCalculator(this).compute();
+    }
+    double getQuantity() { return quantity; }
+    double getItemPrice() { return itemPrice; }
+}
+class PriceCalculator {
+    private final Order order;
+    private double basePrice, discount, shipping;
+    PriceCalculator(Order order) { this.order = order; }
+    double compute() {
+        basePrice = order.getQuantity() * order.getItemPrice();
+        discount = calculateDiscount();
+        shipping = calculateShipping();
+        return basePrice - discount + shipping;
+    }
+    private double calculateDiscount() {
+        return basePrice &gt; 1000 ? basePrice * 0.05 : 0;
+    }
+    private double calculateShipping() {
+        return Math.min(basePrice * 0.1, 100);
+    }
+}</pre></div></div>
+        <p>The slide&rsquo;s own picture is the same idea: <code>Order.price()</code> becomes a <code>PriceCalculator</code> with fields <code>primaryBasePrice</code> and <code>secondaryBasePrice</code> and a method <code>compute()</code>.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Extract Class</h3>
+        <div class="write"><span class="k">WHAT</span><div>You have a class doing the work of <b>two</b>. Create a <b>new class</b> and move the relevant fields and methods into it. Large classes are hard to understand.</div></div>
+        <p><b>The signs:</b> many fields; groups of fields that go together (an office phone and a home phone); methods that have nothing to do with each other (storing personal details, billing, formatting an address).</p>
+        <p><b>The steps:</b></p>
+        <ol><li>Decide which fields and methods belong together.</li><li>Create the new class.</li><li>Move those fields and methods into it.</li><li>Give the old class a link to the new one, and let it delegate.</li></ol>
+        <div class="cols">
+          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">class Person {
+    String name;
+    String officeAreaCode;
+    String officeNumber;
+    String homeAreaCode;
+    String homeNumber;
+    String getOfficePhone() { ... }
+    String getHomePhone() { ... }
+}</pre></div>
+          <div class="card"><span class="k">After</span><pre class="rf-code">class PhoneNumber {
+    String areaCode;
+    String number;
+    String getPhoneNumber() { ... }
+}
+class Person {
+    String name;
+    PhoneNumber officePhone;
+    PhoneNumber homePhone;
+}</pre></div></div>
+        <div class="write"><span class="k">THE EXAM ANSWER (Spring 2026 and Summer 2026 Q5a)</span><div>Apply <b>Extract Class</b>. For <code>Customer</code>: a <code>PersonalDetails</code> class, a <code>Billing</code> class and an <code>AddressFormatter</code> class, with <code>Customer</code> holding them. For <code>Student</code>: <code>CgpaCalculator</code>, <code>EmailComposer</code>, <code>StudentRepository</code> and <code>ProfilePrinter</code>. <b>Why it helps:</b> each class has one job and one reason to change, so it is easier to read, test and maintain.</div></div></div></div>
+      <div class="beat"><span class="bn">6</span><div><h3>How to answer a &ldquo;refactor this code&rdquo; question</h3>
+        <ol><li><b>Read the code and list its smells:</b> a method doing several jobs, a confusing condition, a class doing two jobs, the same lines repeated.</li><li><b>Pick the technique for each smell</b> from the five. A method with comments naming each block: Extract Method. A condition you have to decode: Introduce Explaining Variable. Several repeated classes or a class with two jobs: Extract Class.</li><li><b>Write the new code.</b> Give the new methods and variables meaningful names, and replace unclear names like <code>a</code>, <code>b</code>, <code>f1</code>, <code>X</code>.</li><li><b>Write the technique beside each change</b>, for example <code>// Extract Method</code>. This is how the marker sees that you know what you did.</li><li><b>Check behaviour:</b> it must print and return exactly what the original did.</li></ol>
+        <p class="note"><b class="k">GOOD HABIT</b>Older papers also rewarded clear names and private fields. They are not techniques on your syllabus, but they cost nothing: use good names every time you write new code.</p></div></div>
     </div><aside class="ls-side">
-      <div class="ls-card"><b>In one line</b><p>See a smell, name its technique, show the new code.</p></div>
-      <div class="ls-card"><b>The four marks</b><p>Rename (2), encapsulate (1), one real structural change (1): the Summer 2025 rubric.</p></div>
+      <div class="ls-card"><b>Spot and name</b><p>Long method: Extract Method. Tiny pointless method: Inline Method. Hard expression: Explaining Variable.</p></div>
+      <div class="ls-card"><b>The big ones</b><p>Locals stop you extracting: Method Object. A class with two jobs: Extract Class.</p></div>
+      <div class="ls-card"><b>Always</b><p>Same behaviour. Name the technique beside each change.</p></div>
     </aside></div>
     <div class="ls-check"><b class="k">Check yourself</b>
-      <details><summary>Three subclasses each define <code>printRating</code> the same way. What do you do?</summary><p>Pull Up Method: move it to the superclass once. If the superclass does not exist, first Extract Superclass.</p></details>
-      <details><summary>A method does <code>amount = amount * 0.9;</code> to its own parameter. Fix it.</summary><p>Remove Assignments to Parameter: <code>double discounted = amount * DISCOUNT_FACTOR;</code> with the constant replacing the magic number.</p></details>
+      <details><summary>A constructor stores two numbers and also prints five calculated results. Which technique?</summary><p>Extract Method: move the printing into its own method, for example <code>printResults()</code>.</p></details>
+      <details><summary>When do you use Replace Method with Method Object instead of Extract Method?</summary><p>When the method has so many tangled local variables that you cannot pull out a piece without passing many values. Turning the method into a class makes the locals fields, so you can then extract freely.</p></details>
+      <details><summary>What is the difference between Extract Method and Extract Class?</summary><p>Extract Method moves a block of code into a new method in the same class. Extract Class moves a group of fields and methods into a new class.</p></details>
     </div>
   </section>
 </article>
 
 <article class="page" id="refactor-lab" data-title="Refactoring lab" data-group="Refactoring" hidden>
-  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; practise freely</p><h1>Refactor real exam code</h1><p class="lede">Ten real questions from the papers. Read the code, decide which refactorings it needs, write your own answer, then compare it with a model answer that has been compiled.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; practise freely</p><h1>Refactor real exam code</h1><p class="lede">Eight real questions from the past papers, solved with only the five techniques in your syllabus. Read the code, pick the techniques, write your own answer, then compare with a model answer that has been compiled and checked to print exactly what the original printed.</p></header>
   <div data-widget="refactor"></div>
   <div class="cols">
-    <div class="rule"><span class="k">How to write it in the exam</span><ol><li>Scan for smells and write them down: bad names, public fields, repeated code, a loop with a shortcut.</li><li>Rename every variable, method and class (2 marks).</li><li>Make fields private (1 mark).</li><li>Make the structural change: extract a method, pull up, extract a superclass.</li><li>Substitute an algorithm if there is an obvious one (1 mark).</li><li>Write the final code, with the technique name beside each change.</li></ol></div>
-    <div class="trap"><b class="k">Careful</b>Behaviour must stay the same. If you change what is printed or returned, say so and why. A better name never changes behaviour; a different algorithm must give the same answer.</div>
+    <div class="rule"><span class="k">How to write it in the exam</span><ol><li>List the smells you see.</li><li>Name the technique for each: Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object, Extract Class.</li><li>Write the new code with clear names.</li><li>Write the technique name beside each change.</li><li>Check that the behaviour is unchanged.</li></ol></div>
+    <div class="trap"><b class="k">Careful</b>Behaviour must stay the same. If constructors print and you move the printing into a method, say so. Two older questions (Fall 2023, Spring 2023) need techniques outside your syllabus, so they are in the question lists but not in this lab.</div>
   </div>
 </article>

@@ -65,6 +65,9 @@
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>The two questions behind every login</h3><p>Every system has to answer two questions about a user: <b>who are you?</b> (authentication) and <b>what are you allowed to do?</b> (authorization). Everything on this page is a way to answer them well, or to keep the answers safe.</p>
+<div class="flow" aria-label="From login to access"><b>Prove who you are</b><span>&rarr;</span><b>Get a session</b><span>&rarr;</span><b>Each action is checked</b></div>
+<p><b>In the exam:</b> these ideas explain the security cases (a wrong password accepted is an authentication failure; seeing another user&rsquo;s data is an authorization failure). Slides here: roles, the ownership check, how passwords should be stored, multi-factor login, and sessions and cookies.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>Authentication against authorization</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>Authentication</th><th>Authorization</th></tr></thead><tbody>
           <tr><td><b>Question</b></td><td>Who are you?</td><td>What may you do?</td></tr>
@@ -117,6 +120,8 @@
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>What an attack question looks like</h3><p>The question tells a short story where something goes wrong, then asks <b>what kind of attack is this, and why?</b> You name the attack and give a one-sentence reason quoted from the story. Each attack has a signature clue, so this is a matching exercise.</p>
+<p>The next slide lists every attack the past papers have named, with the clue to look for. After that: SQL injection, XSS and CSRF from your slides, then the past cases solved, and how to write the answer.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>The attacks the papers name</h3>
         <p class="note"><b class="k">SOURCE</b>Your security deck covers SQL injection, XSS and CSRF. The papers also ask for the ones below, which the deck does not name, so these are standard definitions. The Summer 2025 answers (ransomware, brute force) come from the official solution.</p>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Attack</th><th>What it is</th><th>The story says&hellip;</th></tr></thead><tbody>
@@ -167,6 +172,10 @@
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>Why these three things exist</h3><p>Handing your password to every app is dangerous. Three connected ideas solve that:</p>
+<ul><li><b>OAuth 2.0</b> lets an app act for you with limited access, <b>without your password</b>.</li><li><b>JWT</b> is a signed token that can carry facts, such as who you are and what you may do.</li><li><b>OpenID Connect (OIDC)</b> sits on top of OAuth so an app can also learn <b>who logged in</b>, the way &ldquo;Sign in with Google&rdquo; works.</li></ul>
+<p>Analogy: a valet key opens the car but not the boot or the glove box, and it can be taken back. A token is a valet key for your data.</p>
+<p>This is the last part of the security deck and is not asked as often as the attacks, so learn it after them.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>OAuth 2.0: delegated authorization</h3>
         <div class="write"><span class="k">DEFINITION</span><div><b>OAuth 2.0</b> is an <b>authorization framework</b> (RFC 6749). It lets an app get <b>limited access</b> to a user&rsquo;s data on another service <b>without the user sharing their password</b> with the app.</div></div>
         <p><b>The valet key:</b> your password is the master key that opens everything and never expires. A token is the valet key: limited, time-bound and revocable.</p>

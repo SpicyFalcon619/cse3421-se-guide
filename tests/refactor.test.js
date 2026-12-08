@@ -1,31 +1,49 @@
-/* Checks the refactoring lab data: every model answer compiles, and the two algorithm substitutions are equivalent. */
+/* Checks the refactoring lab: every model answer compiles, and where the original compiles too,
+   the model prints exactly what the original prints (behaviour preserved). */
 var fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 var D = require('../src/data-refactor.js'), R = D.REFACTOR, fail = 0;
 function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } else console.log('ok  ', m); }
 
 ok(R.length >= 9, 'has the past-paper snippets (' + R.length + ')');
+ok(D.RF_TECH.length === 5, 'the technique list is the five in the syllabus');
 R.forEach(function (r) {
   ok(r.needs.length > 0 && r.model && r.code && r.src, r.id + ' has code, needs and a model');
-  r.needs.forEach(function (n) { if (D.RF_TECH.indexOf(n[0]) < 0) { console.log('FAIL', r.id, 'unknown technique', n[0]); fail++; } });
+  if (!r.out) r.needs.forEach(function (n) { if (D.RF_TECH.indexOf(n[0]) < 0) { console.log('FAIL', r.id, 'technique outside the syllabus:', n[0]); fail++; } });
 });
 
-/* the algorithm claims */
-function origMatches(k) { var n = 1; for (var i = 1; i <= k; i++) for (var j = 1; j <= k; j++) { if (i == j) n = n + 0; else n = n + 1; } return Math.trunc(n / 2); }
-var same = true; for (var k = 0; k <= 60; k++) if (origMatches(k) !== Math.trunc(k * (k - 1) / 2)) same = false;
-ok(same, 'Summer 2025: loops equal k(k-1)/2 for k = 0..60');
-function origPrimeSum(x) { var y = 0; for (var i = 2; i <= x; i++) { var z = 0; for (var j = 1; j <= i; j++) if (i % j == 0) z++; if (z == 2) y += i; } return y; }
-function newPrimeSum(l) { var s = 0; for (var c = 2; c <= l; c++) { var p = true; for (var d = 2; d * d <= c; d++) if (c % d == 0) { p = false; break; } if (p) s += c; } return s; }
-same = true; for (var m = 0; m <= 300; m++) if (origPrimeSum(m) !== newPrimeSum(m)) same = false;
-ok(same, 'Fall 2025: prime sum equal for limits 0..300');
-
-/* every model compiles */
 var hasJava = false; try { cp.execSync('javac -version', { stdio: 'ignore' }); hasJava = true; } catch (e) { }
-if (!hasJava) console.log('skip javac not installed: model answers not compiled');
-else R.forEach(function (r) {
-  var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-')), src = r.model.replace(/^public (abstract )?class/gm, '$1class');
-  fs.writeFileSync(path.join(dir, 'M.java'), src);
-  try { cp.execSync('javac -d "' + dir + '" "' + path.join(dir, 'M.java') + '"', { stdio: 'pipe' }); ok(true, r.id + ' model compiles'); }
-  catch (e) { ok(false, r.id + ' model compiles: ' + String(e.stderr).split('\n').slice(0, 4).join(' | ')); }
-});
+function noPublic(s) { return s.replace(/^public (abstract )?class/gm, '$1class'); }
+function build(src, driver) {
+  var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-'));
+  fs.writeFileSync(path.join(dir, 'M.java'), noPublic(src) + '\npublic class Main { public static void main(String[] args) {\n' + driver + '\n} }\n');
+  var main = fs.readFileSync(path.join(dir, 'M.java'), 'utf8').replace('public class Main', 'class Main'); fs.writeFileSync(path.join(dir, 'M.java'), main);
+  cp.execSync('javac -d "' + dir + '" "' + path.join(dir, 'M.java') + '"', { stdio: 'pipe' });
+  return String(cp.execSync('java -cp "' + dir + '" Main', { stdio: 'pipe' }));
+}
+/* [id, driver for the original, driver for the model] */
+var SAME = [
+  ['r262', 'Y y = new Y(); y.A(100, 2); y.A(6000, 1); y.A(0, 0); y.A(2500, 2);', 'OrderProcessor y = new OrderProcessor(); y.processOrder(100, 2); y.processOrder(6000, 1); y.processOrder(0, 0); y.processOrder(2500, 2);'],
+  ['r261', 'new A().X(0); new A().X(1); new A().X(6); new A().X(10);', 'new MathReport().printReport(0); new MathReport().printReport(1); new MathReport().printReport(6); new MathReport().printReport(10);'],
+  ['r253', 'new A(1); new A(2); new A(10); new A(50); new B(7, 2); new B(100, 3);', 'new PrimeSumCalculator(1); new PrimeSumCalculator(2); new PrimeSumCalculator(10); new PrimeSumCalculator(50); new Division(7, 2); new Division(100, 3);'],
+  ['r252', 'new X("Chess", 12); new X("Duel", 1); new X("Pairs", 6); new X("None", 0); for (int k = 0; k <= 7; k++) new Y("Cup", k).m();', 'new Sport("Chess", 12); new Sport("Duel", 1); new Sport("Pairs", 6); new Sport("None", 0); for (int k = 0; k <= 7; k++) new Tournament("Cup", k).printMatchCount();'],
+  ['r243', 'A a = new A("Film", 5.5); a.f1(); System.out.println(a.f2(3)); a.f3(5); a.f3(2); B b = new B("Scare", 2.5); b.f1(); System.out.println(b.f2(4)); b.f3(3);', 'ComedyMovie a = new ComedyMovie("Film", 5.5); a.printDetails(); System.out.println(a.totalPrice(3)); a.printRating(5); a.printRating(2); HorrorMovie b = new HorrorMovie("Scare", 2.5); b.printDetails(); System.out.println(b.totalPrice(4)); b.printRating(3);'],
+  ['r242', 'Food f = new Food("Tea", 5); System.out.println(f.f1(3)); System.out.println(f.f1(-1)); Burger u = new Burger("Big", 7, "Beef"); System.out.println(u.f1(2));', 'Food f = new Food("Tea", 5); System.out.println(f.totalPrice(3)); System.out.println(f.totalPrice(-1)); Burger u = new Burger("Big", 7, "Beef"); System.out.println(u.totalPrice(2));'],
+  ['r241', 'c1 x = new c1(7, 2); System.out.println(x.f1()); System.out.println(new c2().factorial(5)); System.out.println(new c2().factorial(0));', 'Calculator x = new Calculator(7, 2); x.printResults(); System.out.println(new Power().raise(7, 2)); System.out.println(new Factorial().of(5)); System.out.println(new Factorial().of(0));']
+];
+
+if (!hasJava) console.log('skip javac not installed: model answers not compiled or compared');
+else {
+  R.forEach(function (r) {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-'));
+    fs.writeFileSync(path.join(dir, 'M.java'), noPublic(r.model));
+    try { cp.execSync('javac -d "' + dir + '" "' + path.join(dir, 'M.java') + '"', { stdio: 'pipe' }); ok(true, r.id + ' model compiles'); }
+    catch (e) { ok(false, r.id + ' model compiles: ' + String(e.stderr).split('\n').slice(0, 4).join(' | ')); }
+  });
+  SAME.forEach(function (s) {
+    var r = R.filter(function (x) { return x.id === s[0]; })[0], a, b;
+    try { a = build(r.code, s[1]); b = build(r.model, s[2]); ok(a === b && a.length > 0, s[0] + ' model prints exactly what the original prints (' + a.split('\n').length + ' lines)'); if (a !== b) { console.log('--- original\n' + a + '\n--- model\n' + b); } }
+    catch (e) { ok(false, s[0] + ' behaviour check could not run: ' + String(e.stderr || e).split('\n').slice(0, 5).join(' | ')); }
+  });
+}
 console.log(fail ? fail + ' failed' : 'all refactoring checks pass');
 process.exit(fail ? 1 : 0);

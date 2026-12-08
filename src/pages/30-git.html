@@ -40,6 +40,10 @@ git config --list</code></pre>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>What these commands do</h3><p>You use Git by typing commands in a terminal. About ten commands cover almost every exam task. They follow one loop, and you do it over and over:</p>
+<div class="flow" aria-label="The Git loop"><b>Edit files</b><span>&rarr;</span><b>git add</b><span>&rarr;</span><b>git commit</b></div>
+<p>Before that loop you start a repository with <code>git init</code> (a new one) or <code>git clone</code> (a copy of one on GitHub). Afterwards you look at what happened with <code>git status</code>, <code>git log</code> and <code>git diff</code>.</p>
+<p><b>In the exam:</b> write the exact command for each task in the order given. The slides here show each command, and the Git terminal lets you try them.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>Starting: init or clone</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Use it when</th></tr></thead><tbody>
           <tr><td><code>git init</code></td><td>You start from scratch in a folder. Creates the <code>.git</code> folder: &ldquo;initiate a repository&rdquo;.</td></tr>
@@ -125,6 +129,9 @@ background: red;
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>Going back: three different meanings</h3><p>Exam tasks say &ldquo;go back to the previous commit&rdquo;, &ldquo;delete the last commit&rdquo; or &ldquo;revert&rdquo;. They sound alike but they are different commands. Some keep the history; some destroy it.</p>
+<div class="cols"><div class="card"><span class="k">Keeps history</span><p><code>git revert</code> makes a new commit that undoes an old one.</p></div><div class="card"><span class="k">Rewrites history</span><p><code>git reset</code> moves the branch back and can throw the later commits away.</p></div></div>
+<p>The next slides show each command and which phrase in a question points at which one.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>The undo commands</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Effect</th><th>Safe?</th></tr></thead><tbody>
           <tr><td><code>git restore file.txt</code></td><td>Discard your changes in the working directory</td><td>Loses the edits</td></tr>

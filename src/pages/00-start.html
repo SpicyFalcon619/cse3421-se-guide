@@ -2,35 +2,52 @@
   <header class="hero">
     <p class="eyebrow"><b>CSE 3421</b> &middot; Software Engineering</p>
     <h1>Software Engineering, midterm</h1>
-    <p class="lede">Everything the midterm asks, taught page by page and practised in simulators: process models, requirements, Git, API, security and refactoring. It is built from your slides and the eleven past midterms, and it leaves out everything that is not on the paper.</p>
+    <p class="lede">A step-by-step guide to the whole midterm. Each topic is taught as a short set of slides in plain words, and ends with the real questions the midterms have asked on it, with answers. There are simulators to practise in.</p>
   </header>
   <section class="plan-wrap">
-    <h2>Study plan</h2>
+    <h2>How to use it: three steps for every topic</h2>
+    <div class="cols">
+      <div class="card"><span class="k">Step 1 &middot; Skim your slides</span><p>Every topic page begins with a <b>Read first</b> line that tells you which of your own slide decks and which slides to open, for example &ldquo;Deck 03, slides 3 to 36&rdquo;. Skim them for the pictures.</p></div>
+      <div class="card"><span class="k">Step 2 &middot; Go through the slides here</span><p>Each page is a short deck of numbered slides. Press <b>Next</b> (or the right arrow key). The last slides are <b>In short</b>, <b>Check yourself</b> and the <b>real exam questions</b> on that topic.</p></div>
+      <div class="card"><span class="k">Step 3 &middot; Practise</span><p>Use the <b>Questions</b> tabs to work through past papers by topic or by trimester, then the simulators: the Git terminal, trainers, the quiz and the timed mock midterm.</p></div>
+    </div>
+  </section>
+  <section class="plan-wrap">
+    <h2>Where each topic is, and where it comes from</h2>
+    <div class="scroll"><table><thead><tr><th>Topic</th><th>Open these slides</th><th>Start with this page</th><th>Time</th></tr></thead><tbody>
+      <tr><td><b>Process models</b><br><small>Waterfall, Agile, XP, Scrum, Kanban, Spiral</small></td><td>Decks 02, 03 and 04</td><td><a href="#waterfall">Waterfall</a></td><td class="m">2 h</td></tr>
+      <tr><td><b>Requirements and documentation</b></td><td>No deck. The pages are the lesson.</td><td><a href="#requirements">Requirements</a></td><td class="m">40 min</td></tr>
+      <tr><td><b>Git and GitHub</b></td><td>Deck 05</td><td><a href="#git-concepts">Git concepts</a></td><td class="m">1.5 h</td></tr>
+      <tr><td><b>API</b></td><td>Deck 06</td><td><a href="#api-basics">What an API is</a></td><td class="m">40 min</td></tr>
+      <tr><td><b>Web and application security</b></td><td>Deck 07</td><td><a href="#sec-basics">Security principles</a></td><td class="m">1.5 h</td></tr>
+      <tr><td><b>Code refactoring</b><br><small>Five techniques only</small></td><td>Deck 08, five pages</td><td><a href="#refactor-why">What refactoring is</a></td><td class="m">1 h</td></tr>
+      <tr><td><b>Questions</b></td><td>Past papers</td><td><a href="#q-topic">By topic</a>, <a href="#q-trimester">by trimester</a>, <a href="#q-last5">last five</a></td><td class="m">2 h</td></tr>
+      <tr><td><b>Practice</b></td><td>Simulators</td><td><a href="#trainer">Trainer</a>, <a href="#quiz">quiz</a>, <a href="#mock">mock midterm</a>, <a href="#cheat">revision sheet</a></td><td class="m">2 h</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="plan-wrap">
+    <h2>What the midterm asks</h2>
+    <div class="scroll"><table><thead><tr><th>Question</th><th>Marks</th><th>It is always</th><th>Learn it on</th></tr></thead><tbody>
+      <tr><td><b>Q1</b></td><td class="m">6</td><td>Write Git commands for a list of tasks (sometimes 2 marks of Git theory first)</td><td><a href="#git-concepts">Git pages</a>, <a href="#git-lab">Git terminal</a></td></tr>
+      <tr><td><b>Q2</b></td><td class="m">2 + 4</td><td>A requirements question, then a security case: name the attack or the violated principle</td><td><a href="#requirements">Requirements</a>, <a href="#sec-attacks">Attacks</a></td></tr>
+      <tr><td><b>Q3</b></td><td class="m">2 + 4</td><td>Documentation or requirements, then a scenario where you choose and defend a process model</td><td><a href="#docs">Documentation</a>, <a href="#choose">Which model fits</a></td></tr>
+      <tr><td><b>Q4</b></td><td class="m">2 + 4</td><td>A Scrum difference, then name the XP practices or Scrum events inside a story</td><td><a href="#scrum">Scrum</a>, <a href="#xp">XP</a></td></tr>
+      <tr><td><b>Q5</b></td><td class="m">2 + 4</td><td>Refactoring in words, then clean up a piece of Java</td><td><a href="#refactor-catalog">Five techniques</a></td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="plan-wrap">
+    <h2>If you only have one day</h2>
     <ol class="plan">
-      <li><a href="#midterm"><span class="pn">0</span><span class="pt"><b>How the midterm works</b><span>All eleven papers on one page: the same five questions every time, and what each one wants.</span></span><span class="pm">10 min</span></a></li>
-      <li><a href="#waterfall"><span class="pn">1</span><span class="pt"><b>Process models</b><span>Waterfall, Agile, XP, Scrum, Kanban, Scrumban and Spiral, then how to pick the right one for a scenario.</span></span><span class="pm">2 h</span></a></li>
-      <li><a href="#requirements"><span class="pn">2</span><span class="pt"><b>Requirements and documentation</b><span>Functional and non-functional, elicitation, verification against validation, and the types of documentation.</span></span><span class="pm">40 min</span></a></li>
-      <li><a href="#git-concepts"><span class="pn">3</span><span class="pt"><b>Git and GitHub</b><span>The six marks you can always collect. Learn the commands, then write them in the Git terminal.</span></span><span class="pm">1.5 h</span></a></li>
-      <li><a href="#api-basics"><span class="pn">4</span><span class="pt"><b>API</b><span>REST, GraphQL, WebSocket, gRPC, SOAP and RPC, and an HTTP request you can send.</span></span><span class="pm">40 min</span></a></li>
-      <li><a href="#sec-basics"><span class="pn">5</span><span class="pt"><b>Web and application security</b><span>The CIA triad, authentication and authorization, the attacks the papers name, OAuth, JWT and OIDC.</span></span><span class="pm">1.5 h</span></a></li>
-      <li><a href="#refactor-why"><span class="pn">6</span><span class="pt"><b>Code refactoring</b><span>Why and when, the techniques the papers reward, and a practice lab on real exam code.</span></span><span class="pm">1 h</span></a></li>
-      <li><a href="#papers"><span class="pn">&middot;</span><span class="pt"><b>Exam practice</b><span>Past paper answers, scenario trainers, a quiz, a timed mock midterm and a one-page revision sheet.</span></span><span class="pm">2 h</span></a></li>
+      <li><a href="#git-commands"><span class="pn">1</span><span class="pt"><b>Git first (about 1.5 hours)</b><span>It is 6 marks every time and the easiest to collect. Read the Git pages quickly, then do every past task in the Git terminal.</span></span><span class="pm">1.5 h</span></a></li>
+      <li><a href="#choose"><span class="pn">2</span><span class="pt"><b>Models and the scenario questions (2 hours)</b><span>Learn when each model is chosen, then practise in the trainer. This is 4 marks in Q3 plus the Scrum and XP marks in Q4.</span></span><span class="pm">2 h</span></a></li>
+      <li><a href="#sec-attacks"><span class="pn">3</span><span class="pt"><b>Security (1 hour)</b><span>Learn the attack clues and the CIA principles. The papers always give a story and ask you to name it.</span></span><span class="pm">1 h</span></a></li>
+      <li><a href="#refactor-catalog"><span class="pn">4</span><span class="pt"><b>Refactoring (1 hour)</b><span>Five techniques, then the lab.</span></span><span class="pm">1 h</span></a></li>
+      <li><a href="#q-last5"><span class="pn">5</span><span class="pt"><b>The last five papers, then the mock (2 hours)</b><span>Do the questions on paper, mark yourself, then sit the mock midterm.</span></span><span class="pm">2 h</span></a></li>
     </ol>
   </section>
   <section class="howto">
-    <div><h3>How a page works</h3><p>Each topic has a short lesson, the exact things to write in the exam, and a check yourself section. Mark a page understood when you could explain it without the screen. The route at the top fills in as you do.</p></div>
-    <div><h3>Practise, do not just read</h3><p>Every question type has a simulator: a <b>Git terminal</b> that checks your commands, a <b>Kanban board</b>, a <b>spiral stepper</b>, <b>scenario trainers</b> for models, XP, Scrum and attacks, a <b>JWT workbench</b>, an <b>HTTP inspector</b> and a <b>refactoring lab</b>.</p></div>
-    <div><h3>What is not here</h3><p>Design patterns, architecture, testing, ethics and the critical path method belong to the final. They are not in this guide. Past midterm questions on them (a UML pattern in Spring 2023, load testing in Summer 2023) are marked as no longer set.</p></div>
-  </section>
-  <section class="plan-wrap">
-    <h2>Where the marks are</h2>
-    <div class="scroll"><table><thead><tr><th>Question</th><th>Marks</th><th>It is always</th><th>Practise on</th></tr></thead><tbody>
-      <tr><td><b>Q1</b></td><td class="m">6</td><td>Write Git commands for a list of tasks (sometimes 2 marks of Git theory first)</td><td><a href="#git-lab">Git terminal</a></td></tr>
-      <tr><td><b>Q2</b></td><td class="m">2 + 4</td><td>A requirements question, then a security scenario: name the attacks or the violated principles</td><td><a href="#requirements">Requirements</a>, <a href="#sec-attacks">attacks</a></td></tr>
-      <tr><td><b>Q3</b></td><td class="m">2 + 4</td><td>Documentation or requirements, then a scenario where you choose and defend a process model</td><td><a href="#choose">Choose a model</a></td></tr>
-      <tr><td><b>Q4</b></td><td class="m">2 + 4</td><td>Scrum difference, then identify the XP practices or Scrum events in a story</td><td><a href="#scrum">Scrum</a>, <a href="#xp">XP</a></td></tr>
-      <tr><td><b>Q5</b></td><td class="m">2 + 4</td><td>Refactoring in words, then refactor a piece of Java</td><td><a href="#refactor-lab">Refactoring lab</a></td></tr>
-    </tbody></table></div>
+    <div><h3>Not in this guide</h3><p>Design patterns, architecture, testing, ethics and the critical path method are final topics, so they are left out. Past midterm questions on them are marked as outside your syllabus.</p></div>
+    <div><h3>Honest notes</h3><p>Only the Summer 2025 paper has an official solution. The other answers are written from your slides and standard definitions. The slides for requirements and documentation do not exist in your folder, so those pages say so.</p></div>
   </section>
 </article>
 
@@ -53,7 +70,7 @@
     <div class="card"><span class="k">Git: 11 of 11</span><p>A list of tasks to write as commands. Always worth 4 to 6 marks. Newer papers ask a small piece of theory with it.</p></div>
     <div class="card"><span class="k">A model scenario: 11 of 11</span><p>Spiral for risk, Waterfall for stable and approved, Agile for changing requirements. Name it, give reasons from the story, describe how it works.</p></div>
     <div class="card"><span class="k">Security: 10 of 11</span><p>Name the attack or the violated principle for each case, and give the reason in one sentence from the story.</p></div>
-    <div class="card"><span class="k">Refactoring: 11 of 11</span><p>Always a 4 to 6 mark code question. The rubric rewards renaming, encapsulating, extracting and replacing algorithms.</p></div>
+    <div class="card"><span class="k">Refactoring: 11 of 11</span><p>Always a 4 to 6 mark code question. Your syllabus has five techniques: Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object and Extract Class.</p></div>
     <div class="card"><span class="k">API: asked 0 of 11</span><p>API is in the outline (week 4), so it can appear. Learn it briefly: the deck is short and the answers are definitions and comparisons.</p></div>
     <div class="card"><span class="k">Scrum or XP: 11 of 11</span><p>Either a difference between two Scrum ideas, or a story where you name the XP practices or Scrum events inside it.</p></div>
   </div>

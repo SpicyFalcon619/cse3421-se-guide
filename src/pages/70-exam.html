@@ -1,20 +1,30 @@
-<article class="page" id="papers" data-title="Past paper questions" data-group="Exam" hidden>
-  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; real questions, model answers</p><h1>Every theory question from the papers</h1><p class="lede">Forty real questions from Spring 2023 to Summer 2026, grouped by topic. Read the question, answer it on paper, then open the model answer. The scenario questions (which model, which attack, which XP practice) are in the trainers; the Git questions are in the Git pages; the code questions are in the refactoring lab.</p></header>
-  <p class="note"><b class="k">SOURCE</b>Only the Summer 2025 paper comes with an official solution (marked in the label). Every other answer is written from your slides and the standard textbook definitions, in the length the marks need. If your lecturer&rsquo;s wording differs, trust the lecturer.</p>
-  <div data-widget="bank"></div>
+<article class="page" id="q-topic" data-title="Questions by topic" data-group="Questions" hidden>
+  <header class="hero"><p class="eyebrow"><b>Questions</b> &middot; every real question, grouped by topic</p><h1>Questions by topic</h1><p class="lede">Pick a topic and see every question the midterms have asked on it, with the model answer. Write the answer on paper first, then open it. This is the fastest way to see what a topic is really tested on.</p></header>
+  <p class="note"><b class="k">SOURCE</b>Only the Summer 2025 paper has an official solution. Every other answer is written from your slides and the standard definitions. If your lecturer words it differently, trust the lecturer.</p>
+  <div data-widget="qtopic"></div>
 </article>
 
-<article class="page" id="trainer" data-title="Scenario trainer" data-group="Exam" hidden>
+<article class="page" id="q-trimester" data-title="Questions by trimester" data-group="Questions" hidden>
+  <header class="hero"><p class="eyebrow"><b>Questions</b> &middot; all eleven papers, Spring 2023 to Summer 2026</p><h1>Questions by trimester</h1><p class="lede">Choose a trimester and see the whole paper in order, Q1 to Q5, with every answer. Use it to sit a past paper properly: cover the answers, do the paper in 90 minutes, then mark yourself.</p></header>
+  <div data-widget="qpaper"></div>
+</article>
+
+<article class="page" id="q-last5" data-title="Last five trimesters" data-group="Questions" hidden>
+  <header class="hero"><p class="eyebrow"><b>Questions</b> &middot; Spring 2025 to Summer 2026</p><h1>The last five trimesters</h1><p class="lede">The five most recent papers are the best guide to the next one. The table shows what repeats, and below it each paper is laid out in full with its answers.</p></header>
+  <div data-widget="qpaper" data-last="5"></div>
+</article>
+
+<article class="page" id="trainer" data-title="Scenario trainer" data-group="Practice" hidden>
   <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; all the scenario types, mixed</p><h1>Mixed scenario practice</h1><p class="lede">Process models, XP practices, Scrum events, documentation types, attacks and security principles, shuffled together. Use <b>Shuffle</b> and go through them until you stop making mistakes. Every story is the real wording of a past paper, apart from a few marked practice stories.</p></header>
   <div data-widget="scenario" data-set="mix"></div>
 </article>
 
-<article class="page" id="quiz" data-title="Quiz" data-group="Exam" hidden>
-  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; fast recall</p><h1>Multiple-choice quiz</h1><p class="lede">Forty-five quick questions across every topic. Pick a topic, answer, read the one-line reason. The midterm is written, so use this for recall, not for practising how to write.</p></header>
+<article class="page" id="quiz" data-title="Quiz" data-group="Practice" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; fast recall</p><h1>Multiple-choice quiz</h1><p class="lede">Forty-seven quick questions across every topic. Pick a topic, answer, read the one-line reason. The midterm is written, so use this for recall, not for practising how to write.</p></header>
   <div data-widget="quiz"></div>
 </article>
 
-<article class="page" id="mock" data-title="Mock midterm" data-group="Exam" hidden>
+<article class="page" id="mock" data-title="Mock midterm" data-group="Practice" hidden>
   <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; 30 marks, 90 minutes</p><h1>A mock midterm</h1><p class="lede">A fresh paper every time, in the real shape: Q1 Git (6), then 2 + 4 for each of Q2 to Q5, built from real past-paper questions. Start the clock, write your answers on paper, then open each model answer and mark yourself honestly.</p></header>
   <div data-widget="mock"></div>
   <div class="cols">
@@ -23,7 +33,7 @@
   </div>
 </article>
 
-<article class="page" id="cheat" data-title="Revision sheet" data-group="Exam" hidden>
+<article class="page" id="cheat" data-title="Revision sheet" data-group="Practice" hidden>
   <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; the night before</p><h1>The one-page revision sheet</h1><p class="lede">Everything you can be asked, as lists. Read it through once the night before and once in the morning.</p></header>
   <h2>Models</h2>
   <div class="cols">
@@ -54,8 +64,8 @@
   </div>
   <h2>Refactoring</h2>
   <div class="cols">
-    <div class="card"><span class="k">What and when</span><ul><li>Change the inside, never the outside.</li><li>When: rule of three, before a feature, fixing a hard bug, code review.</li><li>Not when: a deadline is near, or a rewrite is easier.</li></ul></div>
-    <div class="card"><span class="k">Smell to technique</span><ul><li>Bad names: Rename. Public field: Encapsulate Field.</li><li>Long method: Extract Method. Slow or clumsy loop: Substitute Algorithm.</li><li>Same code in subclasses: Extract Superclass, Pull Up Method.</li><li>Assigning a parameter: Remove Assignments to Parameter. Reused temp: Split Temporary Variable.</li><li>Magic number: constant. Big class: Extract Class. Forwarding class: Remove Middle Man.</li></ul></div>
-    <div class="card"><span class="k">The four marks</span><ul><li>Rename every variable, method and class: 2.</li><li>Private fields with accessors: 1.</li><li>One structural change or algorithm substitution: 1.</li></ul></div>
+    <div class="card"><span class="k">What and when</span><ul><li>Change the inside, never the outside: same behaviour.</li><li>When: rule of three, before a feature, fixing a hard bug, code review.</li><li>Not when: a deadline is near, or a rewrite is easier.</li></ul></div>
+    <div class="card"><span class="k">The five techniques</span><ul><li><b>Extract Method:</b> a block that does one job becomes a method. Comments naming blocks are the clue.</li><li><b>Inline Method:</b> a pointless one-line method goes back into its caller.</li><li><b>Introduce Explaining Variable:</b> name a hard expression.</li><li><b>Replace Method with Method Object:</b> a method with tangled locals becomes a class, locals become fields.</li><li><b>Extract Class:</b> a class with two jobs becomes two classes.</li></ul></div>
+    <div class="card"><span class="k">In the answer</span><ul><li>Name the technique beside each change.</li><li>Use meaningful names for everything new.</li><li>Behaviour must not change.</li></ul></div>
   </div>
 </article>

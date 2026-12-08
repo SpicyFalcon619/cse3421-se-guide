@@ -41,10 +41,10 @@ SE_WIDGETS.mock = function (el) {
   function scen(set) { var d = SCENARIOS[set], it = pick(d.items); return { it: it, d: d }; }
   function scenText(s) { return '<p>' + seEsc(s.it.text) + '</p><p><b>' + seEsc(s.d.ask) + '</b></p>'; }
   function scenAns(s) { return '<p><b>Answer: ' + seEsc(s.it.ans.join(', ')) + '</b>' + ((s.it.alt || []).length ? ' (also accepted: ' + seEsc(s.it.alt.join(', ')) + ')' : '') + '</p><ul>' + s.it.why.map(function (w) { return '<li>' + seEsc(w) + '</li>'; }).join('') + '</ul>'; }
-  function theory(topics) { return pick(THEORY.filter(function (t) { return topics.indexOf(t.t) >= 0 && t.m <= 4; })); }
+  function theory(topics) { return pick(THEORY.filter(function (t) { return topics.indexOf(t.t) >= 0 && t.m <= 4 && !t.out; })); }
   function build() {
     var g = pick(GIT_TASKS), t2 = theory(['req']), t3 = theory(['docs', 'req']), t4 = theory(['scrum', 'models']), t5 = theory(['refactor']);
-    var s1 = scen('attacks'), s2 = scen('principles'), m = scen('models'), x = scen(Math.random() < .6 ? 'xp' : 'scrum'), r = pick(REFACTOR);
+    var s1 = scen('attacks'), s2 = scen('principles'), m = scen('models'), x = scen(Math.random() < .6 ? 'xp' : 'scrum'), r = pick(REFACTOR.filter(function (x) { return !x.out; }));
     paper = [
       { n: 1, parts: [{ marks: 6, label: g.paper, body: '<ol>' + g.steps.map(function (s) { return '<li>' + seEsc(s) + '</li>'; }).join('') + '</ol><p class="sp-note">Write the commands on paper, then practise or check them in the Git terminal.</p>', ans: '<ol>' + g.model.map(function (c) { return '<li><code>' + seEsc(c) + '</code></li>'; }).join('') + '</ol>' }] },
       { n: 2, parts: [{ marks: 2, label: t2.src, body: '<p>' + seEsc(t2.q) + '</p>', ans: t2.a }, { marks: 2, label: s1.it.src, body: scenText({ it: s1.it, d: { ask: 'Name the attack and explain why.' } }), ans: scenAns(s1) }, { marks: 2, label: s2.it.src, body: scenText({ it: s2.it, d: { ask: 'Which security principle is violated? Explain.' } }), ans: scenAns(s2) }] },

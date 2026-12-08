@@ -5,7 +5,7 @@ function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } }
 
 /* load the data files the way the browser does */
 var ctx = { module: undefined, console: console }; vm.createContext(ctx);
-['data-scenarios.js', 'data-quiz.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
+['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
 var SC = vm.runInContext('SCENARIOS', ctx), Q = vm.runInContext('QUIZ', ctx), T = vm.runInContext('THEORY', ctx), TT = vm.runInContext('TH_TOPICS', ctx), QT = vm.runInContext('QZ_TOPICS', ctx);
 
 var n = 0;
@@ -26,12 +26,30 @@ Q.forEach(function (q, i) { ok(q.o.length === 4 && q.a >= 0 && q.a < 4 && q.q &&
 T.forEach(function (t, i) { ok(t.src && t.q && t.a && t.m && TT[t.t], 'theory #' + i + ' is well formed'); });
 console.log(Q.length + ' quiz questions, ' + T.length + ' theory questions checked');
 
+
+/* every question of every paper points at a real answer */
+var P = vm.runInContext('PAPERS', ctx), G = vm.runInContext('GIT_TASKS', ctx), RF = vm.runInContext('REFACTOR', ctx), np = 0, topics = vm.runInContext('Q_TOPICS', ctx).map(function (t) { return t[0]; }).concat(['outside']);
+ok(P.length === 11, 'eleven papers');
+P.forEach(function (p) {
+  ok(p.parts.length >= 7, p.id + ' has its questions (' + p.parts.length + ')');
+  var total = p.parts.reduce(function (a, x) { return a + x.m; }, 0); ok(total === 30, p.id + ' marks add to 30 (got ' + total + ')');
+  p.parts.forEach(function (x) {
+    np++; var id = p.id + ' Q' + x.n;
+    ok(x.q && x.m && topics.indexOf(x.t) >= 0, id + ' is well formed');
+    var a = x.a; ok(a && (a.th || a.git || a.sc || a.code || a.html), id + ' has an answer');
+    if (a.th) ok(T.some(function (t) { return t.src.indexOf(a.th) >= 0; }), id + ' theory answer found: ' + a.th);
+    if (a.git) ok(G.some(function (t) { return t.id === a.git; }), id + ' git task found');
+    if (a.code) ok(RF.some(function (t) { return t.id === a.code; }), id + ' code answer found');
+    (a.sc || []).forEach(function (r) { ok(SC[r[0]].items.some(function (i) { return i.src.indexOf(r[1]) >= 0; }), id + ' scenario answer found: ' + r[1]); });
+    if (a.code) { var c = RF.filter(function (t) { return t.id === a.code; })[0]; ok(!!c.out === !!x.out, id + ' syllabus flag matches the code snippet'); }
+  });
+});
+console.log(np + ' paper questions checked');
+
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
-var meta = fs.readFileSync(path.join(root, 'src', 'ui-meta.js'), 'utf8');
-(meta.match(/'[a-z0-9-]+'/g) || []).forEach(function (s) { /* page ids in META and ROUTE must exist */ });
-['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'docs', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'papers', 'trainer', 'quiz', 'mock', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
+['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'docs', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'q-topic', 'q-trimester', 'q-last5', 'trainer', 'quiz', 'mock', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
 (html.match(/href="#([a-z0-9-]+)"/g) || []).forEach(function (m) { var id = m.match(/#([a-z0-9-]+)/)[1]; ok(ids[id], 'link target exists: #' + id); });
 
 /* widgets used by pages must be defined */

@@ -54,14 +54,14 @@
   });
   /* ---------- page heroes: numbered kicker, meta line, actions, and a plate ---------- */
   var META = {
-    start: '33 pages &middot; about 8 hours with practice', midterm: '10 min',
+    start: '36 pages &middot; about 8 hours with practice', midterm: '10 min',
     waterfall: '15 min', agile: '15 min', xp: '25 min', scrum: '25 min', kanban: '20 min', spiral: '15 min', choose: '20 min',
     requirements: '25 min', docs: '15 min',
     'git-concepts': '15 min', 'git-commands': '20 min', 'git-branch': '20 min', 'git-undo': '15 min', 'git-remote': '15 min', 'git-exam': '25 min', 'git-lab': 'any time',
     'api-basics': '15 min', 'api-styles': '20 min', 'api-lab': 'any time',
     'sec-basics': '25 min', 'sec-creds': '20 min', 'sec-attacks': '25 min', 'sec-tokens': '25 min', 'sec-lab': 'any time',
-    'refactor-why': '15 min', 'refactor-catalog': '30 min', 'refactor-lab': 'any time',
-    papers: '60 min', trainer: 'any time', quiz: '20 min', mock: '90 min', cheat: '10 min'
+    'refactor-why': '10 min', 'refactor-catalog': '30 min', 'refactor-lab': 'any time',
+    'q-topic': 'any time', 'q-trimester': 'any time', 'q-last5': '2 h', trainer: 'any time', quiz: '20 min', mock: '90 min', cheat: '10 min'
   };
   var ROUTE = [
     { k: 'M', t: 'Models', to: 'waterfall', pages: ['waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose'] },
@@ -70,7 +70,8 @@
     { k: 'A', t: 'API', to: 'api-basics', pages: ['api-basics', 'api-styles', 'api-lab'] },
     { k: 'S', t: 'Security', to: 'sec-basics', pages: ['sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab'] },
     { k: 'Rf', t: 'Refactoring', to: 'refactor-why', pages: ['refactor-why', 'refactor-catalog', 'refactor-lab'] },
-    { k: '30', t: 'Exam', to: 'papers', pages: ['papers', 'trainer', 'quiz', 'mock', 'cheat'] }
+    { k: 'Q', t: 'Questions', to: 'q-topic', pages: ['q-topic', 'q-trimester', 'q-last5'] },
+    { k: '30', t: 'Practice', to: 'trainer', pages: ['trainer', 'quiz', 'mock', 'cheat'] }
   ];
   function routeSVG() {
     var d = doneSet(), W = 92 + (ROUTE.length - 1) * 72, H = 250, xs = [], o = '<svg class="ill route" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The midterm as a route">';

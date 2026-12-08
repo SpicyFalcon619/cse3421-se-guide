@@ -207,3 +207,105 @@
 .mk-mark { font: 600 .8rem var(--mono); color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .mk-mark input { width: 4.5em; }
 .mk .qtext ol, .mk .qtext ul { margin: 4px 0; padding-left: 1.3em; }
+
+/* ---------- Compact heroes: the content starts on the first screen ---------- */
+.page:not(#start) > header.hero, .page:not(#start) > header.hero.has-plate { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-space) + 14px); padding-bottom: 20px; gap: 10px; }
+.page:not(#start) > header.hero .plate { display: none; }
+.page:not(#start) > header.hero.has-plate + *, .page:not(#start) > header.hero + * { margin-top: 22px; }
+.page:not(#start) > header.hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 6px; }
+.page:not(#start) > header.hero .lede { font-size: 1.04rem; max-width: 78ch; margin-bottom: 8px; }
+.page:not(#start) > header.hero .acts { margin-top: 8px; }
+.page:not(#start) > header.hero .chips { margin-top: 10px; }
+
+/* ---------- Slide deck ---------- */
+.deck { display: flex; flex-direction: column; gap: 14px; }
+.dk-read { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 11px 16px; background: var(--Sbg); border-left: 4px solid var(--S); border-radius: 0 var(--r) var(--r) 0; }
+.dk-read b { font: 700 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--S); }
+.dk-read span { font-weight: 700; }
+.dk-read em { font-style: normal; color: var(--muted); font-size: .9rem; flex-basis: 100%; }
+.dk-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dk-steps button { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px 6px 7px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font: 600 .82rem var(--body); cursor: pointer; max-width: 100%; }
+.dk-steps button i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 .72rem var(--mono); font-style: normal; background: var(--tint); color: var(--muted); }
+.dk-steps button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24ch; }
+.dk-steps button:hover { border-color: var(--hl); }
+.dk-steps button.seen i { background: var(--Gbg); color: var(--G); }
+.dk-steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dk-steps button.on i { background: var(--hl); color: var(--on-hl); }
+.dk-stage { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-2); min-width: 0; }
+.slide { display: none; padding: 26px clamp(18px, 4vw, 44px) 34px; font-size: 1.07rem; line-height: 1.68; min-width: 0; }
+.slide.on { display: block; animation: slideIn .35s var(--ease) both; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+.sl-k { font: 700 .68rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sl-t { margin: 6px 0 18px; font: 400 clamp(1.5rem, 2.6vw, 2.05rem)/1.2 var(--display); text-wrap: balance; }
+.sl-lead { margin: 0 0 14px; color: var(--muted); font-size: .98rem; }
+.slide p { max-width: 74ch; margin: 10px 0; }
+.slide ul, .slide ol { max-width: 74ch; padding-left: 1.4em; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+.slide .scroll { margin: 12px 0; }
+.slide .ls-t { font-size: .96rem; }
+.slide .ls-t th { font-size: .7rem; }
+.slide .ls-t td, .slide .ls-t th { padding: 9px 12px; }
+.slide .write, .slide .trap, .slide .note { max-width: 78ch; margin: 14px 0; }
+.slide .cols { margin: 14px 0; }
+.slide code { font-size: .92em; }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.sum-grid .ls-card { background: var(--tint); border: 1px solid var(--rule); border-radius: var(--r); padding: 14px 16px; }
+.sum-grid .ls-card b { display: block; font: 700 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--S); margin-bottom: 4px; }
+.sum-grid .ls-card p { margin: 0; font-size: 1.02rem; }
+.slide.chk details { border: 1px solid var(--rule); border-radius: var(--r); background: var(--bg); margin: 10px 0; max-width: 78ch; }
+.slide.chk details[open] { border-color: var(--S); }
+.slide.chk summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; display: flex; gap: 10px; }
+.slide.chk summary::-webkit-details-marker { display: none; }
+.slide.chk summary::before { content: "?"; color: var(--S); font-family: var(--display); }
+.slide.chk details[open] summary::before { content: "\2713"; color: var(--G); }
+.slide.chk details p { margin: 0; padding: 0 16px 14px 36px; }
+.dk-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dk-nav .btn { padding: 10px 18px; font-size: .92rem; }
+.dk-count { font: 700 .8rem var(--mono); color: var(--muted); min-width: 5ch; text-align: center; }
+.dk-allbtn { margin-left: auto; }
+.deck.all .slide { display: block; border-bottom: 1px dashed var(--rule); animation: none; }
+.deck.all .dk-steps, .deck.all [data-d=prev], .deck.all [data-d=next], .deck.all .dk-count { display: none; }
+@media (max-width: 640px) { .dk-steps button span { max-width: 15ch; } .dk-allbtn { margin-left: 0; } .slide { font-size: 1.02rem; } }
+
+/* ---------- Question blocks ---------- */
+.qq { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); margin: 0 0 16px; overflow: hidden; }
+.qq-h { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: baseline; padding: 10px 16px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.qq-src { font: 700 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--S); }
+.qq-m { font: 700 .72rem var(--mono); color: var(--muted); }
+.qq-tag { font: 700 .62rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--W); background: var(--Wbg); padding: 2px 8px; border-radius: 99px; }
+.qq-body { padding: 14px 18px; font-size: 1.02rem; line-height: 1.6; }
+.qq-body p { margin: 6px 0; max-width: 90ch; }
+.qq-body ol, .qq-body ul { margin: 6px 0; padding-left: 1.4em; }
+.qq-body pre.rf-code { max-height: 340px; }
+.qq details.exam { border: 0; border-top: 1px solid var(--rule); }
+.qq details.exam > summary { padding: 12px 18px; }
+.qq details.exam .in { padding: 4px 18px 18px; }
+.qq .out { border-color: var(--W); }
+.qq-note { margin: 0; padding: 8px 16px; background: var(--Wbg); color: var(--W); font-size: .9rem; font-weight: 600; }
+.qp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.qp-bar .sc-o { font-size: .84rem; padding: 7px 12px; }
+.qp-sum { margin: 0 0 16px; font-size: .96rem; color: var(--muted); max-width: 80ch; }
+.qp-grid th, .qp-grid td { text-align: center; }
+.qp-grid td:first-child, .qp-grid th:first-child { text-align: left; }
+.qp-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--S); }
+.qp-off { color: var(--line); }
+.qs .qq { margin-top: 14px; }
+
+/* Quiet heroes everywhere: no animated drawing behind the headline, no plate */
+.hero canvas.field { display: none; }
+.page > header.hero .plate { display: none; }
+.page > header.hero, .page > header.hero.has-plate { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-space) + 14px); padding-bottom: 20px; gap: 10px; }
+.page > header.hero.has-plate + *, .page > header.hero + * { margin-top: 22px; }
+.page > header.hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 6px; }
+.page > header.hero .lede { font-size: 1.04rem; max-width: 78ch; margin-bottom: 8px; }
+.qq-src { text-transform: none; letter-spacing: .02em; font-size: .8rem; }
+.qp-grid { margin-bottom: 14px; }
+.qp-bar { margin-top: 18px; }
+.qpaper h3, .qp-sum + h3 { margin-top: 10px; }
+
+/* Phone width: long commands and flows wrap instead of widening the page */
+.slide, .qq-body, .write-in { overflow-wrap: anywhere; }
+.slide code, .qq-body code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.slide .write, .slide .note, .slide .trap, .slide .card { max-width: 100%; min-width: 0; }
+.slide .flow { flex-wrap: wrap; }
+.slide pre.rf-code { max-width: 100%; }

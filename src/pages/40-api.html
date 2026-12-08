@@ -34,6 +34,10 @@
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">0</span><div><h3>Six ways to build the same contract</h3><p>An API is a contract; there are several ways to write one. Each style was invented to solve a problem the older style had.</p>
+<div class="flow" aria-label="API styles"><b>RPC</b><span>&rarr;</span><b>SOAP</b><span>&rarr;</span><b>REST</b><span>&rarr;</span><b>GraphQL</b><span>&rarr;</span><b>WebSocket</b><span>&rarr;</span><b>gRPC</b></div>
+<p>RPC and SOAP are the <b>legacy</b> styles. REST is the most common today. GraphQL, WebSocket and gRPC are the <b>current</b> alternatives for particular needs: choosing fields, live two-way messages, and fast service-to-service calls.</p>
+<p>For each one you need: what it is, one strength, one limit and the phrase that gives it away.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>Legacy: RPC and SOAP</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>RPC (Remote Procedure Call)</th><th>SOAP (Simple Object Access Protocol)</th></tr></thead><tbody>
           <tr><td><b>What</b></td><td>The client calls a <b>named operation</b> on a remote machine, like a local function: <code>getTotal(42)</code>. The method and arguments are the request.</td><td>A messaging protocol that commonly carries <b>XML</b>. A message has an <b>Envelope</b> (required) holding an optional <b>Header</b> (security, routing) and a required <b>Body</b> (operation and data).</td></tr>

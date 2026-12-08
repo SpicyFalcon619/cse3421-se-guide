@@ -1,13 +1,14 @@
 /* Refactoring lab: read real exam code, pick the techniques, write your own, compare with a compiled model answer. */
 SE_WIDGETS.refactor = function (el) {
+  var LIST = REFACTOR.filter(function (r) { return !r.out; });
   var idx = 0, picks = {}, checked = {}, shown = {};
-  el.innerHTML = '<div class="card wd rf"><div class="wd-bar"><label class="f">QUESTION <select data-r="sel" aria-label="Choose a question">' + REFACTOR.map(function (r, i) { return '<option value="' + i + '">' + seEsc(r.src + ' (' + r.marks + ' marks)') + '</option>'; }).join('') + '</select></label></div>' +
+  el.innerHTML = '<div class="card wd rf"><div class="wd-bar"><label class="f">QUESTION <select data-r="sel" aria-label="Choose a question">' + LIST.map(function (r, i) { return '<option value="' + i + '">' + seEsc(r.src + ' (' + r.marks + ' marks)') + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="rf-grid"><div class="rf-col"><div class="rf-h">1. The code to refactor</div><pre class="rf-code" data-r="code" tabindex="0"></pre></div>' +
     '<div class="rf-col"><div class="rf-h">2. Which refactorings does it need?</div><div class="sc-opts" data-r="chips"></div><div class="gl-row"><button class="btn pri" type="button" data-r="check">Check my picks</button></div><div data-r="res" aria-live="polite"></div>' +
     '<div class="rf-h">3. Write your refactoring</div><textarea data-r="mine" rows="9" spellcheck="false" placeholder="Write your refactored code here. It is kept in this browser." aria-label="Your refactored code"></textarea>' +
     '<div class="gl-row"><button class="btn" type="button" data-r="model">Show the model answer</button></div><div data-r="mod"></div></div></div></div>';
   var R = {}; Array.prototype.forEach.call(el.querySelectorAll('[data-r]'), function (x) { R[x.dataset.r] = x; });
-  function cur() { return REFACTOR[idx]; }
+  function cur() { return LIST[idx]; }
   function key() { return 'cse3421-rf-' + cur().id; }
   function draw() {
     var r = cur(), p = picks[r.id] || (picks[r.id] = []), done = checked[r.id];
