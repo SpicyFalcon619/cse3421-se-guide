@@ -164,7 +164,7 @@ var EZ = {
     { t: 'Version control, Git and GitHub', cards: [
       { n: 'Version control', x: 'Think of save points in a video game. You can save at any moment and go back to any earlier save, and the system also records who changed what. That is <b>version control</b>.' },
       { n: 'Git', x: '<b>Git</b> is a free program on your computer that keeps those save points for your project. It is a <b>distributed version control system</b>, which means every copy holds the whole history.' },
-      { n: 'GitHub', x: '<b>GitHub</b> is a website that keeps a copy of your Git project online so a team can share it, with extras like pull requests and issues. The one-line difference: Git is the tool, GitHub is the place you put the project to share it.' }
+      { n: 'GitHub', x: '<b>GitHub</b> is a website that keeps a copy of your Git project online so a team can share it, with extras like pull requests and issues. <b>GitLab</b> and <b>Bitbucket</b> do the same job, so the exam answer applies to all of them. The one-line difference: Git is the tool, GitHub is the place you put the project to share it.' }
     ] },
     { t: 'Four words you will keep seeing', cards: [
       { n: 'Repository', a: 'repo', x: 'Your project folder together with the whole history of its saves.' },
@@ -172,11 +172,14 @@ var EZ = {
       { n: 'Branch', x: 'A separate line of work, so you can try something without touching the main version.' },
       { n: 'Merge', x: 'Bringing two lines of work back together.' }
     ] },
-    { t: 'The three places a file passes through', cards: [
+    { t: 'The places a file passes through', lead: 'Three places are on your computer. The fourth is online.', cards: [
       { n: 'Working directory', x: 'Your normal folder, where you create and edit files.' },
       { n: 'Staging area', x: 'A waiting room where you choose which changes go into the next save. You fill it with <code>git add</code>.' },
-      { n: 'Repository', x: 'The saved history. You fill it with <code>git commit</code>.' },
-      { n: 'Why have a waiting room?', x: 'You might have changed five files but want one save for just two of them. Staging lets you pick exactly what goes into each commit, so every commit is one clear change and you can review it before saving. That is the answer to &ldquo;why is staging required?&rdquo;.' }
+      { n: 'Local repository', x: 'The saved history on your own computer. You fill it with <code>git commit</code>. Until you push, only you can see it.' },
+      { n: 'Remote repository', x: 'The shared copy of the project online, on <b>GitHub</b>, <b>GitLab</b> or a similar service. You send your commits to it with <code>git push</code> and bring your teammates&rsquo; work down with <code>git pull</code>, so the whole team works on the same project. The exam phrase is &ldquo;upload everything to GitHub&rdquo;.' }
+    ] },
+    { t: 'Why have a waiting room?', cards: [
+      { n: 'Staging', x: 'You might have changed five files but want one save for just two of them. Staging lets you pick exactly what goes into each commit, so every commit is one clear change and you can review it before saving. That is the answer to &ldquo;why is staging required?&rdquo;.' }
     ] }
   ],
   'git-commands': [

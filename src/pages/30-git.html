@@ -7,15 +7,15 @@
       <div class="beat"><span class="bn">2</span><div><h3>Git against GitHub</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Git</th><th>GitHub</th></tr></thead><tbody>
           <tr><td>A <b>distributed version control system</b></td><td>A <b>cloud platform</b> built around Git</td></tr>
-          <tr><td>Runs <b>locally</b> on your machine; works fully offline</td><td><b>Hosts</b> Git repositories online</td></tr>
+          <tr><td>Runs <b>locally</b> on your machine; works fully offline</td><td><b>Hosts</b> Git repositories online. <b>GitLab</b> and <b>Bitbucket</b> do the same job</td></tr>
           <tr><td>Tracks changes in a repository</td><td>Adds collaboration: pull requests, issues, Actions</td></tr>
           <tr><td>Created by Linus Torvalds in 2005; free and open source</td><td>Owned by Microsoft since 2018; free for public repositories</td></tr></tbody></table></div>
         <p>Short answer for &ldquo;Explain Git and GitHub&rdquo; (Fall 2023, 2 marks): Git is the version control tool that records the history on your computer; GitHub is the website that stores a copy of your repository so a team can share it.</p></div></div>
       <div class="beat"><span class="bn">3</span><div><h3>Four words</h3>
         <div class="ls-gh"><div><b>Repository</b><span>A folder tracked by Git. It has your files plus a hidden <code>.git</code> directory with the whole history.</span></div><div><b>Working directory</b><span>The files you see and edit right now.</span></div><div><b>Staging area (index)</b><span>A draft of your next snapshot. You stage the changes you want in it.</span></div><div><b>Commit</b><span>A permanent snapshot of the staged changes, with a unique SHA hash, author, time and message.</span></div></div></div></div>
-      <div class="beat"><span class="bn">4</span><div><h3>The three states</h3>
-        <div class="flow" aria-label="The three states of Git"><b>Working directory</b><span>git add &rarr;</span><b>Staging area</b><span>git commit &rarr;</span><b>Local repository</b></div>
-        <p>Every file is in one of three states: <b>modified</b> (changed in the working directory), <b>staged</b> (marked for the next commit) or <b>committed</b> (safely stored). <code>git add</code> moves a change forward one step; <code>git commit</code> moves it forward again.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>The three states, and the remote</h3>
+        <div class="flow" aria-label="The places a file passes through"><b>Working directory</b><span>git add &rarr;</span><b>Staging area</b><span>git commit &rarr;</span><b>Local repository</b><span>git push &rarr;</span><b>Remote repository (GitHub, GitLab)</b></div>
+        <p>Every file is in one of three states: <b>modified</b> (changed in the working directory), <b>staged</b> (marked for the next commit) or <b>committed</b> (safely stored). <code>git add</code> moves a change forward one step; <code>git commit</code> moves it forward again. These three live on your computer. The <b>remote repository</b> is a fourth place, the shared copy on GitHub or GitLab: <code>git push</code> uploads your commits to it, and <code>git pull</code> or <code>git fetch</code> brings other people&rsquo;s commits down.</p></div></div>
       <div class="beat"><span class="bn">5</span><div><h3>Why staging exists (Spring 2026 Q1a, 2 marks)</h3>
         <p>Staging lets you choose <b>exactly which changes go into a commit</b>, so each commit is small and focused, and files you do not want saved stay out. <b>Example:</b> you edited <code>index.html</code> and <code>style.css</code>, and a <code>debug.log</code> was generated. You run <code>git add index.html style.css</code> and commit. The log file is not recorded. Without staging, every change in the folder would have to be saved together.</p></div></div>
       <div class="beat"><span class="bn">6</span><div><h3>First-time setup</h3>

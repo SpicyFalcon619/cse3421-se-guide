@@ -135,19 +135,20 @@ var CMP = {
     ], pick: 'Ask who would read the sentence.' }
   ],
   'git-concepts': [
-    { t: 'Git against GitHub', head: ['', 'Git', 'GitHub'], rows: [
+    { t: 'Git against GitHub', head: ['', 'Git', 'GitHub (or GitLab)'], rows: [
       ['What it is', 'A version control program', 'A website that hosts Git projects'],
       ['Where it runs', 'On your own computer', 'Online'],
       ['Needs internet', 'No', 'Yes'],
       ['Job', 'Keeps the history of your files', 'Shares the project and helps a team work together'],
-      ['Features', 'Commit, branch, merge, reset', 'Push, pull, pull requests, issues']
+      ['Features', 'Commit, branch, merge, reset', 'Push, pull, pull requests, issues. GitLab and Bitbucket do the same job.']
     ], pick: 'Git is the tool. GitHub is the place to share.' },
-    { t: 'The three places a file passes through', head: ['', 'Working directory', 'Staging area', 'Repository'], rows: [
-      ['Plain words', 'Your normal folder', 'A waiting room', 'The saved history'],
-      ['What is there', 'Files you are editing', 'Changes chosen for the next save', 'All commits'],
-      ['How a file gets in', 'You create or edit it', 'git add', 'git commit'],
-      ['If you stop here', 'Not saved by Git', 'Not yet saved', 'Safely saved']
-    ], pick: 'Edit, then add, then commit.' }
+    { t: 'The four places a file passes through', lead: 'The first three are on your computer. The remote is the online copy on GitHub, GitLab or a similar service.', head: ['', 'Working directory', 'Staging area', 'Local repository', 'Remote repository'], rows: [
+      ['Where it is', 'Your computer', 'Your computer', 'Your computer', 'GitHub, GitLab or similar, online'],
+      ['Plain words', 'Your normal folder', 'A waiting room', 'The saved history on your machine', 'The shared online copy'],
+      ['What is there', 'Files you are editing', 'Changes chosen for the next save', 'All your commits', 'The commits you have pushed, which the whole team can see'],
+      ['How a file gets in', 'You create or edit it', 'git add', 'git commit', 'git push (and git pull brings other people’s work down)'],
+      ['If you stop here', 'Not saved by Git', 'Not yet saved', 'Safe on your computer, but teammates cannot see it', 'Safe and shared']
+    ], pick: 'Edit, add, commit, then push. Down again with pull.' }
   ],
   'git-commands': [
     { t: 'init against clone', head: ['', 'git init', 'git clone'], rows: [
