@@ -82,8 +82,9 @@
       nodes.forEach(function (n, k) { n.classList.toggle('on', k === cur); });
       btns.forEach(function (b, k) { b.classList.toggle('on', k === cur); b.classList.toggle('seen', k < cur); });
       prevB.disabled = cur === 0; cnt.textContent = (cur + 1) + ' / ' + nodes.length;
-      if (cur === nodes.length - 1 && nx) nextB.innerHTML = 'Next topic: ' + nx.querySelector('b').textContent + ' &#8594;'; else nextB.innerHTML = 'Next &#8594;';
-      if (scroll) { var r = deck.getBoundingClientRect(); if (r.top < 70 || r.top > 300) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' }); }
+      if (cur === nodes.length - 1 && nx) { nextB.innerHTML = 'Next topic &#8594;'; nextB.title = 'Next topic: ' + nx.querySelector('b').textContent; } else { nextB.innerHTML = 'Next &#8594;'; nextB.title = ''; }
+      /* The Previous and Next bar is docked at the bottom of the screen, so it never moves. Scroll only when the new slide starts above the visible area. */
+      if (scroll) { var r = nodes[cur].getBoundingClientRect(); if (r.top < 60) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'auto' }); }
     }
     function apply(on) {
       deck.classList.toggle('all', on);
@@ -109,5 +110,6 @@
     });
     show(0);
     apply(wantAll());
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { nav.classList.toggle('off', !en[0].isIntersecting); }, { rootMargin: '0px 0px -60px 0px' }).observe(stage);
   });
 })();
