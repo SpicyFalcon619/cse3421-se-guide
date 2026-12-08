@@ -41,7 +41,8 @@
     var stage = el('div', 'dk-stage'), nav = el('div', 'dk-nav');
     slides.forEach(function (s, i) { var k2 = el('div', 'sl-k', 'Slide ' + (i + 1) + ' of ' + slides.length); var t = el('h2', 'sl-t', esc(s.title)); s.node.insertBefore(t, s.node.firstChild); s.node.insertBefore(k2, s.node.firstChild); stage.appendChild(s.node); });
     var nx = p.querySelector('.pager .nx');
-    nav.innerHTML = '<button type="button" class="btn" data-d="prev">&#8592; Previous</button><span class="dk-count"></span><button type="button" class="btn pri" data-d="next">Next &#8594;</button><button type="button" class="btn dk-allbtn" data-d="all">Show all slides</button>';
+    nav.innerHTML = '<button type="button" class="btn" data-d="prev">&#8592; Previous</button><span class="dk-count"></span><button type="button" class="btn pri" data-d="next">Next &#8594;</button>';
+    top.appendChild(el('button', 'btn dk-allbtn', 'Show all slides on one page')); top.lastChild.type = 'button'; top.lastChild.dataset.d = 'all';
     deck.appendChild(top); deck.appendChild(steps); deck.appendChild(stage); deck.appendChild(nav);
     lesson.parentNode.replaceChild(deck, lesson);
     if (tw && window.SE_WIDGETS && SE_WIDGETS.topicq) SE_WIDGETS.topicq(tw);
@@ -61,7 +62,11 @@
       if (b.dataset.i !== undefined && b.closest('.dk-steps')) show(+b.dataset.i, true);
       else if (b.dataset.d === 'prev') show(cur - 1, true);
       else if (b.dataset.d === 'next') { if (cur === nodes.length - 1 && nx) { location.hash = nx.getAttribute('href'); } else show(cur + 1, true); }
-      else if (b.dataset.d === 'all') { var on = deck.classList.toggle('all'); b.textContent = on ? 'Back to one at a time' : 'Show all slides'; }
+      else if (b.dataset.d === 'all') {
+        var on = deck.classList.toggle('all'); b.textContent = on ? 'Back to one slide at a time' : 'Show all slides on one page';
+        deck.querySelector('.dk-read em').textContent = on ? 'Showing all ' + nodes.length + ' slides on one page. Scroll down through them.' : 'Go through the slides below one at a time.';
+        var r = deck.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' });
+      }
     });
     document.addEventListener('keydown', function (e) {
       if (p.hidden || e.altKey || e.ctrlKey || e.metaKey) return;

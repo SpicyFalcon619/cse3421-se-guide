@@ -309,3 +309,11 @@
 .slide .write, .slide .note, .slide .trap, .slide .card { max-width: 100%; min-width: 0; }
 .slide .flow { flex-wrap: wrap; }
 .slide pre.rf-code { max-width: 100%; }
+
+/* The all-slides switch lives at the top of the deck, where the change is visible */
+.dk-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dk-top .dk-read { flex: 1 1 320px; }
+.dk-top .dk-allbtn { margin-left: 0; flex: none; }
+.deck.all .dk-nav { display: none; }
+.deck.all .dk-read { background: var(--Gbg); border-left-color: var(--G); }
+.deck.all .slide { margin: 0; padding-top: 22px; padding-bottom: 26px; }
