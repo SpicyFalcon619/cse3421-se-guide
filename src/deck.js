@@ -1,16 +1,16 @@
-/* Turns every lesson into a slide deck: numbered slides, Previous and Next, which of YOUR slides to open,
-   an "In short" slide, a "Check yourself" slide, and the real exam questions on the topic as the last slide. */
+/* Turns every lesson into a slide deck in three parts:
+   1. Understand it: one idea at a time in everyday words, then the technical term (from EZ).
+   2. Exam details: the fuller tables and the wording the exam wants.
+   3. Finish: In short, Check yourself, and the real exam questions on the topic.
+   Nothing here asks the reader to open anything else. */
 (function () {
-  var READ = {
-    waterfall: 'Deck 02 (Waterfall and XP), slides 4 to 7', agile: 'Deck 02 (Waterfall and XP), slides 8 to 11', xp: 'Deck 02 (Waterfall and XP), slides 12 to 46',
-    scrum: 'Deck 03 (Scrum, Kanban and Scrumban), slides 3 to 36', kanban: 'Deck 03 (Scrum, Kanban and Scrumban), slides 37 to 59', spiral: 'Deck 04 (Spiral Model), all slides',
-    choose: 'No deck. This page ties the models together.', requirements: 'No slide deck for this in your folder. This page is the whole lesson.', docs: 'No slide deck for this in your folder. This page is the whole lesson.',
-    'git-concepts': 'Deck 05 (Git and GitHub), slides 2 to 6', 'git-commands': 'Deck 05 (Git and GitHub), slides 7 to 11', 'git-branch': 'Deck 05 (Git and GitHub), slides 12 to 15', 'git-undo': 'Deck 05 (Git and GitHub), slide 11',
-    'git-remote': 'Deck 05 (Git and GitHub), slides 16 to 21', 'git-exam': 'No deck. This is how to write the answer in the exam.',
-    'api-basics': 'Deck 06 (API), slides 2 to 6', 'api-styles': 'Deck 06 (API), slides 7 to 18',
-    'sec-basics': 'Deck 07 (Web Application Security), slides 2 to 6', 'sec-creds': 'Deck 07 (Web Application Security), slides 7 to 15', 'sec-attacks': 'Deck 07 (Web Application Security), slides 16 to 19, plus the attacks the papers name',
-    'sec-tokens': 'Deck 07 (Web Application Security), slides 20 to 37',
-    'refactor-why': 'Deck 08 (Code Refactoring), the first pages: what and why', 'refactor-catalog': 'Deck 08 (Code Refactoring), the pages on Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object and Extract Class'
+  var SRC = {
+    waterfall: 'lecture deck 02', agile: 'lecture deck 02', xp: 'lecture deck 02', scrum: 'lecture deck 03', kanban: 'lecture deck 03', spiral: 'lecture deck 04',
+    'git-concepts': 'lecture deck 05', 'git-commands': 'lecture deck 05', 'git-branch': 'lecture deck 05', 'git-undo': 'lecture deck 05', 'git-remote': 'lecture deck 05',
+    'api-basics': 'lecture deck 06', 'api-styles': 'lecture deck 06', 'sec-basics': 'lecture deck 07', 'sec-creds': 'lecture deck 07', 'sec-tokens': 'lecture deck 07',
+    'sec-attacks': 'lecture deck 07, plus the attacks that the past papers name', 'refactor-why': 'lecture deck 08', 'refactor-catalog': 'lecture deck 08 (only the five techniques on your syllabus)',
+    requirements: 'standard textbook definitions and the past-paper solutions, because there is no lecture deck for this', docs: 'standard textbook definitions and the past-paper solutions, because there is no lecture deck for this',
+    choose: 'the past papers'
   };
   var TOPICQ = {
     waterfall: 'waterfall', agile: 'agile', xp: 'xp', scrum: 'scrum', kanban: 'kanban', spiral: 'spiral', choose: 'models', requirements: 'req', docs: 'docs',
@@ -19,31 +19,55 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  [].slice.call(document.querySelectorAll('article.page')).forEach(function (p, pi, all) {
+  function ezCard(c) {
+    var o = '<div class="ez-c"><h3>' + c.n + (c.a ? '<small>also called ' + c.a + '</small>' : '') + '</h3>';
+    o += '<div class="ez-r p"><b>In everyday words</b><p>' + c.p + '</p></div>';
+    o += '<div class="ez-r t"><b>The technical meaning</b><p>' + c.t + '</p></div>';
+    if (c.u) o += '<div class="ez-r u"><b>' + (c.ul || 'Use it when') + '</b><p>' + c.u + '</p></div>';
+    if (c.e) o += '<div class="ez-r e"><b>Example</b><p>' + c.e + '</p></div>';
+    return o + '</div>';
+  }
+
+  [].slice.call(document.querySelectorAll('article.page')).forEach(function (p) {
     var lesson = p.querySelector('.lesson'); if (!lesson) return;
-    var beats = [].slice.call(lesson.querySelectorAll('.ls-main > .beat')), slides = [];
-    beats.forEach(function (b) {
+    var slides = [];
+    (window.EZ && EZ[p.id] || []).forEach(function (z) {
+      var s = el('article', 'slide ez');
+      if (z.lead) s.appendChild(el('p', 'sl-lead', z.lead));
+      s.appendChild(el('div', 'ez-g n' + z.cards.length, z.cards.map(ezCard).join('')));
+      slides.push({ title: z.t, node: s, part: 'Understand it' });
+    });
+    [].slice.call(lesson.querySelectorAll('.ls-main > .beat')).forEach(function (b) {
       var inner = b.querySelector(':scope > div'), h = inner.querySelector(':scope > h3'), s = el('article', 'slide');
       var title = h ? h.textContent : 'Slide'; if (h) h.remove();
       while (inner.firstChild) s.appendChild(inner.firstChild);
-      slides.push({ title: title, node: s });
+      slides.push({ title: title, node: s, part: 'Exam details' });
     });
     var side = [].slice.call(lesson.querySelectorAll('.ls-side .ls-card'));
-    if (side.length) { var sm = el('article', 'slide sum'); var grid = el('div', 'sum-grid'); side.forEach(function (c) { grid.appendChild(c); }); sm.appendChild(grid); slides.push({ title: 'In short', node: sm }); }
+    if (side.length) { var sm = el('article', 'slide sum'), grid = el('div', 'sum-grid'); side.forEach(function (c) { grid.appendChild(c); }); sm.appendChild(grid); slides.push({ title: 'In short', node: sm, part: 'Finish' }); }
     var chk = lesson.querySelector('.ls-check');
-    if (chk) { var cs = el('article', 'slide chk'); var k = chk.querySelector('.k'); if (k) k.remove(); cs.appendChild(el('p', 'sl-lead', 'Cover the answer, say it out loud, then open it.')); while (chk.firstChild) cs.appendChild(chk.firstChild); slides.push({ title: 'Check yourself', node: cs }); }
+    if (chk) { var cs = el('article', 'slide chk'), k = chk.querySelector('.k'); if (k) k.remove(); cs.appendChild(el('p', 'sl-lead', 'Cover the answer, say it out loud, then open it.')); while (chk.firstChild) cs.appendChild(chk.firstChild); slides.push({ title: 'Check yourself', node: cs, part: 'Finish' }); }
     var tq = TOPICQ[p.id], tw = null;
-    if (tq) { var qs = el('article', 'slide qs'); qs.appendChild(el('p', 'sl-lead', 'The real questions from the past papers on this topic, with answers. Try each one on paper first.')); var w = el('div'); w.dataset.widget = 'topicq'; w.dataset.topic = tq; qs.appendChild(w); tw = w; slides.push({ title: 'Real exam questions', node: qs }); }
+    if (tq) { var qs = el('article', 'slide qs'); qs.appendChild(el('p', 'sl-lead', 'The real questions from the past papers on this topic, with answers. Try each one on paper first.')); var w = el('div'); w.dataset.widget = 'topicq'; w.dataset.topic = tq; qs.appendChild(w); tw = w; slides.push({ title: 'Real exam questions', node: qs, part: 'Finish' }); }
 
-    var deck = el('section', 'deck'), top = el('div', 'dk-top'), read = READ[p.id];
-    top.appendChild(el('div', 'dk-read', '<b>Read first</b><span>' + esc(read || 'This page') + '</span>' + (read && read.indexOf('No ') !== 0 ? '<em>Skim your slides first, then go through the slides below one at a time.</em>' : '<em>Go through the slides below one at a time.</em>')));
-    var steps = el('ol', 'dk-steps'); slides.forEach(function (s, i) { var li = el('li'); li.innerHTML = '<button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + esc(s.title) + '</span></button>'; steps.appendChild(li); });
+    var hasEz = slides.some(function (s) { return s.part === 'Understand it'; });
+    var deck = el('section', 'deck'), top = el('div', 'dk-top');
+    top.appendChild(el('div', 'dk-read', '<b>Start here</b><span>' + (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.') + '</span><em>' + (hasEz ? 'Part 1 explains every idea in everyday words, so you can understand it first. Part 2 has the exam details.' : 'Everything you need is on this page.') + ' You do not need your lecture slides.</em>'));
+    var steps = el('ol', 'dk-steps'), last = '';
+    slides.forEach(function (s, i) {
+      if (s.part !== last && hasEz) { steps.appendChild(el('li', 'dk-sep', esc(s.part))); last = s.part; }
+      var li = el('li'); li.innerHTML = '<button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + esc(s.title) + '</span></button>'; steps.appendChild(li);
+    });
     var stage = el('div', 'dk-stage'), nav = el('div', 'dk-nav');
-    slides.forEach(function (s, i) { var k2 = el('div', 'sl-k', 'Slide ' + (i + 1) + ' of ' + slides.length); var t = el('h2', 'sl-t', esc(s.title)); s.node.insertBefore(t, s.node.firstChild); s.node.insertBefore(k2, s.node.firstChild); stage.appendChild(s.node); });
+    slides.forEach(function (s, i) {
+      var kk = el('div', 'sl-k', (hasEz ? esc(s.part) + ' &middot; ' : '') + 'Slide ' + (i + 1) + ' of ' + slides.length), t = el('h2', 'sl-t', esc(s.title));
+      s.node.insertBefore(t, s.node.firstChild); s.node.insertBefore(kk, s.node.firstChild); stage.appendChild(s.node);
+    });
     var nx = p.querySelector('.pager .nx');
     nav.innerHTML = '<button type="button" class="btn" data-d="prev">&#8592; Previous</button><span class="dk-count"></span><button type="button" class="btn pri" data-d="next">Next &#8594;</button>';
-    top.appendChild(el('button', 'btn dk-allbtn', 'Show all slides on one page')); top.lastChild.type = 'button'; top.lastChild.dataset.d = 'all';
+    var allBtn = el('button', 'btn dk-allbtn', 'Show all slides on one page'); allBtn.type = 'button'; allBtn.dataset.d = 'all'; top.appendChild(allBtn);
     deck.appendChild(top); deck.appendChild(steps); deck.appendChild(stage); deck.appendChild(nav);
+    if (SRC[p.id]) deck.appendChild(el('p', 'dk-src', 'Built from ' + esc(SRC[p.id]) + ' and what the past midterms need. You do not need to open any of it.'));
     lesson.parentNode.replaceChild(deck, lesson);
     if (tw && window.SE_WIDGETS && SE_WIDGETS.topicq) SE_WIDGETS.topicq(tw);
 
@@ -64,7 +88,7 @@
       else if (b.dataset.d === 'next') { if (cur === nodes.length - 1 && nx) { location.hash = nx.getAttribute('href'); } else show(cur + 1, true); }
       else if (b.dataset.d === 'all') {
         var on = deck.classList.toggle('all'); b.textContent = on ? 'Back to one slide at a time' : 'Show all slides on one page';
-        deck.querySelector('.dk-read em').textContent = on ? 'Showing all ' + nodes.length + ' slides on one page. Scroll down through them.' : 'Go through the slides below one at a time.';
+        deck.querySelector('.dk-read span').textContent = on ? 'Showing all ' + nodes.length + ' slides on one page. Scroll down through them.' : (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.');
         var r = deck.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 80, behavior: 'smooth' });
       }
     });

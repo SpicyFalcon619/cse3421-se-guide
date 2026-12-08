@@ -1,5 +1,5 @@
 <article class="page" id="git-concepts" data-title="Git concepts" data-group="Git" hidden>
-  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 2&ndash;6 &middot; in 11 of 11 papers</p><h1>Git and GitHub: the ideas</h1><p class="lede">Q1 is always a list of Git tasks worth 4 to 6 marks. Everything rests on one picture: three places your files can be, and two commands that move them.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; in 11 of 11 papers</p><h1>Git and GitHub: the ideas</h1><p class="lede">Q1 is always a list of Git tasks worth 4 to 6 marks. Everything rests on one picture: three places your files can be, and two commands that move them.</p></header>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
@@ -36,14 +36,10 @@ git config --list</code></pre>
 </article>
 
 <article class="page" id="git-commands" data-title="Core commands" data-group="Git" hidden>
-  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 7&ndash;11</p><h1>Start a repository, stage, commit, look</h1><p class="lede">The commands you will type on every Git question, with what each one does and the one detail the exam checks.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; the commands</p><h1>Start a repository, stage, commit, look</h1><p class="lede">The commands you will type on every Git question, with what each one does and the one detail the exam checks.</p></header>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
-      <div class="beat"><span class="bn">0</span><div><h3>What these commands do</h3><p>You use Git by typing commands in a terminal. About ten commands cover almost every exam task. They follow one loop, and you do it over and over:</p>
-<div class="flow" aria-label="The Git loop"><b>Edit files</b><span>&rarr;</span><b>git add</b><span>&rarr;</span><b>git commit</b></div>
-<p>Before that loop you start a repository with <code>git init</code> (a new one) or <code>git clone</code> (a copy of one on GitHub). Afterwards you look at what happened with <code>git status</code>, <code>git log</code> and <code>git diff</code>.</p>
-<p><b>In the exam:</b> write the exact command for each task in the order given. The slides here show each command, and the Git terminal lets you try them.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>Starting: init or clone</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Use it when</th></tr></thead><tbody>
           <tr><td><code>git init</code></td><td>You start from scratch in a folder. Creates the <code>.git</code> folder: &ldquo;initiate a repository&rdquo;.</td></tr>
@@ -78,7 +74,7 @@ git commit -am "Update styles"   # stage tracked files and commit, in one step</
 </article>
 
 <article class="page" id="git-branch" data-title="Branches and merging" data-group="Git" hidden>
-  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 12&ndash;15</p><h1>Branches, merging and conflicts</h1><p class="lede">A branch is an independent line of development. Most Git questions are &ldquo;create these branches, commit different files in each, then merge everything&rdquo;.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; branches and merging</p><h1>Branches, merging and conflicts</h1><p class="lede">A branch is an independent line of development. Most Git questions are &ldquo;create these branches, commit different files in each, then merge everything&rdquo;.</p></header>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
@@ -125,13 +121,10 @@ background: red;
 </article>
 
 <article class="page" id="git-undo" data-title="Undoing changes" data-group="Git" hidden>
-  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slide 11</p><h1>Undo: restore, revert and reset</h1><p class="lede">&ldquo;Revert back to the previous commit&rdquo; appears in many papers. Know which command goes with which wording.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; going back</p><h1>Undo: restore, revert and reset</h1><p class="lede">&ldquo;Revert back to the previous commit&rdquo; appears in many papers. Know which command goes with which wording.</p></header>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
-      <div class="beat"><span class="bn">0</span><div><h3>Going back: three different meanings</h3><p>Exam tasks say &ldquo;go back to the previous commit&rdquo;, &ldquo;delete the last commit&rdquo; or &ldquo;revert&rdquo;. They sound alike but they are different commands. Some keep the history; some destroy it.</p>
-<div class="cols"><div class="card"><span class="k">Keeps history</span><p><code>git revert</code> makes a new commit that undoes an old one.</p></div><div class="card"><span class="k">Rewrites history</span><p><code>git reset</code> moves the branch back and can throw the later commits away.</p></div></div>
-<p>The next slides show each command and which phrase in a question points at which one.</p></div></div>
       <div class="beat"><span class="bn">1</span><div><h3>The undo commands</h3>
         <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Effect</th><th>Safe?</th></tr></thead><tbody>
           <tr><td><code>git restore file.txt</code></td><td>Discard your changes in the working directory</td><td>Loses the edits</td></tr>
@@ -160,7 +153,7 @@ background: red;
 </article>
 
 <article class="page" id="git-remote" data-title="Remotes and GitHub" data-group="Git" hidden>
-  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 16&ndash;21</p><h1>Remote repositories: push, pull, fetch</h1><p class="lede">&ldquo;Upload your work to GitHub&rdquo; and &ldquo;get the latest version&rdquo; are the last lines of most Git questions.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; sharing with GitHub</p><h1>Remote repositories: push, pull, fetch</h1><p class="lede">&ldquo;Upload your work to GitHub&rdquo; and &ldquo;get the latest version&rdquo; are the last lines of most Git questions.</p></header>
   <section class="lesson">
     <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
     <div class="ls-grid"><div class="ls-main">
@@ -178,7 +171,7 @@ background: red;
           <tr><td><code>git remote -v</code></td><td>List the connected remotes</td></tr></tbody></table></div>
         <p>If a push is rejected, the remote has work you do not. Run <code>git pull</code> first, fix any conflicts, then push again. The terminal has a button that makes a teammate push, so you can see this.</p></div></div>
       <div class="beat"><span class="bn">3</span><div><h3>GitHub setup in one breath</h3><p>Create an account (free plan; students can apply for the Student Developer Pack), set up <b>SSH</b> so you do not type a password every time (generate a key with <code>ssh-keygen -t ed25519 -C "you@email.com"</code>, add the public key under Settings &rarr; SSH keys, test with <code>ssh -T git@github.com</code>), then create a repository with &ldquo;New repository&rdquo;, and connect it with <code>git remote add origin</code>. Clone URLs can be HTTPS (<code>https://github.com/user/project.git</code>) or SSH (<code>git@github.com:user/project.git</code>).</p></div></div>
-      <div class="beat"><span class="bn">4</span><div><h3>Best practices (slide 20)</h3>
+      <div class="beat"><span class="bn">4</span><div><h3>Best practices</h3>
         <ul><li><b>Commit often</b>: small focused commits are easier to review and revert.</li><li><b>Write good messages</b>: imperative mood, explain why.</li><li><b>Pull before push</b>: avoids rejected pushes and conflicts.</li><li><b>Never force-push main</b>: <code>--force</code> rewrites remote history.</li><li><b>Use .gitignore early</b> for secrets, <code>node_modules</code>, build output and OS files.</li><li><b>Review before commit</b> with <code>git diff</code> and <code>git status</code>.</li></ul></div></div>
     </div><aside class="ls-side">
       <div class="ls-card"><b>In one line</b><p><code>push</code> uploads, <code>pull</code> downloads and merges, <code>fetch</code> downloads only.</p></div>

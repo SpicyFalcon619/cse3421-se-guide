@@ -6,7 +6,11 @@ Live site: https://spicyfalcon619.github.io/cse3421-se-guide/
 
 ## How it works
 
-Every topic is a short **slide deck** in plain words. A "Read first" line says which of your own slide decks (and which slides) to open alongside. The slides end with **In short**, **Check yourself** and **the real exam questions on that topic, with answers**.
+Every topic is a short **slide deck**, and the guide is fully self-contained: you do not need the lecture slides. Each deck has three parts:
+
+1. **Understand it**: one idea per card, in everyday words first, then the technical meaning, when to use it, and an example (for every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique).
+2. **Exam details**: the fuller tables and the wording the exam wants.
+3. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
 
 | Part | Pages |
 | --- | --- |
@@ -54,7 +58,8 @@ Pushing to `main` runs the workflow: all tests, the build, then deploy to GitHub
 ```
 src/shell.html          page frame and navigation
 src/pages/*.html        the lessons (each beat becomes a slide)
-src/deck.js             turns lessons into slide decks
+src/deck.js             turns lessons into slide decks (Understand it, Exam details, Finish)
+src/data-ez.js          the plain-language slides: every concept in everyday words and technical terms
 src/data-papers.js      every question of the eleven papers, pointing at its answer
 src/widgets-papers.js   the question browsers (by topic, by trimester, inside each deck)
 src/git-engine.js       the Git engine

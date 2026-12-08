@@ -317,3 +317,27 @@
 .deck.all .dk-nav { display: none; }
 .deck.all .dk-read { background: var(--Gbg); border-left-color: var(--G); }
 .deck.all .slide { margin: 0; padding-top: 22px; padding-bottom: 26px; }
+
+/* "Understand it" slides: one idea per card, plain words first */
+.slide.ez .sl-lead { margin-bottom: 16px; font-size: 1.04rem; }
+.ez-g { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); align-items: start; }
+.ez-g.n1 { grid-template-columns: minmax(0, 780px); }
+.ez-g.n2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ez-c { border: 1px solid var(--rule); border-top: 3px solid var(--S); border-radius: var(--r-lg); background: var(--surface); padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: var(--sh-1); }
+.ez-c h3 { margin: 0; font: 400 1.4rem/1.2 var(--display); }
+.ez-c h3 small { display: block; margin-top: 4px; font: 500 .8rem var(--body); color: var(--muted); }
+.ez-r b { display: block; margin-bottom: 3px; font: 700 .64rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ez-r p { margin: 0; max-width: none; font-size: 1rem; line-height: 1.55; }
+.ez-r.p { background: var(--Gbg); border-radius: var(--r); padding: 10px 12px; }
+.ez-r.p b { color: var(--G); }
+.ez-r.p p { font-size: 1.06rem; font-weight: 500; }
+.ez-r.t b { color: var(--S); }
+.ez-r.u b { color: var(--W); }
+.ez-r.e p { background: var(--tint); padding: 8px 10px; border-radius: var(--r-sm); }
+.ez-r.e b { color: var(--A); }
+.ez-c code { font-size: .88em; }
+.dk-sep { align-self: center; padding: 0 2px 0 12px; font: 700 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.dk-steps .dk-sep:first-child { padding-left: 0; }
+.dk-src { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+.dk-sep { flex-basis: 100%; padding: 6px 0 0; }
+.dk-steps .dk-sep:first-child { padding-top: 0; }

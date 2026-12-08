@@ -5,7 +5,7 @@ function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } }
 
 /* load the data files the way the browser does */
 var ctx = { module: undefined, console: console }; vm.createContext(ctx);
-['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
+['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
 var SC = vm.runInContext('SCENARIOS', ctx), Q = vm.runInContext('QUIZ', ctx), T = vm.runInContext('THEORY', ctx), TT = vm.runInContext('TH_TOPICS', ctx), QT = vm.runInContext('QZ_TOPICS', ctx);
 
 var n = 0;
@@ -46,6 +46,17 @@ P.forEach(function (p) {
 });
 console.log(np + ' paper questions checked');
 
+
+/* the plain-language slides */
+var EZ = vm.runInContext('EZ', ctx), nz = 0;
+Object.keys(EZ).forEach(function (pid) {
+  EZ[pid].forEach(function (z, i) {
+    ok(z.t && z.cards && z.cards.length >= 1 && z.cards.length <= 5, pid + ' slide ' + (i + 1) + ' has 1 to 5 cards');
+    z.cards.forEach(function (c) { nz++; ok(c.n && c.p && c.t, pid + ' card "' + c.n + '" has a name, everyday words and the technical meaning'); ok(c.p.length < 330, pid + ' card "' + c.n + '" keeps the everyday words short (' + c.p.length + ')'); });
+  });
+});
+console.log(nz + ' plain-language cards checked');
+
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
@@ -57,5 +68,6 @@ var widgetSrc = fs.readdirSync(path.join(root, 'src')).filter(function (f) { ret
 var used = {}; (html.match(/data-widget="([a-z]+)"/g) || []).forEach(function (m) { used[m.match(/"([a-z]+)"/)[1]] = 1; });
 Object.keys(used).forEach(function (w) { ok(new RegExp('SE_WIDGETS\\.' + w + '\\s*=').test(widgetSrc), 'widget defined: ' + w); });
 (html.match(/data-widget="scenario" data-set="([a-z]+)"/g) || []).forEach(function (m) { var s = m.match(/data-set="([a-z]+)"/)[1]; ok(SC[s], 'scenario set exists: ' + s); });
+Object.keys(EZ).forEach(function (pid) { ok(ids[pid], 'plain-language slides belong to a real page: ' + pid); });
 console.log(Object.keys(ids).length + ' pages, ' + Object.keys(used).length + ' widget kinds checked');
 console.log(fail ? fail + ' failed' : 'site checks pass'); process.exit(fail ? 1 : 0);
