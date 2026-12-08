@@ -387,3 +387,22 @@
 @media (max-width: 480px) { .deck:not(.all) .dk-nav { bottom: 10px; gap: 6px; padding: 6px 8px; } .deck:not(.all) .dk-nav [data-d=prev] { min-width: 100px; padding: 10px 12px; } .deck:not(.all) .dk-nav [data-d=next] { min-width: 120px; padding: 10px 12px; } }
 /* A leftover transform from the page entrance animation would stop the docked bar from being fixed to the screen */
 .page.enter > section.deck, .page.enter > .deck { animation: none !important; transform: none !important; }
+
+/* Diagrams */
+.figwrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); padding: 14px; }
+.fig { display: block; width: 100%; min-width: 560px; max-width: 900px; height: auto; margin: 0 auto; }
+.fig .fb { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.fig .fb.s { fill: var(--Sbg); stroke: var(--S); } .fig .fb.w { fill: var(--Wbg); stroke: var(--W); } .fig .fb.a { fill: var(--Abg); stroke: var(--A); }
+.fig .fb.g { fill: var(--Gbg); stroke: var(--G); } .fig .fb.r { fill: var(--Rbg); stroke: var(--R); }
+.fig .fb.m { fill: var(--tint); stroke: var(--line); stroke-dasharray: 5 4; }
+.fig .fb.d { fill: var(--ink); stroke: var(--ink); }
+.fig .fb.d + text { fill: var(--bg); }
+.fig .ft { fill: var(--ink); font: 500 13.5px var(--body); }
+.fig .ftb { font-weight: 700; }
+.fig .ftm { font: 600 12.5px var(--mono); fill: var(--ink); }
+.fig .fts { fill: var(--muted); font: 500 12.5px var(--body); }
+.fig .fl { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.fig .fl.m { stroke: var(--muted); stroke-width: 1.5; } .fig .fl.s { stroke: var(--S); } .fig .fl.g { stroke: var(--G); } .fig .fl.r { stroke: var(--R); }
+.fig .fl.dash { stroke-dasharray: 6 5; }
+.fig .fh { fill: var(--ink); } .fig .fh.m { fill: var(--muted); } .fig .fh.s { fill: var(--S); } .fig .fh.g { fill: var(--G); } .fig .fh.r { fill: var(--R); }
+.fig .sec { stroke-width: 1.2; } .fig .sec.s { fill: var(--Sbg); stroke: var(--S); } .fig .sec.r { fill: var(--Rbg); stroke: var(--R); } .fig .sec.g { fill: var(--Gbg); stroke: var(--G); } .fig .sec.w { fill: var(--Wbg); stroke: var(--W); }

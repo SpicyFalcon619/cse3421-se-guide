@@ -37,6 +37,15 @@
       s.appendChild(el('div', 'ez-g n' + z.cards.length, z.cards.map(function (c) { return ezCard(c, z.t, z.cards.length === 1); }).join('')));
       slides.push({ title: z.t, node: s, part: 'Understand it' });
     });
+    (window.FIGS && FIGS[p.id] || []).forEach(function (f) {
+      var s = el('article', 'slide fig-slide'); if (f.lead) s.appendChild(el('p', 'sl-lead', f.lead));
+      s.appendChild(el('div', 'figwrap', FIG[f.id]()));
+      var node = { title: f.t, node: s, part: 'Understand it' }, at = -1;
+      if (f.after) slides.forEach(function (x, i) { if (x.part === 'Understand it' && x.title === f.after && !x.isFig) at = i; });
+      var last = -1; slides.forEach(function (x, i) { if (x.part === 'Understand it') last = i; });
+      var idx = at >= 0 ? at + 1 : last + 1; while (idx < slides.length && slides[idx].isFig && slides[idx].part === 'Understand it' && at >= 0) idx++;
+      node.isFig = true; slides.splice(idx, 0, node);
+    });
     (window.CMP && CMP[p.id] || []).forEach(function (c) {
       var s = el('article', 'slide cmpslide'); s.innerHTML = seCmpHTML(c);
       slides.push({ title: c.t, node: s, part: 'Compare' });

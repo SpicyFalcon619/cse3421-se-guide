@@ -5,7 +5,7 @@ function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } }
 
 /* load the data files the way the browser does */
 var ctx = { module: undefined, console: console }; vm.createContext(ctx);
-['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js', 'data-cmp.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
+['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js', 'data-cmp.js', 'figs.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
 var SC = vm.runInContext('SCENARIOS', ctx), Q = vm.runInContext('QUIZ', ctx), T = vm.runInContext('THEORY', ctx), TT = vm.runInContext('TH_TOPICS', ctx), QT = vm.runInContext('QZ_TOPICS', ctx);
 
 var n = 0;
@@ -68,6 +68,21 @@ Object.keys(CM).forEach(function (pid) {
 });
 console.log(ncm + ' comparison tables checked');
 
+
+/* the diagrams */
+var FG = vm.runInContext('FIG', ctx), FS = vm.runInContext('FIGS', ctx), nf = 0, used = {};
+Object.keys(FS).forEach(function (pid) {
+  FS[pid].forEach(function (f) {
+    nf++; used[f.id] = 1;
+    ok(typeof FG[f.id] === 'function', pid + ' figure exists: ' + f.id);
+    var svg = ''; try { svg = FG[f.id](); } catch (e) { ok(false, f.id + ' renders: ' + e.message); }
+    ok(/^<svg[^>]+viewBox/.test(svg) && /aria-label="[^"]{10,}"/.test(svg) && svg.indexOf('NaN') < 0 && svg.indexOf('undefined') < 0, f.id + ' is a labelled svg with valid numbers');
+    ok(f.after === null || (EZ[pid] || []).some(function (z) { return z.t === f.after; }), pid + ' figure ' + f.id + ' follows a real slide: ' + f.after);
+  });
+});
+Object.keys(FG).forEach(function (k) { ok(used[k], 'figure ' + k + ' is used by a page'); });
+console.log(nf + ' diagrams checked');
+
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
@@ -79,6 +94,7 @@ var widgetSrc = fs.readdirSync(path.join(root, 'src')).filter(function (f) { ret
 var used = {}; (html.match(/data-widget="([a-z]+)"/g) || []).forEach(function (m) { used[m.match(/"([a-z]+)"/)[1]] = 1; });
 Object.keys(used).forEach(function (w) { ok(new RegExp('SE_WIDGETS\\.' + w + '\\s*=').test(widgetSrc), 'widget defined: ' + w); });
 (html.match(/data-widget="scenario" data-set="([a-z]+)"/g) || []).forEach(function (m) { var s = m.match(/data-set="([a-z]+)"/)[1]; ok(SC[s], 'scenario set exists: ' + s); });
+Object.keys(FS).forEach(function (pid) { ok(ids[pid], 'diagrams belong to a real page: ' + pid); });
 Object.keys(CM).forEach(function (pid) { ok(ids[pid], 'comparisons belong to a real page: ' + pid); });
 Object.keys(EZ).forEach(function (pid) { ok(ids[pid], 'plain-language slides belong to a real page: ' + pid); });
 console.log(Object.keys(ids).length + ' pages, ' + Object.keys(used).length + ' widget kinds checked');
