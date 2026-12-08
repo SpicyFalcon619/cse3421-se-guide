@@ -6,11 +6,12 @@ Live site: https://spicyfalcon619.github.io/cse3421-se-guide/
 
 ## How it works
 
-Every topic is a short **slide deck**, and the guide is fully self-contained: you do not need the lecture slides. Each deck has three parts:
+Every topic is a short **slide deck**, and the guide is fully self-contained: you do not need the lecture slides. Each deck has four parts:
 
 1. **Understand it**: one idea per card, in everyday words first, then the technical meaning, when to use it, and an example (for every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique).
-2. **Exam details**: the fuller tables and the wording the exam wants.
-3. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
+2. **Compare**: side-by-side tables that make the things easy to judge (all seven models, all six API styles, every attack, merge types, revert against reset, push against pull, verification against validation, and more: 43 tables).
+3. **Exam details**: the fuller tables and the wording the exam wants.
+4. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
 
 | Part | Pages |
 | --- | --- |
@@ -21,7 +22,7 @@ Every topic is a short **slide deck**, and the guide is fully self-contained: yo
 | Security | CIA and principles, authentication, attacks, OAuth, JWT, OIDC, a JWT workbench |
 | Refactoring | What it is, and the five techniques on the syllabus, with a lab |
 | Questions | All eleven midterms (Spring 2023 to Summer 2026): by topic, by trimester, and the last five trimesters with a "what repeats" table |
-| Practice | Scenario trainer, quiz, timed mock midterm, one-page revision sheet |
+| Practice | Scenario trainer, quiz, timed mock midterm, every comparison on one page, one-page revision sheet |
 
 Final-half topics (design patterns, architecture, testing, ethics, project management) are deliberately left out. Refactoring is limited to the lecturer's list: Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object and Extract Class. Past questions that need other techniques are flagged "not in your syllabus".
 
@@ -60,6 +61,7 @@ src/shell.html          page frame and navigation
 src/pages/*.html        the lessons (each beat becomes a slide)
 src/deck.js             turns lessons into slide decks (Understand it, Exam details, Finish)
 src/data-ez.js          the plain-language slides: every concept in everyday words and technical terms
+src/data-cmp.js         the side-by-side comparison tables
 src/data-papers.js      every question of the eleven papers, pointing at its answer
 src/widgets-papers.js   the question browsers (by topic, by trimester, inside each deck)
 src/git-engine.js       the Git engine

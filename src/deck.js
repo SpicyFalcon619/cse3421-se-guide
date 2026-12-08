@@ -37,6 +37,10 @@
       s.appendChild(el('div', 'ez-g n' + z.cards.length, z.cards.map(ezCard).join('')));
       slides.push({ title: z.t, node: s, part: 'Understand it' });
     });
+    (window.CMP && CMP[p.id] || []).forEach(function (c) {
+      var s = el('article', 'slide cmpslide'); s.innerHTML = seCmpHTML(c);
+      slides.push({ title: c.t, node: s, part: 'Compare' });
+    });
     [].slice.call(lesson.querySelectorAll('.ls-main > .beat')).forEach(function (b) {
       var inner = b.querySelector(':scope > div'), h = inner.querySelector(':scope > h3'), s = el('article', 'slide');
       var title = h ? h.textContent : 'Slide'; if (h) h.remove();
@@ -50,9 +54,9 @@
     var tq = TOPICQ[p.id], tw = null;
     if (tq) { var qs = el('article', 'slide qs'); qs.appendChild(el('p', 'sl-lead', 'The real questions from the past papers on this topic, with answers. Try each one on paper first.')); var w = el('div'); w.dataset.widget = 'topicq'; w.dataset.topic = tq; qs.appendChild(w); tw = w; slides.push({ title: 'Real exam questions', node: qs, part: 'Finish' }); }
 
-    var hasEz = slides.some(function (s) { return s.part === 'Understand it'; });
+    var hasEz = slides.some(function (s) { return s.part === 'Understand it'; }), hasCmp = slides.some(function (s) { return s.part === 'Compare'; });
     var deck = el('section', 'deck'), top = el('div', 'dk-top');
-    top.appendChild(el('div', 'dk-read', '<b>Start here</b><span>' + (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.') + '</span><em>' + (hasEz ? 'Part 1 explains every idea in everyday words, so you can understand it first. Part 2 has the exam details.' : 'Everything you need is on this page.') + ' You do not need your lecture slides.</em>'));
+    top.appendChild(el('div', 'dk-read', '<b>Start here</b><span>' + (hasEz ? 'Begin at slide 1 and press Next.' : 'Press Next to go through the slides.') + '</span><em>' + (hasEz ? (hasCmp ? 'Part 1 explains every idea in everyday words. Part 2 compares them side by side. Part 3 has the exam details.' : 'Part 1 explains every idea in everyday words, so you can understand it first. Part 2 has the exam details.') : 'Everything you need is on this page.') + ' You do not need your lecture slides.</em>'));
     var steps = el('ol', 'dk-steps'), last = '';
     slides.forEach(function (s, i) {
       if (s.part !== last && hasEz) { steps.appendChild(el('li', 'dk-sep', esc(s.part))); last = s.part; }

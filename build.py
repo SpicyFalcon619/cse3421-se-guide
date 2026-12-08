@@ -12,9 +12,9 @@ SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
 
 STYLES = ["style.css", "se.css"]
-SCRIPTS = ["git-engine.js", "data-scenarios.js", "data-quiz.js", "data-refactor.js", "data-git-tasks.js", "data-papers.js", "data-ez.js",
+SCRIPTS = ["git-engine.js", "data-scenarios.js", "data-quiz.js", "data-refactor.js", "data-git-tasks.js", "data-papers.js", "data-ez.js", "data-cmp.js",
            "widgets-core.js", "widgets-git.js", "widgets-board.js", "widgets-security.js", "widgets-api.js",
-           "widgets-refactor.js", "widgets-exam.js", "widgets-papers.js", "ui.js", "deck.js"]
+           "widgets-refactor.js", "widgets-exam.js", "widgets-papers.js", "widgets-compare.js", "ui.js", "deck.js"]
 
 
 def read(name):

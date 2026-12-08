@@ -5,7 +5,7 @@ function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } }
 
 /* load the data files the way the browser does */
 var ctx = { module: undefined, console: console }; vm.createContext(ctx);
-['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
+['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js', 'data-cmp.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
 var SC = vm.runInContext('SCENARIOS', ctx), Q = vm.runInContext('QUIZ', ctx), T = vm.runInContext('THEORY', ctx), TT = vm.runInContext('TH_TOPICS', ctx), QT = vm.runInContext('QZ_TOPICS', ctx);
 
 var n = 0;
@@ -57,10 +57,21 @@ Object.keys(EZ).forEach(function (pid) {
 });
 console.log(nz + ' plain-language cards checked');
 
+
+/* the comparison tables */
+var CM = vm.runInContext('CMP', ctx), ncm = 0;
+Object.keys(CM).forEach(function (pid) {
+  CM[pid].forEach(function (c) {
+    ncm++; ok(c.t && c.head && c.rows && c.rows.length >= 2 && c.pick, pid + ' comparison "' + c.t + '" is complete');
+    c.rows.forEach(function (r) { ok(r.length === c.head.length, pid + ' "' + c.t + '" row "' + r[0] + '" has ' + r.length + ' cells for ' + c.head.length + ' columns'); r.forEach(function (x) { ok(x && x.length > 0, pid + ' "' + c.t + '" has no empty cell'); }); });
+  });
+});
+console.log(ncm + ' comparison tables checked');
+
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
-['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'docs', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'q-topic', 'q-trimester', 'q-last5', 'trainer', 'quiz', 'mock', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
+['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'docs', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'q-topic', 'q-trimester', 'q-last5', 'trainer', 'quiz', 'mock', 'compare', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
 (html.match(/href="#([a-z0-9-]+)"/g) || []).forEach(function (m) { var id = m.match(/#([a-z0-9-]+)/)[1]; ok(ids[id], 'link target exists: #' + id); });
 
 /* widgets used by pages must be defined */
@@ -68,6 +79,7 @@ var widgetSrc = fs.readdirSync(path.join(root, 'src')).filter(function (f) { ret
 var used = {}; (html.match(/data-widget="([a-z]+)"/g) || []).forEach(function (m) { used[m.match(/"([a-z]+)"/)[1]] = 1; });
 Object.keys(used).forEach(function (w) { ok(new RegExp('SE_WIDGETS\\.' + w + '\\s*=').test(widgetSrc), 'widget defined: ' + w); });
 (html.match(/data-widget="scenario" data-set="([a-z]+)"/g) || []).forEach(function (m) { var s = m.match(/data-set="([a-z]+)"/)[1]; ok(SC[s], 'scenario set exists: ' + s); });
+Object.keys(CM).forEach(function (pid) { ok(ids[pid], 'comparisons belong to a real page: ' + pid); });
 Object.keys(EZ).forEach(function (pid) { ok(ids[pid], 'plain-language slides belong to a real page: ' + pid); });
 console.log(Object.keys(ids).length + ' pages, ' + Object.keys(used).length + ' widget kinds checked');
 console.log(fail ? fail + ' failed' : 'site checks pass'); process.exit(fail ? 1 : 0);
