@@ -1,0 +1,86 @@
+<article class="page" id="requirements" data-title="Requirements engineering" data-group="Requirements" hidden>
+  <header class="hero"><p class="eyebrow"><b>Requirements</b> &middot; in 10 of 11 papers</p><h1>Requirements engineering</h1><p class="lede">Before building anything you must find out, write down and check what the system has to do. The papers ask the same short questions again and again: functional against non-functional, elicitation, specification, and verification against validation.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The process, in order</h3>
+        <div class="flow" aria-label="Requirements engineering process"><b>Feasibility</b><span>&rarr;</span><b>Elicitation and analysis</b><span>&rarr;</span><b>Specification</b><span>&rarr;</span><b>Validation</b></div>
+        <p>A <b>requirement</b> is a statement of what the system must do or a quality it must have. <b>Requirements engineering</b> is the process of finding, analysing, documenting and checking them.</p>
+        <p class="note"><b class="k">SOURCE</b>Your slide folder has no requirements deck. This page uses the textbook definitions that the papers&rsquo; official solutions use (for example the Summer 2025 solution). Check anything that differs against your class notes.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Business, functional and software requirements specifications</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Document</th><th>What it says</th><th>Written from</th></tr></thead><tbody>
+          <tr><td><b>BRS</b> Business Requirement Specification</td><td>The <b>business needs and objectives</b>: why the project exists and what the business wants to achieve, in business language and at a high level.</td><td>the client or business viewpoint</td></tr>
+          <tr><td><b>FRS</b> Functional Requirement Specification</td><td>The <b>functions the system must perform</b>: behaviours, inputs, outputs and data processing, in detail. Derived from the BRS.</td><td>the developer viewpoint</td></tr>
+          <tr><td><b>SRS</b> Software Requirement Specification</td><td>The complete agreed document: the functional <b>and</b> non-functional requirements. It is the basis of agreement between client and developer.</td><td>both</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Functional against non-functional (asked in 3 papers)</h3>
+        <div class="cols">
+          <div class="rule"><span class="k">Functional: what the system does</span><p>Features and behaviour you could check with a yes or no. <i>&ldquo;A customer can reset a forgotten password by email.&rdquo; &ldquo;The system emails a receipt after payment.&rdquo;</i></p></div>
+          <div class="rule" style="border-top-color:var(--W)"><span class="k" style="color:var(--W)">Non-functional: how well it does it</span><p>Quality attributes and constraints: performance, security, usability, reliability, availability, scalability, portability, maintainability. <i>&ldquo;Pages load in under 2 seconds.&rdquo; &ldquo;The system is available 99.9% of the time.&rdquo; &ldquo;Passwords are stored encrypted.&rdquo;</i></p></div>
+        </div>
+        <p><b>The test:</b> if you can name a button, screen or action, it is functional. If you describe speed, safety, ease or uptime, it is non-functional. A system that does everything it should but takes a minute per click has met every functional requirement and failed a non-functional one.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Elicitation and analysis</h3>
+        <p><b>Elicitation</b> is discovering what the stakeholders (customers, users, managers) need. <b>Analysis</b> is working on what you found: finding conflicts and ambiguity, classifying, prioritising, checking feasibility and negotiating with stakeholders. Elicitation is a conversation; analysis is thinking about it.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Technique</th><th>How it works</th></tr></thead><tbody>
+          <tr><td><b>Interviews</b></td><td>Ask individual stakeholders structured or open questions. Good for detail; slow for many people.</td></tr>
+          <tr><td><b>Questionnaires / surveys</b></td><td>The same questions to many people at once. Good for scale; no follow-up questions.</td></tr>
+          <tr><td><b>Observation</b></td><td>Watch users doing their real work and note what they actually do. Finds needs they forget to mention.</td></tr>
+          <tr><td><b>Workshops and brainstorming</b></td><td>A group meeting to share ideas and agree needs quickly. Resolves conflicts early.</td></tr>
+          <tr><td><b>Prototyping</b></td><td>Show a rough model so users react to something real, and the missing requirements surface.</td></tr>
+          <tr><td><b>Document analysis</b></td><td>Study existing forms, reports and old systems to learn current rules.</td></tr>
+          <tr><td><b>Use cases and user stories</b></td><td>Describe scenarios of how someone uses the system to reach a goal.</td></tr></tbody></table></div>
+        <p>Name two techniques and explain each in a sentence (Summer 2026 Q2a).</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Specification</h3>
+        <p>The requirements specification process is <b>documenting the requirements found in analysis in a clear, consistent and unambiguous way</b>. Models used at this stage (official answer, Summer 2025): <b>ER diagrams, data flow diagrams (DFDs), function decomposition diagrams (FDDs) and data dictionaries</b>. Name any two.</p></div></div>
+      <div class="beat"><span class="bn">6</span><div><h3>Verification against validation (asked in 4 papers)</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>Verification</th><th>Validation</th></tr></thead><tbody>
+          <tr><td>Question it answers</td><td><b>Are we building the product right?</b></td><td><b>Are we building the right product?</b></td></tr>
+          <tr><td>Checks</td><td>The requirements document against itself and the standards: complete, consistent, unambiguous, feasible</td><td>The requirements against what the customer really wants</td></tr>
+          <tr><td>Who</td><td>The development team, reviewers</td><td>The customer and users with the team</td></tr>
+          <tr><td>How</td><td>Reviews, inspections, walkthroughs, checklists</td><td>Prototypes shown to the client, acceptance tests, requirement reviews with stakeholders</td></tr>
+          <tr><td>Example</td><td>Requirement 3 says the app works offline, requirement 7 needs a live connection: a contradiction found in review</td><td>The client sees a prototype and says &ldquo;we need weekly reports, not daily&rdquo;</td></tr></tbody></table></div>
+        <p><b>Elicitation against validation (Spring 2026):</b> elicitation is at the start and <i>gathers</i> requirements from stakeholders; validation is at the end and <i>checks</i> that the documented requirements are correct and are what the stakeholders meant.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Find them, analyse them, write them down, check them. FR is what, NFR is how well.</p></div>
+      <div class="ls-card"><b>Verification vs validation</b><p>Right product built right (against the spec) vs right product at all (against the customer).</p></div>
+      <div class="ls-card"><b>Exam habit</b><p>A difference question needs a table, or two sentences, plus the example when the question asks.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>&ldquo;The system must handle 10,000 users at the same time.&rdquo; Functional or non-functional?</summary><p>Non-functional (performance and scalability). It says how well, not what.</p></details>
+      <details><summary>Which is done by interviewing and observing users, elicitation or validation?</summary><p>Elicitation. Validation checks the finished requirements.</p></details>
+      <details><summary>What does BRS describe?</summary><p>The business needs and objectives of the project, in business language, from the client&rsquo;s point of view.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="docs" data-title="Software documentation" data-group="Requirements" hidden>
+  <header class="hero"><p class="eyebrow"><b>Requirements</b> &middot; in 8 of 11 papers</p><h1>Types of software documentation</h1><p class="lede">The question gives you a short passage (or two) and asks which kind of documentation each one is. Each type has a different reader and a different job, so the reader is your clue.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 12 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Five types, one reader each</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Type</th><th>Reader</th><th>Purpose</th><th>Examples</th></tr></thead><tbody>
+          <tr><td><b>User-end (user) documentation</b></td><td>People who use the software</td><td>How to install and use it</td><td>user manual, quick-start guide, tutorial, FAQ, help pages, assembly or connection steps</td></tr>
+          <tr><td><b>Technical documentation</b></td><td>Developers and maintainers</td><td>How it is built and how to change it</td><td>code comments, API reference, data dictionary, setup and build notes, test plans</td></tr>
+          <tr><td><b>Architectural documentation</b></td><td>Architects, senior developers, stakeholders</td><td>The high-level structure: components, how they connect, where they run, and why</td><td>component and deployment diagrams, layers, services, authentication and database placement</td></tr>
+          <tr><td><b>Requirements documentation</b> (BRS, SRS)</td><td>Client and development team</td><td>What the system must provide; the basis of agreement between them</td><td>SRS, use cases, user stories</td></tr>
+          <tr><td><b>Marketing documentation</b></td><td>Prospective customers</td><td>To attract and persuade buyers</td><td>brochures, product pages, &ldquo;pay in seconds, grab cashbacks&rdquo;</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>How the papers set it</h3>
+        <ul><li><b>Which is more useful to current and potential users (Fall 2023)?</b> Current users: <b>user documentation</b> (manuals and tutorials to use the product). Potential users: <b>marketing documentation</b> (what the product offers and why buy it).</li>
+        <li><b>Spot the type in a passage (Summer 2024, Summer 2025, Summer 2026).</b> &ldquo;The keyboard needs to be assembled by placing the switches &hellip; and connected to the Type-C port&rdquo; is <b>user documentation</b> (steps for the user). &ldquo;The switches have a lifespan of 50 million keystrokes&rdquo; is a <b>marketing</b> claim. &ldquo;Our platform splits into clearly bounded services; requests are authenticated with signed tokens, logged to a ledger&rdquo; is <b>architectural</b>. &ldquo;Pay in seconds across citywide partners and grab attractive cashbacks&rdquo; is <b>marketing</b>.</li>
+        <li><b>A document both sides agree on (Summer 2026):</b> <b>requirements documentation</b> (the SRS). <b>A visual of how the UI, application server, database and authentication service are organised:</b> <b>architectural documentation</b>.</li>
+        <li><b>Architectural against technical (three papers):</b> architectural documentation is the <i>big picture</i> (what the parts are and how they fit: a diagram of services, database and clients) and technical documentation is the <i>detail inside the parts</i> (how a class, function or API call works, with parameters and examples).</li></ul></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Writing the answer</h3>
+        <div class="write"><span class="k">TEMPLATE, 2 MARKS</span><div>The first write-up is <b>architectural documentation</b>, because it describes how the system is divided into services and how they interact. The second is <b>marketing documentation</b>, because it promotes benefits to attract customers rather than explaining how it works.</div></div>
+        <p>One mark for the correct name, one for the reasoning that points at the words in the passage.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>User: how to use. Technical: how it is built. Architectural: how the parts fit. Requirements: what it must do. Marketing: why buy it.</p></div>
+      <div class="ls-card"><b>Clue</b><p>Ask who would read the sentence: a user, a developer, an architect, a client or a buyer.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>&ldquo;Call the connectDevice() function with a valid token and it returns the device ID.&rdquo;</summary><p>Technical documentation: it explains how a function works for a developer.</p></details>
+      <details><summary>A diagram shows the web app, API gateway, order service and database and the arrows between them.</summary><p>Architectural documentation.</p></details>
+    </div>
+  </section>
+  <h2>Documentation and requirements trainer</h2>
+  <div data-widget="scenario" data-set="docs"></div>
+</article>

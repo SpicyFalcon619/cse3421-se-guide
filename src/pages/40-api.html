@@ -1,0 +1,81 @@
+<article class="page" id="api-basics" data-title="What an API is" data-group="API" hidden>
+  <header class="hero"><p class="eyebrow"><b>API</b> &middot; in the outline, not yet asked in a midterm</p><h1>What an API is, and why we use one</h1><p class="lede">An API is a contract that lets two pieces of software talk without knowing how each other works inside. The slides are short, so the answers are short: a definition, four reasons, and the two halves of a call.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The definition</h3>
+        <div class="write"><span class="k">DEFINITION</span><div>An <b>API (Application Programming Interface)</b> is a <b>defined contract</b> that lets software components communicate. It specifies the <b>available operations</b>, the <b>request formats</b> and the <b>response formats</b>. The implementation stays hidden behind the interface.</div></div>
+        <p>A restaurant is the usual picture: the menu is the contract, the waiter carries requests and responses, and the kitchen is the service. You never see the kitchen.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Why we need APIs</h3>
+        <p>Without an API layer every client connects directly to every service, and the connections multiply. With one, there is a single controlled interface between the clients (web, mobile, desktop) and the services (orders, inventory, accounts).</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Benefit</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><b>Abstraction</b></td><td>Clients use an interface without knowing the internal implementation.</td></tr>
+          <tr><td><b>Reuse</b></td><td>One API can serve web, mobile and desktop clients.</td></tr>
+          <tr><td><b>Security and integration</b></td><td>Access rules control how systems connect.</td></tr>
+          <tr><td><b>Scalability and maintenance</b></td><td>Services can change behind a stable contract.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>The two halves of a call</h3>
+        <div class="flow" aria-label="Request and response"><b>Client</b><span>&rarr;</span><b>Request</b><span>&rarr;</span><b>API / service</b><span>&rarr;</span><b>Response</b><span>&rarr;</span><b>Client</b></div>
+        <div class="cols">
+          <div class="card"><span class="k">Request</span><ul><li>Method and endpoint</li><li>Headers and parameters</li><li>Body and credentials</li></ul></div>
+          <div class="card"><span class="k">Response</span><ul><li>Status and headers</li><li>Data, or error details</li></ul></div></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>An API is a contract: ask in an agreed way, get an answer in an agreed way, and never see the inside.</p></div>
+      <div class="ls-card"><b>Remember</b><p>Four benefits: abstraction, reuse, security, scalability.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Why can a team change its database without breaking the mobile app?</summary><p>The app talks to the API contract, not to the database. As long as the contract stays the same, the service behind it can change (abstraction and a stable contract).</p></details>
+      <details><summary>Name the parts of a request and of a response.</summary><p>Request: method and endpoint, headers and parameters, body and credentials. Response: status and headers, then data or error details.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="api-styles" data-title="API styles" data-group="API" hidden>
+  <header class="hero"><p class="eyebrow"><b>API</b> &middot; legacy and current</p><h1>RPC, SOAP, REST, GraphQL, WebSocket, gRPC</h1><p class="lede">Six ways to build the contract. For each: what it is, how a call looks, one strength and one limit, and the phrase that gives it away.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Legacy: RPC and SOAP</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>RPC (Remote Procedure Call)</th><th>SOAP (Simple Object Access Protocol)</th></tr></thead><tbody>
+          <tr><td><b>What</b></td><td>The client calls a <b>named operation</b> on a remote machine, like a local function: <code>getTotal(42)</code>. The method and arguments are the request.</td><td>A messaging protocol that commonly carries <b>XML</b>. A message has an <b>Envelope</b> (required) holding an optional <b>Header</b> (security, routing) and a required <b>Body</b> (operation and data).</td></tr>
+          <tr><td><b>Strengths</b></td><td>Simple model, efficient, natural for service-to-service calls.</td><td>Formal contract (<b>WSDL</b>), standards for security, transactions and reliability, established in enterprises.</td></tr>
+          <tr><td><b>Limits</b></td><td>The client depends on method names and signatures, so a change can break clients; many operations make a large surface.</td><td>XML adds size and processing overhead; harder to implement.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>REST</h3>
+        <ul><li><b>Resource oriented:</b> each resource has a URL, such as <code>/books/42</code>.</li><li><b>The HTTP method is the action:</b> GET reads, POST creates, PATCH updates, DELETE removes.</li><li><b>Stateless:</b> each call carries everything the server needs.</li><li><b>Responses:</b> JSON and a status code such as 200 or 404.</li><li><b>Best for</b> web and mobile services with clear, cacheable resource URLs.</li></ul>
+        <div class="write"><span class="k">EXAMPLE</span><div><code>GET /books/42</code> &rarr; <code>200</code> <code>{ "id": 42, "title": "The Pragmatic Programmer" }</code><br>Related: <code>POST /books</code>, <code>PATCH /books/42</code>, <code>DELETE /books/42</code></div></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>GraphQL</h3>
+        <ul><li><b>Typed schema</b> of types, fields and relationships.</li><li>The <b>client selects the fields</b>; the server returns that shape, often in one request.</li><li><b>Resolvers</b> are field-level functions that fetch data from databases or other services.</li><li>Operations: <b>queries</b> read, <b>mutations</b> change data, <b>subscriptions</b> deliver live updates.</li></ul>
+        <div class="write"><span class="k">EXAMPLE</span><div><code>query { user(id: 7) { name orders { total } } }</code> returns <code>{ "user": { "name": "Amina", "orders": [{ "total": 84 }] } }</code></div></div>
+        <p><b>Why it can gain ground:</b> a screen that needs a user, their orders and each book title takes three REST calls (<code>/users/7</code>, <code>/users/7/orders</code>, <code>/books/42</code>) but one GraphQL query. <b>Trade-off:</b> REST has simple HTTP caching; GraphQL needs query-cost limits and resolver batching. Choose REST for simple resource workflows, GraphQL for varied, data-rich clients.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>WebSocket and gRPC</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>WebSocket</th><th>gRPC (Google Remote Procedure Call)</th></tr></thead><tbody>
+          <tr><td><b>Idea</b></td><td>A <b>persistent two-way connection</b>. After an HTTP upgrade handshake it stays open and either side can send at any time.</td><td>Write the service methods and message types in a <b>.proto</b> file; <b>protoc</b> generates typed client and server stubs.</td></tr>
+          <tr><td><b>Transport</b></td><td>One open connection; secure it with <b>WSS</b> (TLS).</td><td><b>HTTP/2</b> carrying compact <b>Protocol Buffers</b> messages. Unary, client streaming, server streaming or both.</td></tr>
+          <tr><td><b>Use it for</b></td><td>Chat, live dashboards, collaborative editing, game updates.</td><td>Efficient service-to-service communication; browsers may need a gateway.</td></tr>
+          <tr><td><b>Production care</b></td><td>Reconnects, authorisation, heartbeats, message ordering.</td><td>One contract generates both sides.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Which one? The give-away phrases</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>The question says&hellip;</th><th>Style</th></tr></thead><tbody>
+          <tr><td>resource URLs, HTTP verbs, JSON, status codes, stateless</td><td><b>REST</b></td></tr>
+          <tr><td>client chooses fields, one request, schema, resolvers</td><td><b>GraphQL</b></td></tr>
+          <tr><td>live, two-way, chat, connection stays open</td><td><b>WebSocket</b></td></tr>
+          <tr><td>.proto, stubs, Protocol Buffers, HTTP/2, streaming</td><td><b>gRPC</b></td></tr>
+          <tr><td>XML, Envelope, WSDL, enterprise standards</td><td><b>SOAP</b></td></tr>
+          <tr><td>call a named function on a remote machine</td><td><b>RPC</b></td></tr></tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Legacy and current</b><p>Legacy: RPC, SOAP. Current: REST, GraphQL, WebSocket, gRPC.</p></div>
+      <div class="ls-card"><b>REST verbs</b><p>GET reads. POST creates. PATCH updates. DELETE removes.</p></div>
+      <div class="ls-card"><b>Compare</b><p>REST: many endpoints, fixed shapes. GraphQL: one endpoint, you pick the fields.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Why can GraphQL need fewer requests than REST?</summary><p>The client names all the related fields it needs (user, orders, book titles) in one query. REST usually needs one call per resource.</p></details>
+      <details><summary>Why does a SOAP message cost more than a REST one?</summary><p>XML wrapped in an Envelope adds size and processing overhead.</p></details>
+      <details><summary>When would you use WebSocket instead of REST?</summary><p>When the server must push data at any time, such as live chat: REST would need a new request for every message.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="api-lab" data-title="HTTP inspector" data-group="API" hidden>
+  <header class="hero"><p class="eyebrow"><b>API</b> &middot; practise freely</p><h1>Send a request to a REST API</h1><p class="lede">A small bookshop API lives in this page. Choose a method, type a URL and a body, send it, and read the status code and JSON that come back. Then try the style trainer below.</p></header>
+  <div data-widget="api"></div>
+  <h2>Which API style?</h2>
+  <div data-widget="scenario" data-set="api"></div>
+</article>

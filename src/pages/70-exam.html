@@ -1,0 +1,61 @@
+<article class="page" id="papers" data-title="Past paper questions" data-group="Exam" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; real questions, model answers</p><h1>Every theory question from the papers</h1><p class="lede">Forty real questions from Spring 2023 to Summer 2026, grouped by topic. Read the question, answer it on paper, then open the model answer. The scenario questions (which model, which attack, which XP practice) are in the trainers; the Git questions are in the Git pages; the code questions are in the refactoring lab.</p></header>
+  <p class="note"><b class="k">SOURCE</b>Only the Summer 2025 paper comes with an official solution (marked in the label). Every other answer is written from your slides and the standard textbook definitions, in the length the marks need. If your lecturer&rsquo;s wording differs, trust the lecturer.</p>
+  <div data-widget="bank"></div>
+</article>
+
+<article class="page" id="trainer" data-title="Scenario trainer" data-group="Exam" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; all the scenario types, mixed</p><h1>Mixed scenario practice</h1><p class="lede">Process models, XP practices, Scrum events, documentation types, attacks and security principles, shuffled together. Use <b>Shuffle</b> and go through them until you stop making mistakes. Every story is the real wording of a past paper, apart from a few marked practice stories.</p></header>
+  <div data-widget="scenario" data-set="mix"></div>
+</article>
+
+<article class="page" id="quiz" data-title="Quiz" data-group="Exam" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; fast recall</p><h1>Multiple-choice quiz</h1><p class="lede">Forty-five quick questions across every topic. Pick a topic, answer, read the one-line reason. The midterm is written, so use this for recall, not for practising how to write.</p></header>
+  <div data-widget="quiz"></div>
+</article>
+
+<article class="page" id="mock" data-title="Mock midterm" data-group="Exam" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; 30 marks, 90 minutes</p><h1>A mock midterm</h1><p class="lede">A fresh paper every time, in the real shape: Q1 Git (6), then 2 + 4 for each of Q2 to Q5, built from real past-paper questions. Start the clock, write your answers on paper, then open each model answer and mark yourself honestly.</p></header>
+  <div data-widget="mock"></div>
+  <div class="cols">
+    <div class="rule"><span class="k">How to use it</span><ol><li>Press <b>Start the clock</b> and answer on paper, in order.</li><li>Spend about 15 minutes on Git, and 18 on each other question.</li><li>When the time is up, open each model answer and give yourself marks.</li><li>Press <b>New paper</b> and do another.</li></ol></div>
+    <div class="trap"><b class="k">Be honest</b>A model answer is the best you could write, not the minimum. If you named the right model but gave no reasons from the story, that is 1 mark of 4, not 4.</div>
+  </div>
+</article>
+
+<article class="page" id="cheat" data-title="Revision sheet" data-group="Exam" hidden>
+  <header class="hero"><p class="eyebrow"><b>Exam</b> &middot; the night before</p><h1>The one-page revision sheet</h1><p class="lede">Everything you can be asked, as lists. Read it through once the night before and once in the morning.</p></header>
+  <h2>Models</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Choose the model</span><ul><li><b>Spiral:</b> high risk, large, complex, ample time and funds, pilots or prototypes, sensitive or life-critical.</li><li><b>Waterfall:</b> fixed requirements, strict approval at each stage, heavy documentation.</li><li><b>Agile (Scrum or XP):</b> changing requirements, feedback after each release, working version each cycle.</li><li><b>Kanban:</b> continuous flow, no sprints, WIP limits.</li></ul></div>
+    <div class="card"><span class="k">Scrum</span><ul><li>Roles: Product Owner (product), Scrum Master (process), Developers.</li><li>Events: Sprint, Planning (8 h), Daily (15 min), Review (4 h), Retrospective (3 h).</li><li>Artifacts: Product Backlog (Product Goal), Sprint Backlog (Sprint Goal), Increment (Definition of Done).</li><li>Review improves the product; Retrospective improves the process.</li></ul></div>
+    <div class="card"><span class="k">XP, twelve practices</span><ul><li>Planning Game, Small Releases, Metaphor, Simple Design</li><li>TDD (test first), Refactoring, Pair Programming, Collective Ownership</li><li>Continuous Integration, 40-Hour Week, On-Site Customer, Coding Standards</li></ul></div>
+    <div class="card"><span class="k">Spiral and Kanban</span><ul><li>Loop: Planning, Risk analysis (the critical one), Development, Review.</li><li>Meta-model: includes Waterfall, Prototyping, Evolutionary.</li><li>Drawbacks: complex, expensive, needs risk experts, hard to schedule.</li><li>Kanban: To-Do, In-Progress (WIP limit), Validation, Done. Cycle time, throughput, WIP count.</li></ul></div>
+  </div>
+  <h2>Requirements and documentation</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Requirements</span><ul><li>Process: feasibility, elicitation and analysis, specification, validation.</li><li>FR: what the system does. NFR: how well.</li><li>BRS: business needs. FRS: functions. SRS: both, the agreement.</li><li>Verification: built right (against the spec). Validation: the right product (against the customer).</li><li>Specification models: ER, DFD, FDD, data dictionary.</li></ul></div>
+    <div class="card"><span class="k">Documentation</span><ul><li>User-end: how to use it.</li><li>Technical: how it is built (developers).</li><li>Architectural: how the parts fit (the diagram).</li><li>Requirements: what it must do (the agreement).</li><li>Marketing: why buy it.</li></ul></div>
+  </div>
+  <h2>Git</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Commands</span><ul><li><code>git init</code>, <code>git clone &lt;url&gt;</code>, <code>git remote add origin &lt;url&gt;</code></li><li><code>git config --global user.name "x"</code>, <code>user.email "y"</code></li><li><code>git add f</code>, <code>git commit -m "m"</code>, <code>git status</code>, <code>git log f</code>, <code>git diff a b</code></li><li><code>git branch b</code>, <code>git checkout b</code>, <code>git checkout -b b</code>, <code>git switch -c b</code></li><li><code>git merge b</code>, <code>git branch -d b</code></li><li><code>git rm f</code> then commit</li><li><code>git reset --hard h</code> (delete later commits), <code>git revert h</code> (undo with a new commit)</li><li><code>git push -u origin master</code>, <code>git pull</code>, <code>git fetch</code></li></ul></div>
+    <div class="card"><span class="k">Theory</span><ul><li>Staging chooses exactly what the next commit contains.</li><li>Fast-forward: pointer moves, no merge commit. Three-way: common ancestor, merge commit, possible conflict.</li><li>Git is the local version control; GitHub hosts it for teams.</li></ul></div>
+  </div>
+  <h2>API</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Styles</span><ul><li><b>REST:</b> resource URLs, GET read, POST create, PATCH update, DELETE remove, stateless, JSON.</li><li><b>GraphQL:</b> client picks fields, one request, typed schema.</li><li><b>WebSocket:</b> persistent two-way connection (WSS).</li><li><b>gRPC:</b> .proto, Protocol Buffers over HTTP/2, streaming.</li><li><b>SOAP:</b> XML Envelope, Header, Body, WSDL.</li><li><b>RPC:</b> call a named remote function.</li></ul></div>
+  </div>
+  <h2>Security</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Principles</span><ul><li>Confidentiality: read. Integrity: change. Availability: reach.</li><li>Authentication: who. Authorization: what may they do. Non-repudiation: provable.</li><li>401 not logged in. 403 logged in but not allowed.</li><li>Least privilege, defence in depth, never trust input, secure by default, fail closed.</li></ul></div>
+    <div class="card"><span class="k">Attacks, by the clue</span><ul><li>Fake login email: <b>phishing</b>. Hidden keystroke software: <b>keylogger</b>. Phone call as IT: <b>social engineering</b>.</li><li>Waits for a date: <b>logic bomb</b>. Encrypted files and ransom: <b>ransomware</b>. Many logins: <b>brute force</b>.</li><li>Disguised app: <b>trojan / malware</b>. Public Wi-Fi interception: <b>man-in-the-middle</b>. Flood: <b>DDoS</b>.</li><li>Input becomes query: <b>SQLi</b> (parameterise). Script in victim browser: <b>XSS</b>. Browser sends cookies: <b>CSRF</b>.</li></ul></div>
+    <div class="card"><span class="k">Credentials and tokens</span><ul><li>Passwords: salted slow hash (Argon2id, bcrypt). MFA: know, have, are.</li><li>Cookie: HttpOnly, Secure, SameSite, Max-Age.</li><li>OAuth 2.0: delegated authorization, four roles, code then access and refresh tokens.</li><li>JWT: header.payload.signature, signed not encrypted. OIDC: identity layer, ID token.</li></ul></div>
+  </div>
+  <h2>Refactoring</h2>
+  <div class="cols">
+    <div class="card"><span class="k">What and when</span><ul><li>Change the inside, never the outside.</li><li>When: rule of three, before a feature, fixing a hard bug, code review.</li><li>Not when: a deadline is near, or a rewrite is easier.</li></ul></div>
+    <div class="card"><span class="k">Smell to technique</span><ul><li>Bad names: Rename. Public field: Encapsulate Field.</li><li>Long method: Extract Method. Slow or clumsy loop: Substitute Algorithm.</li><li>Same code in subclasses: Extract Superclass, Pull Up Method.</li><li>Assigning a parameter: Remove Assignments to Parameter. Reused temp: Split Temporary Variable.</li><li>Magic number: constant. Big class: Extract Class. Forwarding class: Remove Middle Man.</li></ul></div>
+    <div class="card"><span class="k">The four marks</span><ul><li>Rename every variable, method and class: 2.</li><li>Private fields with accessors: 1.</li><li>One structural change or algorithm substitution: 1.</li></ul></div>
+  </div>
+</article>

@@ -1,0 +1,234 @@
+<article class="page" id="sec-basics" data-title="Security principles" data-group="Security" hidden>
+  <header class="hero"><p class="eyebrow"><b>Security</b> &middot; in 10 of 11 papers</p><h1>The CIA triad and the principles</h1><p class="lede">Almost every security question is the same move: read a story, find what went wrong, and name the principle that was broken. Learn the three pillars and the two ideas that sit beside them, and the questions become a matching exercise.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Why it matters: ordinary mistakes</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Year</th><th>Breach</th><th>Cause</th></tr></thead><tbody>
+          <tr><td>2017</td><td><b>Equifax</b>, about 147 million people</td><td>A known flaw in Apache Struts was left unpatched</td></tr>
+          <tr><td>2019</td><td><b>Capital One</b>, about 100 million customers</td><td>A misconfigured firewall led to SSRF and stolen cloud credentials</td></tr>
+          <tr><td>2021</td><td><b>Log4Shell</b>, millions of servers</td><td>Remote code execution in a popular logging library</td></tr>
+          <tr><td>2022</td><td><b>Uber</b></td><td>A script with hard-coded admin credentials opened internal tools</td></tr></tbody></table></div>
+        <p>The slide&rsquo;s point: which of these needed a clever attacker? Almost none. They were ordinary mistakes.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The CIA triad</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Principle</th><th>Meaning</th><th>Attack that breaks it</th><th>Control</th></tr></thead><tbody>
+          <tr><td><b>Confidentiality</b></td><td>Only authorised parties can <b>read</b> data</td><td>SQL injection dump, stolen database, plain-text passwords</td><td>Encryption, access control</td></tr>
+          <tr><td><b>Integrity</b></td><td>Data is not <b>changed</b> without permission</td><td>A tampered price in a request, a transaction edited in transit</td><td>Signatures, validation</td></tr>
+          <tr><td><b>Availability</b></td><td>The system <b>works when people need it</b></td><td>DDoS, ransomware</td><td>Rate limits, backups</td></tr></tbody></table></div>
+        <p class="note"><b class="k">TRICK</b>Read, change, reach. Confidentiality is about reading, integrity about changing, availability about reaching the system.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Two more properties the papers ask for</h3>
+        <p>The papers say &ldquo;security properties&rdquo; or &ldquo;principles&rdquo; and expect more than the three letters. Three more come up in the stories.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Property</th><th>Question it answers</th><th>Violated when&hellip;</th></tr></thead><tbody>
+          <tr><td><b>Authentication</b></td><td>Who are you?</td><td>Someone logs in as another user, or a wrong password is accepted</td></tr>
+          <tr><td><b>Authorization</b></td><td>What may you do?</td><td>A user views or edits data or screens that are not theirs</td></tr>
+          <tr><td><b>Non-repudiation</b> (accountability)</td><td>Can we prove who did it?</td><td>No record of who did an action, so they can deny it</td></tr></tbody></table></div>
+        <p class="note"><b class="k">SOURCE</b>Authentication and authorization are in your slides. Non-repudiation is not, but Summer 2026 Case 3 describes it exactly (no record of who, which device or when). Use it for logging and audit trail stories.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>The five principles to always follow</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>#</th><th>Principle</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>1</td><td><b>Least privilege</b></td><td>Give only what is needed</td></tr>
+          <tr><td>2</td><td><b>Defence in depth</b></td><td>Layer the controls</td></tr>
+          <tr><td>3</td><td><b>Never trust input</b></td><td>Validate everything</td></tr>
+          <tr><td>4</td><td><b>Secure by default</b></td><td>The safe setting out of the box</td></tr>
+          <tr><td>5</td><td><b>Fail closed</b></td><td>On error, deny</td></tr></tbody></table></div>
+        <p>The slide says every vulnerability later breaks at least one of these.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>How the papers set it: one sentence per case</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Story</th><th>Violated</th></tr></thead><tbody>
+          <tr><td>Log in to any account by retyping the username as the password (243)</td><td><b>Authentication</b></td></tr>
+          <tr><td>A wrong user&rsquo;s password lets you in (232)</td><td><b>Authentication</b></td></tr>
+          <tr><td>View and alter another user&rsquo;s data once inside (232)</td><td><b>Authorization</b>, with confidentiality and integrity as the results</td></tr>
+          <tr><td>Post as another user, read their chats, change their username (233)</td><td>Authentication, authorization, confidentiality, integrity</td></tr>
+          <tr><td>An editable text on someone else&rsquo;s profile (243)</td><td><b>Integrity</b> (and authorization)</td></tr>
+          <tr><td>Freezes at rush hour, unavailable at peak (243, 251)</td><td><b>Availability</b></td></tr>
+          <tr><td>Passwords in plain text (251)</td><td><b>Confidentiality</b></td></tr>
+          <tr><td>Transactions modified before processing (251)</td><td><b>Integrity</b></td></tr>
+          <tr><td>Change a number in the address bar, see another customer&rsquo;s statement (262)</td><td><b>Confidentiality</b>, caused by missing authorization (IDOR)</td></tr>
+          <tr><td>No record of who made a transfer (262)</td><td><b>Non-repudiation</b> / accountability</td></tr>
+          <tr><td>Millions of bot requests, customers locked out (262)</td><td><b>Availability</b></td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">6</span><div><h3>Writing the answer</h3>
+        <div class="write"><span class="k">TEMPLATE, PER CASE</span><div><b>Violated:</b> Integrity.<br><b>Why:</b> &ldquo;Transactions can be modified by an attacker before being processed&rdquo;: data was changed without permission.<br><b>Risk:</b> customers could be charged the wrong amount and the bank&rsquo;s records can no longer be trusted.</div></div>
+        <p>When the question says &ldquo;explain the properties in detail&rdquo; (Summer 2023, Fall 2023), also define each one in a line before applying it.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Read it, change it, reach it: confidentiality, integrity, availability. Then who (authentication) and what may they do (authorization).</p></div>
+      <div class="ls-card"><b>Do not</b><p>Say only &ldquo;security is violated&rdquo;. Name the principle and quote the story.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Passwords are stored in plain text. Which principle, and why?</summary><p>Confidentiality: a breach of the database lets anyone read every password.</p></details>
+      <details><summary>What is the difference between authentication and authorization?</summary><p>Authentication proves who you are; authorization decides what you may do once known. Logged in but not allowed is an authorization failure.</p></details>
+    </div>
+  </section>
+  <h2>Principle trainer</h2>
+  <div data-widget="scenario" data-set="principles"></div>
+</article>
+
+<article class="page" id="sec-creds" data-title="Authentication and access" data-group="Security" hidden>
+  <header class="hero"><p class="eyebrow"><b>Security</b> &middot; how to ensure them</p><h1>Authentication, authorization and sessions</h1><p class="lede">How a system knows who you are, decides what you may do, stores your password safely and remembers you between requests.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Authentication against authorization</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>Authentication</th><th>Authorization</th></tr></thead><tbody>
+          <tr><td><b>Question</b></td><td>Who are you?</td><td>What may you do?</td></tr>
+          <tr><td><b>Examples</b></td><td>Password, code, key, biometrics</td><td>Roles, permissions, policies, ownership</td></tr>
+          <tr><td><b>Failure code</b></td><td><b>401</b> Unauthenticated</td><td><b>403</b> Forbidden</td></tr></tbody></table></div>
+        <p>Logged in but not allowed is 403, never the reverse. The airport picture: the passport check comes first, then the boarding pass is checked for one flight.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>RBAC and the ownership check</h3>
+        <p><b>Role-Based Access Control:</b> users are given <b>roles</b>, and roles hold <b>permissions</b>. Alice is a Student (view own grades, enrol in courses), Bob is a TA (view course grades), Carol is an Instructor (edit course grades).</p>
+        <p><b>Pros:</b> simple, auditable (who can do X?), supports least privilege. <b>Cons:</b> roles multiply over time, too coarse for &ldquo;only my own&rdquo;, and permissions drift without review.</p>
+        <div class="trap"><b class="k">IDOR</b> Insecure Direct Object Reference. <code>GET /orders/1001</code> is your order. Change the ID to <code>/orders/1002</code> and you see someone else&rsquo;s. Roles cannot stop this. <b>Fix:</b> check ownership on every request.</div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Storing passwords: assume the leak</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Storage</th><th>What the attacker gets</th></tr></thead><tbody>
+          <tr><td>Plaintext</td><td>Every password at once</td></tr>
+          <tr><td>Fast hash (MD5, SHA-1, SHA-256)</td><td>GPUs test billions of guesses a second</td></tr>
+          <tr><td>Salted fast hash</td><td>No rainbow tables, but guessing is still fast</td></tr>
+          <tr><td><b>Salted slow hash</b> (Argon2id, bcrypt)</td><td>Every guess is costly: the right answer</td></tr></tbody></table></div>
+        <p><b>How it works:</b> a random <b>salt</b> is added to the password, a deliberately slow, memory-hard hash is computed, and the salt and hash are stored. At login, hash the attempt with the same salt and cost and compare in constant time.</p>
+        <p><b>NIST SP 800-63B-4 (2025):</b> length over symbol rules, block breached passwords, allow paste and password managers, no forced periodic change.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>MFA: a stolen password is not enough</h3>
+        <p>Three kinds of factor: something you <b>know</b> (password, PIN), something you <b>have</b> (phone, security key), something you <b>are</b> (fingerprint, face). MFA combines at least two kinds.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Method</th><th>Weak spot</th></tr></thead><tbody>
+          <tr><td>SMS code</td><td>SIM swapping</td></tr>
+          <tr><td>Push approval</td><td>MFA fatigue</td></tr>
+          <tr><td>TOTP app (a code that changes every few seconds)</td><td>Can be relayed by a fake site</td></tr>
+          <tr><td>Passkey / FIDO2 (public-key signature)</td><td>Needs a recovery plan</td></tr></tbody></table></div>
+        <p>Strength increases down the table.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Sessions and cookies</h3>
+        <ol><li>The browser sends <code>POST /login</code> with credentials.</li><li>The server replies <code>Set-Cookie: sid=</code> a random ID.</li><li>Every later request carries <code>Cookie: sid</code>.</li><li>The server looks the ID up and answers for that user.</li></ol>
+        <p>A <b>server-side session</b> can be revoked instantly and the cookie is tiny with no data in it, but it needs a shared store when scaled out. Use a new ID at login, plus idle and absolute timeouts.</p>
+        <div class="write"><span class="k">A SAFE COOKIE</span><div><code>Set-Cookie: sid=9f8c1e&hellip;; HttpOnly; Secure; SameSite=Lax; Max-Age=3600</code></div></div>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+          <tr><td><b>HttpOnly</b></td><td>JavaScript cannot read it, so XSS cannot steal it</td></tr>
+          <tr><td><b>Secure</b></td><td>Sent only over HTTPS, never sniffed</td></tr>
+          <tr><td><b>SameSite</b></td><td>Not sent on most cross-site requests, which blunts CSRF</td></tr>
+          <tr><td><b>Max-Age</b></td><td>Limits how long a stolen cookie works</td></tr></tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>401 or 403?</b><p>Not logged in: 401. Logged in but not allowed: 403.</p></div>
+      <div class="ls-card"><b>Passwords</b><p>Salted slow hash. Never plaintext, never a plain fast hash.</p></div>
+      <div class="ls-card"><b>Cookie flags</b><p>HttpOnly, Secure, SameSite, Max-Age.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Why is SHA-256 alone a poor way to store passwords?</summary><p>It is fast: GPUs can test billions of guesses per second. Use a salted slow hash such as Argon2id or bcrypt.</p></details>
+      <details><summary>A user can change <code>/orders/1001</code> to <code>/orders/1002</code> and see another order. Name the bug and the fix.</summary><p>IDOR (insecure direct object reference), a missing authorization check. Check ownership on every request.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="sec-attacks" data-title="Attacks" data-group="Security" hidden>
+  <header class="hero"><p class="eyebrow"><b>Security</b> &middot; the question in 6 of the last 7 papers</p><h1>Name the attack</h1><p class="lede">A story describes what happened; you name the attack and explain why. Each attack has one phrase that gives it away. Learn the phrase and the one-line reason.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The attacks the papers name</h3>
+        <p class="note"><b class="k">SOURCE</b>Your security deck covers SQL injection, XSS and CSRF. The papers also ask for the ones below, which the deck does not name, so these are standard definitions. The Summer 2025 answers (ransomware, brute force) come from the official solution.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Attack</th><th>What it is</th><th>The story says&hellip;</th></tr></thead><tbody>
+          <tr><td><b>Phishing</b></td><td>A deceptive message (usually email) that tricks you into entering credentials on a fake site</td><td>email, &ldquo;click this link to verify&rdquo;, fake login page</td></tr>
+          <tr><td><b>Keylogger</b></td><td>Software or hardware that secretly records every key you type</td><td>hidden keystroke-recording software; trouble on one computer only</td></tr>
+          <tr><td><b>Social engineering</b> (vishing is by voice)</td><td>Manipulating a <b>person</b> rather than software to give up secrets</td><td>phones pretending to be an IT officer, asks for the password</td></tr>
+          <tr><td><b>Logic bomb</b></td><td>Hidden malicious code that waits for a condition (a date, an event) and then does damage</td><td>deletes data on a particular date, with no manual action</td></tr>
+          <tr><td><b>Ransomware</b></td><td>Malware that encrypts your files and demands payment to restore them</td><td>files encrypted, ransom note, pay in bitcoin</td></tr>
+          <tr><td><b>Brute-force attack</b></td><td>Trying many username and password combinations until one works</td><td>many login attempts, often from foreign IPs, then the account is taken</td></tr>
+          <tr><td><b>Malware / trojan</b></td><td>Malicious software; a <b>trojan</b> is disguised as a useful program</td><td>installs an app from an unofficial site, phone slows, unknown apps run</td></tr>
+          <tr><td><b>Man-in-the-middle</b></td><td>The attacker sits between two parties, reads and alters their traffic</td><td>free public Wi-Fi, intercepts and modifies the communication</td></tr>
+          <tr><td><b>DDoS</b></td><td>Many machines flood a service so real users cannot reach it</td><td>millions of automated requests, bot network, genuine users locked out</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>SQL injection: data becomes code</h3>
+        <p>The user types <code>admin' --</code> as the name. The vulnerable code joins strings into the query:</p>
+        <div class="write"><span class="k">VULNERABLE</span><div><code>"SELECT * FROM users WHERE name = '" + name + "' AND pw = '" + pw + "'"</code><br>becomes <code>... WHERE name = 'admin' --' AND pw = '...'</code> and everything after <code>--</code> is a comment, so the password check disappears.</div></div>
+        <ul><li><code>' OR '1'='1</code> makes the condition always true.</li><li><code>UNION SELECT</code> appends rows from other tables.</li><li><b>Impact:</b> login bypass, reading every table, modifying or deleting data, sometimes commands on the database host.</li></ul>
+        <div class="write"><span class="k">THE FIX</span><div><b>Parameterised queries</b> (prepared statements): query text and data travel separately, so input never runs. Also: use an ORM, give the database account least privilege (no DROP), allow-list table names, hide database errors. A WAF only delays an attacker; it is not the fix.</div></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>XSS and CSRF</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>XSS (Cross-Site Scripting)</th><th>CSRF (Cross-Site Request Forgery)</th></tr></thead><tbody>
+          <tr><td><b>Idea</b></td><td>A script runs <b>in the victim&rsquo;s browser</b> with the victim&rsquo;s rights</td><td>The <b>browser sends the victim&rsquo;s cookies</b> for the attacker</td></tr>
+          <tr><td><b>Steps</b></td><td>1. The attacker saves a script in a comment. 2. The site serves it to everyone. 3. It runs with the victim&rsquo;s rights.</td><td>1. The victim opens an evil page. 2. A hidden form posts to the bank. 3. The cookie is attached and the transfer happens.</td></tr>
+          <tr><td><b>Fix</b></td><td>Encode output, CSP, HttpOnly cookies</td><td>SameSite cookies, anti-CSRF token, check the Origin</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Past cases, solved</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Paper and story</th><th>Attack</th></tr></thead><tbody>
+          <tr><td>253: fake login email; keystroke software; phone call as IT officer; deletes data on 1 January</td><td>Phishing; keylogger; social engineering (vishing); logic bomb</td></tr>
+          <tr><td>252: encrypted LMS and bitcoin note; many logins from foreign IPs</td><td>Ransomware; brute force (official solution)</td></tr>
+          <tr><td>261: battery-saver app from a third-party site; café Wi-Fi interception</td><td>Malware (trojan); man-in-the-middle</td></tr>
+          <tr><td>242: password prompt on free Wi-Fi; pre-installed laptop leaks five accounts, other computer fine</td><td>Phishing (or man-in-the-middle); keylogger or malware on the laptop</td></tr>
+          <tr><td>241: hidden recipes leaked; every profile posts the same recipe</td><td>SQL injection; XSS (stored) or CSRF</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Writing the answer</h3>
+        <div class="write"><span class="k">TEMPLATE, 2 MARKS PER CASE</span><div><b>Attack:</b> Ransomware.<br><b>Reasoning:</b> in a ransomware attack, malware encrypts important files or systems and shows a note demanding payment, often in cryptocurrency. Here the LMS was shut down, course materials and submissions were encrypted, and a bitcoin note appeared, so this matches a ransomware attack.</div></div>
+        <p>The rubric gives 1 mark for the correct attack and 1 for proper reasoning. Name it, define it in one sentence, then quote the story.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Find the phrase: fake login, keystrokes, phone call, a date, ransom note, many logins, disguised app, in the middle, a flood.</p></div>
+      <div class="ls-card"><b>Two that confuse</b><p>XSS runs a script in the victim&rsquo;s browser. CSRF makes the browser send a request the victim never meant.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>How is a trojan different from ransomware?</summary><p>A trojan is malware disguised as a useful program, the delivery trick. Ransomware is malware whose purpose is to encrypt your data and demand payment. A trojan can carry ransomware.</p></details>
+      <details><summary>Why do parameterised queries stop SQL injection?</summary><p>The query text and the user data are sent separately, so the input is only ever treated as data and can never run as SQL.</p></details>
+    </div>
+  </section>
+  <h2>Attack trainer</h2>
+  <div data-widget="scenario" data-set="attacks"></div>
+</article>
+
+<article class="page" id="sec-tokens" data-title="OAuth, JWT and OIDC" data-group="Security" hidden>
+  <header class="hero"><p class="eyebrow"><b>Security</b> &middot; the last third of the security deck</p><h1>OAuth 2.0, JWT and OpenID Connect</h1><p class="lede">Three connected ideas. OAuth lets an app act for you without your password. A JWT is a signed token that carries facts. OpenID Connect adds &ldquo;who logged in&rdquo; on top of OAuth.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>OAuth 2.0: delegated authorization</h3>
+        <div class="write"><span class="k">DEFINITION</span><div><b>OAuth 2.0</b> is an <b>authorization framework</b> (RFC 6749). It lets an app get <b>limited access</b> to a user&rsquo;s data on another service <b>without the user sharing their password</b> with the app.</div></div>
+        <p><b>The valet key:</b> your password is the master key that opens everything and never expires. A token is the valet key: limited, time-bound and revocable.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Before: sharing the password</th><th>After: OAuth 2.0</th></tr></thead><tbody>
+          <tr><td>The app sees your password</td><td>The password stays at the login server</td></tr>
+          <tr><td>Access never expires</td><td>Only the scopes you approve, short-lived</td></tr>
+          <tr><td>You cannot revoke one app</td><td>Revocable per app</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The four roles</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Role</th><th>Does</th><th>Example</th></tr></thead><tbody>
+          <tr><td><b>Resource owner</b></td><td>Owns the data; approves or denies on a consent screen</td><td>A student</td></tr>
+          <tr><td><b>Client</b></td><td>The app that wants access; registered with a client ID</td><td>A calendar app</td></tr>
+          <tr><td><b>Authorization server</b></td><td>Signs the user in, asks for consent, issues tokens</td><td>University login</td></tr>
+          <tr><td><b>Resource server</b></td><td>Hosts the protected API; accepts valid tokens, checks scopes</td><td>Grades API</td></tr></tbody></table></div>
+        <p>A <b>confidential client</b> can keep a secret (a server-side web app). A <b>public client</b> cannot (a mobile app, a single-page app).</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Scopes and tokens</h3>
+        <p>A <b>scope</b> is a named slice of access, such as <code>timetable:read</code>. The token carries only what the user granted. Ask only for what the feature needs (least privilege). A scope limits the <b>app</b>; a role describes the <b>user</b>. The API must check the scope on every call.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Token</th><th>Purpose</th><th>Lives</th><th>Goes to</th></tr></thead><tbody>
+          <tr><td><b>Authorization code</b></td><td>Proof the user approved</td><td>Seconds, single use</td><td>Authorization server</td></tr>
+          <tr><td><b>Access token</b></td><td>The key shown to the API</td><td>Minutes</td><td>Resource server (API)</td></tr>
+          <tr><td><b>Refresh token</b></td><td>Gets new access tokens silently</td><td>Days to months</td><td>Authorization server only</td></tr></tbody></table></div>
+        <p>It is sent as <code>Authorization: Bearer eyJhbGci&hellip;</code>. A <b>bearer token</b> works for whoever holds it, so use HTTPS, short lifetimes and careful storage.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>The authorization code flow</h3>
+        <ol><li>The user clicks &ldquo;Sign in&rdquo; in the client app.</li><li>The client redirects to the authorization server with a PKCE challenge.</li><li>The user signs in (with MFA) and gives consent.</li><li>The server redirects back with a <b>code</b>.</li><li>The client sends the code and the PKCE verifier.</li><li>The server returns access and refresh tokens.</li><li>The client calls the API with the Bearer token.</li><li>The API returns the data, if the token is valid.</li></ol>
+        <p>The sequence stepper in the Security lab plays this out.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>JWT: a signed token</h3>
+        <div class="write"><span class="k">DEFINITION</span><div>A <b>JSON Web Token</b> (JWT, RFC 7519, said &ldquo;jot&rdquo;) is a compact, URL-safe string that carries <b>claims</b> as JSON. A <b>digital signature</b> lets the receiver detect any tampering.</div></div>
+        <p>Three parts joined by dots: <code>HEADER.PAYLOAD.SIGNATURE</code>. Each of the first two is Base64URL-encoded JSON.</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Part</th><th>Holds</th></tr></thead><tbody>
+          <tr><td><b>Header</b></td><td>How it is signed: <code>alg</code> (HS256, RS256), <code>typ</code>, <code>kid</code></td></tr>
+          <tr><td><b>Payload</b></td><td>The claims: who, for whom, until when</td></tr>
+          <tr><td><b>Signature</b></td><td><code>sign(base64url(header) + "." + base64url(payload), key)</code>, proof nothing changed</td></tr></tbody></table></div>
+        <p><b>Registered claims:</b> <code>iss</code> issuer, <code>sub</code> subject, <code>aud</code> audience, <code>exp</code> expiry, <code>nbf</code> not before, <code>iat</code> issued at, <code>jti</code> unique ID. Custom claims such as <code>role</code> and <code>scope</code> are app-specific; keep them few and <b>never put secrets in</b>.</p>
+        <div class="trap"><b class="k">Signed, not encrypted</b> Anyone can read a JWT&rsquo;s payload. The signature only lets the receiver see if it was changed.</div>
+        <p><b>HS256:</b> one shared secret signs and verifies; simple, one service. <b>RS256 / ES256:</b> a private key signs and anyone verifies with the public key (JWKS).</p>
+        <p><b>Why use it:</b> stateless scaling, works across services and domains, carries identity and permissions. <b>Trade-off:</b> hard to revoke before it expires, so use short lifetimes (about 15 minutes), refresh tokens that rotate, and a <code>jti</code> denylist when you must revoke early.</p></div></div>
+      <div class="beat"><span class="bn">6</span><div><h3>OpenID Connect: who logged in?</h3>
+        <div class="write"><span class="k">DEFINITION</span><div><b>OpenID Connect (OIDC)</b> is a thin <b>identity layer on top of OAuth 2.0</b>. It lets an app confirm <b>who the user is</b>, using an authentication done by a trusted <b>identity provider</b>, and get basic profile details.</div></div>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>OAuth 2.0</th><th>OpenID Connect</th></tr></thead><tbody>
+          <tr><td><b>Answers</b></td><td>What may the app do? (authorization)</td><td>Who is the user? (authentication)</td></tr>
+          <tr><td><b>Token</b></td><td>Access token</td><td>ID token (a JWT)</td></tr></tbody></table></div>
+        <p><b>OIDC adds:</b> the <code>openid</code> scope, the ID token, a UserInfo endpoint, a discovery document (<code>/.well-known/openid-configuration</code>) and standard claims.</p>
+        <p><b>Flow:</b> the app redirects to the identity provider with <code>scope=openid</code> and a random nonce; the user signs in there (the app never sees the password); the provider redirects back with a code; the app swaps it for an ID token and an access token; the app validates the ID token and starts its own session.</p>
+        <p><b>Why:</b> single sign-on, no passwords stored in your app, MFA and breach checks from the provider. <b>Trade-offs:</b> dependence on the provider&rsquo;s uptime, switching costs, the provider sees each sign-in. Examples: Google, Entra ID, Okta, Keycloak.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>OAuth: what may the app do. OIDC: who is the user. JWT: the signed token that carries both.</p></div>
+      <div class="ls-card"><b>Three tokens</b><p>Code (seconds), access token (minutes), refresh token (days).</p></div>
+      <div class="ls-card"><b>Scope</b><p>The slice of access the user granted. Limits the app, not the user.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Is a JWT encrypted?</summary><p>No. It is signed, so tampering is detected, but anyone can decode and read the payload. Never put secrets in it.</p></details>
+      <details><summary>What does OIDC add to OAuth 2.0?</summary><p>An identity layer: the openid scope and an ID token that says who logged in, plus UserInfo, discovery and standard claims.</p></details>
+      <details><summary>Why are access tokens short-lived?</summary><p>A bearer token works for whoever holds it, so a short life limits the damage if it is stolen. A refresh token gets a new one without logging in again.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="sec-lab" data-title="Security lab" data-group="Security" hidden>
+  <header class="hero"><p class="eyebrow"><b>Security</b> &middot; practise freely</p><h1>Build and break a token</h1><p class="lede">Make a real signed JWT in your browser, change one letter and watch the signature fail, then step through the OAuth sign-in. Finish with mixed practice on the real cases.</p></header>
+  <h2>JWT workbench</h2>
+  <div data-widget="jwt"></div>
+  <h2>OAuth authorization code flow</h2>
+  <div data-widget="oauth"></div>
+  <h2>Mixed security practice</h2>
+  <div data-widget="scenario" data-set="secmix"></div>
+</article>

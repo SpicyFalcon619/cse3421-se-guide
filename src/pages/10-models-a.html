@@ -1,0 +1,122 @@
+<article class="page" id="waterfall" data-title="Waterfall" data-group="Models" hidden>
+  <header class="hero"><p class="eyebrow"><b>Models</b> &middot; deck 02, slides 4&ndash;7</p><h1>The Waterfall model</h1><p class="lede">Do each phase completely, get it approved, then move to the next. It is the traditional process: predictable and well documented, but expensive to change once you have moved on.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 12 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>What a methodology is</h3><p>A <b>methodology</b> (process model) is a formalised set of practices for creating software: rules and conventions an organisation agrees to follow, a systematic, engineering approach to organising a project. The <b>SDLC</b> (software development life cycle) is the list of stages a project goes through. The process models in this course are different ways of arranging those stages.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The phases, in a straight line</h3>
+        <div class="flow" aria-label="Waterfall phases"><b>System requirements</b><span>&rarr;</span><b>Software requirements</b><span>&rarr;</span><b>Analysis</b><span>&rarr;</span><b>Program design</b><span>&rarr;</span><b>Coding</b><span>&rarr;</span><b>Testing</b><span>&rarr;</span><b>Operations</b></div>
+        <p>Each phase produces a document that the next one uses: a software requirements specification (SRS), a preliminary design document, a UI design document, a test plan, and finally operating instructions. After a stage there is a <b>review</b> and a formal approval before the work moves on. Nothing runs in parallel and nothing goes back, which is why the picture is a waterfall.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Why teams used it, and where it hurts</h3>
+        <div class="cols">
+          <div class="rule" style="border-top-color:var(--G)"><span class="k" style="color:var(--G)">Strengths</span><ul><li>Simple to understand and manage, clear milestones.</li><li>Strong documentation and formal approval at every stage.</li><li>Works well when the requirements are <b>stable and fully known</b>.</li><li>Easy to plan cost and time.</li></ul></div>
+          <div class="rule" style="border-top-color:var(--R)"><span class="k" style="color:var(--R)">Weaknesses</span><ul><li><b>Late changes are costly</b>: going back means redoing phases.</li><li>Working software appears only at the end.</li><li>The customer sees the product late, so misunderstandings appear late.</li><li>Risks are found late, at testing.</li></ul></div>
+        </div></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>When to choose it</h3><p>Pick Waterfall when requirements are fixed and well understood, the project is regulated or needs <b>formal approval at each stage</b>, and changes in the later stages would be costly. The tax-records system in Spring 2025 is the standard example: &ldquo;extensive documentation and strict approval at each stage before moving forward&rdquo; and &ldquo;any changes in the later stages would be costly&rdquo; are both Waterfall phrases.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Risk: Waterfall against Spiral (Spring 2025 Q4b)</h3><p>In Waterfall, risk is handled <b>implicitly and late</b>: through documents and phase reviews, and mostly discovered during testing, when fixing it is expensive. In the Spiral model, risk analysis is an <b>explicit step in every loop</b> and uses prototypes to remove risks before building. Waterfall assumes the plan is right; Spiral assumes it may not be and checks.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Phases in a strict order, each approved before the next. Great when requirements are fixed, poor when they change.</p></div>
+      <div class="ls-card"><b>Exam habit</b><p>Quote the story: &ldquo;strict approval at each stage&rdquo;, &ldquo;changes are costly&rdquo;, &ldquo;requirements are clear&rdquo;. Then say Waterfall.</p></div>
+      <div class="ls-card"><b>Note</b><p>The deck shows the Waterfall diagram and its formal documents only. The strengths and weaknesses above are the standard textbook ones.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>A government agency will build a system that needs a signed approval after each stage and never changes late. Which model, and why?</summary><p>Waterfall. Each phase finishes and is formally approved before the next starts, the requirements are stable, and late changes would be costly, which is exactly what Waterfall is built for.</p></details>
+      <details><summary>Why is a bug found in testing expensive in Waterfall?</summary><p>Because testing is near the end. Fixing it may mean going back through design and coding, and the customer has not seen anything working until then.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="agile" data-title="Agile" data-group="Models" hidden>
+  <header class="hero"><p class="eyebrow"><b>Models</b> &middot; deck 02, slides 8&ndash;11</p><h1>Agile development</h1><p class="lede">Agile is a way of working, not one method. It delivers small working pieces early, talks to the customer constantly and welcomes change. XP, Scrum and Kanban are all Agile methods.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 10 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The highest priority</h3><p class="formula">&ldquo;Our highest priority is to satisfy the customer through early and continuous delivery of valuable software.&rdquo; (Agile Manifesto)</p><p>Agile answers the biggest Waterfall problem: the customer sees nothing until the end. In Agile you deliver something usable every few weeks, collect feedback, and let the next piece change in response.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The four values</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Agile prefers</th><th>over</th><th>The spirit</th></tr></thead><tbody>
+          <tr><td>Individuals and interactions</td><td>processes and tools</td><td>Straightforward</td></tr>
+          <tr><td>Working software</td><td>comprehensive documentation</td><td>Incremental</td></tr>
+          <tr><td>Customer collaboration</td><td>contract negotiation</td><td>Cooperation</td></tr>
+          <tr><td>Responding to change</td><td>following a plan</td><td>Adaptive</td></tr></tbody></table></div>
+        <p>Agile does not say the things on the right are worthless. It says the things on the left matter more.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Agile methodologies</h3><p>The deck lists eXtreme Programming (XP), Scrum, the Crystal family, Feature-Driven Development (FDD), Adaptive Software Development (ASD), the Dynamic System Development Model (DSDM) and the Agile Unified Process (AUP). For the midterm, <b>XP</b> and <b>Scrum</b> matter (and Kanban and Scrumban). Practices from different methods can be mixed: pair programming, a daily 15-minute meeting and test-driven development are the examples the deck gives.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Agile against Waterfall</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>Waterfall</th><th>Agile</th></tr></thead><tbody>
+          <tr><td>Delivery</td><td>Once, at the end</td><td>Small releases, early and often</td></tr>
+          <tr><td>Change</td><td>Expensive, resisted</td><td>Expected and welcomed</td></tr>
+          <tr><td>Customer</td><td>Involved at the start and the end</td><td>Involved throughout</td></tr>
+          <tr><td>Documentation</td><td>Heavy, formal</td><td>Light: working software first</td></tr>
+          <tr><td>Best when</td><td>Requirements are fixed</td><td>Requirements are unclear or change</td></tr></tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Small working releases, constant customer feedback, change welcome.</p></div>
+      <div class="ls-card"><b>Story cues</b><p>&ldquo;Requirements change often&rdquo;, &ldquo;feedback after each release&rdquo;, &ldquo;rough idea at the start&rdquo;, &ldquo;regular updates&rdquo;.</p></div>
+      <div class="ls-card"><b>Careful</b><p>Agile alone is not the answer to &ldquo;high risk and high budget&rdquo;. That is Spiral.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Complete the sentence: Agile values working software over &hellip;</summary><p>comprehensive documentation.</p></details>
+      <details><summary>Is Scrum a competitor of Agile?</summary><p>No. Scrum is one Agile method, like XP.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="xp" data-title="Extreme Programming" data-group="Models" hidden>
+  <header class="hero"><p class="eyebrow"><b>Models</b> &middot; deck 02, slides 12&ndash;46 &middot; asked in 11 of 11 papers</p><h1>Extreme Programming (XP)</h1><p class="lede">XP is the most prominent Agile method, created by Kent Beck. It is defined by twelve practices. The exam either asks you to <b>name the practices in a story</b> or to give <b>one advantage and one disadvantage</b> of two of them.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 25 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The twelve practices, with the clue that gives each one away</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Practice</th><th>What it means</th><th>Clue in a story</th></tr></thead><tbody>
+          <tr><td>1. Planning Game</td><td>Customer writes and prioritises <b>user stories</b>; developers estimate resources and risk. Replay it after each increment.</td><td>user stories, priorities, estimates, planning meeting</td></tr>
+          <tr><td>2. Small Releases</td><td>Time-boxed releases as small as possible that still give business value. Customer feedback early and often.</td><td>release every few weeks, frequent delivery</td></tr>
+          <tr><td>3. Metaphor</td><td>A simple shared story of how the whole system works. Names in the code come from it.</td><td>&ldquo;describe it as a parking lot with gates&rdquo;, shared vocabulary</td></tr>
+          <tr><td>4. Simple Design</td><td>&ldquo;Do the simplest thing that could possibly work.&rdquo; No big design up front. Refactor later.</td><td>only what is needed now, no up-front design</td></tr>
+          <tr><td>5. Test-Driven Development</td><td>Write a unit test <b>first</b> (it fails), then the minimum code to pass. Run all tests to 100%.</td><td>writes a test that fails, then minimal passing code</td></tr>
+          <tr><td>6. Refactoring</td><td>Improve the design of working code without changing what it does.</td><td>cleans up names, splits big functions, behaviour unchanged</td></tr>
+          <tr><td>7. Pair Programming</td><td>Two engineers at one computer: the <b>driver</b> types, the <b>navigator</b> reviews. They swap roles.</td><td>two developers at the same computer</td></tr>
+          <tr><td>8. Collective Ownership</td><td>The code belongs to the project. <b>Any engineer may change any code.</b></td><td>anyone can fix any part, no module is owned</td></tr>
+          <tr><td>9. Continuous Integration</td><td>Integrate once or twice a day and run all tests to 100%.</td><td>merges to main several times a day, automated tests run</td></tr>
+          <tr><td>10. 40-Hour Week</td><td>A sustainable pace. No heroic overtime.</td><td>no overtime, regular hours</td></tr>
+          <tr><td>11. On-Site Customer</td><td>A customer is available all the time to clarify stories and make business decisions.</td><td>client representative works with the team every day</td></tr>
+          <tr><td>12. Coding Standards</td><td>Rules for naming and formatting so everyone writes readable, maintainable code.</td><td>naming conventions, formatting rules</td></tr>
+        </tbody></table></div>
+        <p>The deck calls the daily <b>stand-up meeting</b> a 13th practice: 15 minutes, everyone standing, each person says what they did yesterday, what they will do today and any obstacles.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>One advantage and one disadvantage for each</h3><p>Papers ask for these directly (Fall 2023 Q4b, Fall 2024 Q4b, Spring 2024 Q4b). Learn one of each, in a few words:</p>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Practice</th><th>Advantage</th><th>Disadvantage</th></tr></thead><tbody>
+          <tr><td>Planning Game</td><td>The customer controls priorities, so the plan matches business value.</td><td>Estimating resources is hard, so plans can be wrong.</td></tr>
+          <tr><td>Small Releases</td><td>Early feedback, so a wrong direction is found cheaply.</td><td>Frequent releases cost effort; large projects are less flexible.</td></tr>
+          <tr><td>Metaphor</td><td>Everyone shares one picture of the system and where new parts fit.</td><td>It can be vague or misleading for complex details.</td></tr>
+          <tr><td>Simple Design</td><td>Working software ships faster, with less wasted design effort.</td><td>Later requirements may force costly redesign and rework.</td></tr>
+          <tr><td>TDD</td><td>Fewer defects, and the tests act as regression tests and a specification.</td><td>Slows down the start; testing trivial logic is overhead.</td></tr>
+          <tr><td>Refactoring</td><td>Keeps the code easy to understand and cheap to change.</td><td>Takes time, and risky without good tests.</td></tr>
+          <tr><td>Pair Programming</td><td>Higher quality code, knowledge sharing, defects caught as they are written.</td><td>Two people on one task costs more; wasteful on trivial work.</td></tr>
+          <tr><td>Collective Ownership</td><td>Faster progress: nobody waits for the module&rsquo;s owner.</td><td>Nobody is accountable, and uneven skill or standards cause bad changes.</td></tr>
+          <tr><td>Continuous Integration</td><td>Integration problems appear within a day, while they are small.</td><td>Needs a strong automated test suite; hard if a task will not finish in a day.</td></tr>
+          <tr><td>40-Hour Week</td><td>Rested developers make fewer mistakes.</td><td>Hard to hold when a deadline is urgent; overtime often cannot be avoided.</td></tr>
+          <tr><td>On-Site Customer</td><td>Questions answered at once, so fewer wrong assumptions.</td><td>Customers are busy, and they may not know what they want.</td></tr>
+          <tr><td>Coding Standards</td><td>Readable, consistent code that anyone can maintain.</td><td>Complex standards are ignored; rules can feel bureaucratic.</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Questions that connect two practices</h3>
+        <ul><li><b>Small releases and simple design (Summer 2024):</b> a small release only needs the features for that release, so you design only that; real feedback then tells you what to design next. Each makes the other possible.</li>
+        <li><b>Pair programming with coding standards and refactoring:</b> they <b>complement</b> each other. A pair watches each other follow the standards, and two pairs of eyes spot smells that need refactoring. Where they could clash: refactoring changes code a pair has just written, and a strict standard can slow a pair down. Defend &ldquo;complement&rdquo; and mention that.</li>
+        <li><b>40-hour week harming the company:</b> a hard limit can delay urgent work or a deadline, and competitors who work overtime may deliver faster.</li>
+        <li><b>Collective ownership causing issues:</b> when changes are made by people who do not understand a module, when two people change the same code, or when coding standards are weak.</li></ul></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Why XP works, and where it does not</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Problem</th><th>XP&rsquo;s answer</th></tr></thead><tbody>
+          <tr><td>Slipped schedule</td><td>Short development cycles</td></tr><tr><td>Cancelled project</td><td>Intensive customer presence</td></tr><tr><td>Cost of changes</td><td>Ongoing testing, system always running</td></tr><tr><td>Defect rates</td><td>Unit tests and customer tests</td></tr><tr><td>Misunderstanding the business</td><td>Customer is part of the team</td></tr><tr><td>Business changes</td><td>Changes are welcome</td></tr><tr><td>Staff turnover</td><td>Intensive teamwork</td></tr></tbody></table></div>
+        <p><b>XP fits</b> domains with changing requirements, high-risk projects, a small team of 2 to 12 programmers, a co-located team and automated testing. It cannot be used with a large team.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Twelve practices that keep code simple, tested and shared, with the customer in the room.</p></div>
+      <div class="ls-card"><b>Story technique</b><p>Underline each action in the story, match it to a practice from the clue column, and write one reason for each.</p></div>
+      <div class="ls-card"><b>Careful</b><p>Refactoring is a practice (clean the code), not a git operation. Continuous Integration is about merging and automated tests, not about the customer.</p></div>
+      <div class="ls-card"><b>Practise</b><p>Use the XP trainer below. It uses the real stories from Fall 2025, Summer 2025 and Summer 2026.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>&ldquo;Rafi writes a small code check that fails, then adds minimal passing code.&rdquo; Which practice?</summary><p>Test-Driven Development: the test is written first and fails, then the minimum code is added to make it pass.</p></details>
+      <details><summary>&ldquo;Any developer can modify or fix any part of the codebase; no module is permanently assigned.&rdquo;</summary><p>Collective Code Ownership.</p></details>
+      <details><summary>One advantage and one disadvantage of On-Site Customer.</summary><p>Advantage: questions are answered immediately, so developers make fewer assumptions. Disadvantage: customers are busy and may not be competent about what they need, so the daily presence is hard to keep.</p></details>
+    </div>
+  </section>
+  <h2>XP practice trainer</h2>
+  <p>Read the story, tick the practices you see, then check. Stories come from the past papers.</p>
+  <div data-widget="scenario" data-set="xp"></div>
+</article>

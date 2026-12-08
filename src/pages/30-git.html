@@ -1,0 +1,275 @@
+<article class="page" id="git-concepts" data-title="Git concepts" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 2&ndash;6 &middot; in 11 of 11 papers</p><h1>Git and GitHub: the ideas</h1><p class="lede">Q1 is always a list of Git tasks worth 4 to 6 marks. Everything rests on one picture: three places your files can be, and two commands that move them.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The problem version control solves</h3><p>Saving <code>report_final.docx</code>, <code>report_final_v2.docx</code> and <code>report_FINAL_fixed.docx</code> leaves you guessing which is right. A <b>version control system (VCS)</b> tracks every change to your files over time, so you can <b>revert</b> to any version, see <b>who changed what and when</b>, <b>collaborate without overwriting</b> each other, and <b>work on features in parallel</b>. (Summer 2024 Q1a, &ldquo;how does Git help in version controlling&rdquo;, wants exactly these four.)</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Git against GitHub</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Git</th><th>GitHub</th></tr></thead><tbody>
+          <tr><td>A <b>distributed version control system</b></td><td>A <b>cloud platform</b> built around Git</td></tr>
+          <tr><td>Runs <b>locally</b> on your machine; works fully offline</td><td><b>Hosts</b> Git repositories online</td></tr>
+          <tr><td>Tracks changes in a repository</td><td>Adds collaboration: pull requests, issues, Actions</td></tr>
+          <tr><td>Created by Linus Torvalds in 2005; free and open source</td><td>Owned by Microsoft since 2018; free for public repositories</td></tr></tbody></table></div>
+        <p>Short answer for &ldquo;Explain Git and GitHub&rdquo; (Fall 2023, 2 marks): Git is the version control tool that records the history on your computer; GitHub is the website that stores a copy of your repository so a team can share it.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Four words</h3>
+        <div class="ls-gh"><div><b>Repository</b><span>A folder tracked by Git. It has your files plus a hidden <code>.git</code> directory with the whole history.</span></div><div><b>Working directory</b><span>The files you see and edit right now.</span></div><div><b>Staging area (index)</b><span>A draft of your next snapshot. You stage the changes you want in it.</span></div><div><b>Commit</b><span>A permanent snapshot of the staged changes, with a unique SHA hash, author, time and message.</span></div></div></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>The three states</h3>
+        <div class="flow" aria-label="The three states of Git"><b>Working directory</b><span>git add &rarr;</span><b>Staging area</b><span>git commit &rarr;</span><b>Local repository</b></div>
+        <p>Every file is in one of three states: <b>modified</b> (changed in the working directory), <b>staged</b> (marked for the next commit) or <b>committed</b> (safely stored). <code>git add</code> moves a change forward one step; <code>git commit</code> moves it forward again.</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Why staging exists (Spring 2026 Q1a, 2 marks)</h3>
+        <p>Staging lets you choose <b>exactly which changes go into a commit</b>, so each commit is small and focused, and files you do not want saved stay out. <b>Example:</b> you edited <code>index.html</code> and <code>style.css</code>, and a <code>debug.log</code> was generated. You run <code>git add index.html style.css</code> and commit. The log file is not recorded. Without staging, every change in the folder would have to be saved together.</p></div></div>
+      <div class="beat"><span class="bn">6</span><div><h3>First-time setup</h3>
+        <pre class="code" style="padding:12px 16px"><code>git config --global user.name "Your Name"
+git config --global user.email "you@email.com"
+git config --list</code></pre>
+        <p>Git refuses to commit until it knows who you are (try it in the lab). Tell Git once with <code>--global</code>; add <code>--global</code> for every repository, or leave it out to set it for this repository only. Install: <code>git-scm.com</code> on Windows, <code>brew install git</code> on macOS, <code>sudo apt install git</code> on Ubuntu or Debian.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Edit in the working directory, <code>git add</code> to stage, <code>git commit</code> to save.</p></div>
+      <div class="ls-card"><b>Git vs GitHub</b><p>Git: the tool on your machine. GitHub: the website that hosts repositories.</p></div>
+      <div class="ls-card"><b>Remember</b><p>A commit holds only what was staged, not everything you changed.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>You change two files and run <code>git add a.txt</code> then commit. Where is the change to the other file?</summary><p>Still modified in the working directory. It was never staged, so the commit does not contain it.</p></details>
+      <details><summary>Does Git need the internet?</summary><p>No. Commits, branches and history all work offline. You only need a network to push to or pull from GitHub.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="git-commands" data-title="Core commands" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 7&ndash;11</p><h1>Start a repository, stage, commit, look</h1><p class="lede">The commands you will type on every Git question, with what each one does and the one detail the exam checks.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Starting: init or clone</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Use it when</th></tr></thead><tbody>
+          <tr><td><code>git init</code></td><td>You start from scratch in a folder. Creates the <code>.git</code> folder: &ldquo;initiate a repository&rdquo;.</td></tr>
+          <tr><td><code>git clone &lt;url&gt;</code></td><td>You copy an existing repository (usually from GitHub) with all its history: &ldquo;download a repository from this link&rdquo;, &ldquo;make a new repository on your machine from this link&rdquo;.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Staging and committing</h3>
+        <pre class="code" style="padding:12px 16px"><code>git add index.html          # stage one file
+git add src/                # stage a folder
+git add .                   # stage everything (use carefully)
+git commit -m "Add login page"
+git commit -am "Update styles"   # stage tracked files and commit, in one step</code></pre>
+        <p><code>-m</code> gives the message. <code>-am</code> stages the files Git already tracks, but <b>does not add new files</b>, so a brand-new file still needs <code>git add</code>. A good message is short, in the imperative and says what changed: <i>&ldquo;Add user auth middleware&rdquo;</i>, <i>&ldquo;Fix #42: cart total rounding&rdquo;</i>. Bad: <i>&ldquo;fix stuff&rdquo;</i>, <i>&ldquo;asdfgh&rdquo;</i>, <i>&ldquo;changes&rdquo;</i>.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Removing a file</h3><p>&ldquo;Delete <code>coupons.md</code> and commit&rdquo; is <code>git rm coupons.md</code> then <code>git commit -m "Remove coupons draft"</code>. The official Summer 2025 answer also accepts deleting the file by hand, then <code>git add coupons.md</code> and commit.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Looking: status, log, diff</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Shows</th></tr></thead><tbody>
+          <tr><td><code>git status</code></td><td>The current branch, what is staged, what is modified, what is untracked.</td></tr>
+          <tr><td><code>git log</code>, <code>git log --oneline</code></td><td>The commit history, one line per commit with <code>--oneline</code>. <code>--graph</code> draws the branches.</td></tr>
+          <tr><td><code>git log text.txt</code></td><td>The history of <b>one file</b>: &ldquo;find all the commits that updated f2.txt&rdquo;, &ldquo;show history of the file&rdquo;.</td></tr>
+          <tr><td><code>git diff</code></td><td>Changes you have <b>not staged</b>.</td></tr>
+          <tr><td><code>git diff --staged</code></td><td>Changes that <b>are staged</b> for the next commit.</td></tr>
+          <tr><td><code>git diff a11111 a22222</code></td><td>The differences <b>between two commits</b>.</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Creating files in the exam</h3><p>When the question says &ldquo;create a file named X&rdquo;, write <code>touch X</code> (or say &ldquo;create X in an editor&rdquo;). &ldquo;Edit the file&rdquo; needs no command of its own, but it is clearer to write a line such as <code># edit Song.txt</code> before <code>git add</code>. Always follow the order in the question.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>init or clone, then add, commit, and status, log, diff to look.</p></div>
+      <div class="ls-card"><b>Trap</b><p><code>-am</code> does not stage new files.</p></div>
+      <div class="ls-card"><b>Try it</b><p>Open the <a href="#git-lab">Git terminal</a> and run these on a real (simulated) repository.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Show only the changes you have staged.</summary><p><code>git diff --staged</code></p></details>
+      <details><summary>You created <code>new.txt</code> and ran <code>git commit -am "x"</code>. Is <code>new.txt</code> saved?</summary><p>No. <code>-a</code> only stages files that are already tracked. New files need <code>git add</code> first.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="git-branch" data-title="Branches and merging" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 12&ndash;15</p><h1>Branches, merging and conflicts</h1><p class="lede">A branch is an independent line of development. Most Git questions are &ldquo;create these branches, commit different files in each, then merge everything&rdquo;.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 20 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Why branches</h3><p><b>Isolation:</b> work on a feature without touching the main code. <b>Parallel work:</b> several developers build different features at once. <b>Safety net:</b> if something breaks, the main branch is untouched. A branch is just a pointer to a commit that moves forward when you commit while it is checked out.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The branch commands</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+          <tr><td><code>git branch</code></td><td>List local branches (<code>*</code> marks the current one)</td></tr>
+          <tr><td><code>git branch feature-login</code></td><td>Create a branch (does <b>not</b> switch to it)</td></tr>
+          <tr><td><code>git checkout feature-login</code></td><td>Switch to a branch (classic)</td></tr>
+          <tr><td><code>git switch feature-login</code></td><td>Switch to a branch (modern)</td></tr>
+          <tr><td><code>git checkout -b feature-login</code> or <code>git switch -c feature-login</code></td><td>Create <b>and</b> switch in one step</td></tr>
+          <tr><td><code>git branch -d feature-login</code></td><td>Delete a branch after it is merged (<code>-D</code> forces it if it is not merged)</td></tr>
+          <tr><td><code>git branch -a</code></td><td>List all branches including remote ones</td></tr></tbody></table></div>
+        <p class="note"><b class="k">KEY RULE</b>&ldquo;Commit it in branch X&rdquo; means <b>switch to X first</b>, then add and commit. A commit goes on whichever branch is checked out. If the question says &ldquo;create 2 branches and commit a file in each&rdquo;, you must switch between them.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Merging: you stand on the receiver</h3>
+        <pre class="code" style="padding:12px 16px"><code>git switch main              # 1. go to the branch that receives the work
+git merge feature-login      # 2. bring the other branch in
+git branch -d feature-login  # 3. optional: delete it</code></pre>
+        <p>&ldquo;Merge all the branches into master&rdquo; means: <code>git checkout master</code>, then <code>git merge</code> once for each branch. Merging happens <b>into the branch you are on</b>.</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Two types of merge (Summer 2026 Q1a, 2 marks)</h3>
+        <div class="cols">
+          <div class="rule"><span class="k">Fast-forward merge</span><p>The receiving branch (main) has <b>no new commits</b> since the other branch was created. Git simply moves the pointer forward. No merge commit; a clean, linear history.</p></div>
+          <div class="rule" style="border-top-color:var(--W)"><span class="k" style="color:var(--W)">Three-way merge</span><p>Both branches have <b>new commits</b>. Git combines the two tips and their common ancestor and creates a <b>merge commit with two parents</b>. This is the usual case in teams.</p></div>
+        </div>
+        <p>Try both in the terminal: merge a branch when main has not moved (fast-forward), then merge one when it has (three-way).</p></div></div>
+      <div class="beat"><span class="bn">5</span><div><h3>Merge conflicts</h3>
+        <p>A conflict happens when <b>two branches edit the same lines</b>. Git stops, marks the file, and asks you to decide:</p>
+        <pre class="code" style="padding:12px 16px"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+background: blue;
+=======
+background: red;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-redesign</code></pre>
+        <p>Above <code>=======</code> is <b>your</b> branch (HEAD); below is <b>theirs</b>. To resolve: <b>1.</b> open the file, <b>2.</b> keep one side or combine both, <b>3.</b> delete the marker lines, <b>4.</b> <code>git add</code> the file and <code>git commit</code>. The terminal below creates a real conflict for you to fix.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Switch to the receiver, <code>git merge</code> the other. Fast-forward if main did not move, three-way if it did.</p></div>
+      <div class="ls-card"><b>Trap</b><p><code>git branch x</code> creates but does not switch. Commit on the wrong branch is the most common error.</p></div>
+      <div class="ls-card"><b>Hash note</b><p>Hash codes in a question (like <code>a11111</code>) are given to you. Use them exactly as written.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>You are on <code>feature</code> and run <code>git merge main</code>. What did you do?</summary><p>You merged main into feature (the wrong way round for &ldquo;merge feature into main&rdquo;). To merge feature into main, switch to main first.</p></details>
+      <details><summary>When does a merge create a merge commit?</summary><p>For a three-way merge, when both branches have new commits. A fast-forward merge does not.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="git-undo" data-title="Undoing changes" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slide 11</p><h1>Undo: restore, revert and reset</h1><p class="lede">&ldquo;Revert back to the previous commit&rdquo; appears in many papers. Know which command goes with which wording.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The undo commands</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Effect</th><th>Safe?</th></tr></thead><tbody>
+          <tr><td><code>git restore file.txt</code></td><td>Discard your changes in the working directory</td><td>Loses the edits</td></tr>
+          <tr><td><code>git restore --staged file.txt</code></td><td>Unstage a file (keep the edits)</td><td>Safe</td></tr>
+          <tr><td><code>git revert &lt;hash&gt;</code></td><td>Creates a <b>new commit</b> that undoes an earlier one</td><td><b>Safe for shared branches</b>: history is kept</td></tr>
+          <tr><td><code>git reset --soft HEAD~1</code></td><td>Undo the last commit, <b>keep the changes staged</b> (fix a commit message)</td><td>Safe</td></tr>
+          <tr><td><code>git reset --hard &lt;hash&gt;</code> or <code>HEAD~1</code></td><td>Move the branch back to that commit and <b>permanently discard</b> all later commits and changes</td><td><b>Destructive</b>: be very careful</td></tr></tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Which one does the question want?</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>The question says</th><th>Write</th></tr></thead><tbody>
+          <tr><td>&ldquo;Delete the current commit and go back to the previous commit (code f00d1123)&rdquo;</td><td><code>git reset --hard f00d1123</code> (the official Summer 2025 answer)</td></tr>
+          <tr><td>&ldquo;Revert back to the first commit so that only its contents are preserved&rdquo;</td><td><code>git reset --hard a11111</code></td></tr>
+          <tr><td>&ldquo;Checkout the commit d7b7953 and delete all commits made after this&rdquo;</td><td><code>git reset --hard d7b7953</code></td></tr>
+          <tr><td>&ldquo;Undo that commit but keep the history&rdquo; or on a shared branch</td><td><code>git revert &lt;hash&gt;</code></td></tr></tbody></table></div>
+        <p><b>Revert against reset:</b> <code>revert</code> adds a new commit that cancels an old one (history grows, safe to share). <code>reset</code> moves the branch pointer backwards and throws later commits away (history is rewritten).</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>The three kinds of reset</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Reset</th><th>Branch pointer</th><th>Staging area</th><th>Working files</th></tr></thead><tbody><tr><td><code>--soft</code></td><td>moves</td><td>kept (staged)</td><td>kept</td></tr><tr><td><code>--mixed</code> (default)</td><td>moves</td><td>cleared</td><td>kept</td></tr><tr><td><code>--hard</code></td><td>moves</td><td>cleared</td><td><b>overwritten</b></td></tr></tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p>Revert adds an undo commit. Reset moves the branch back. <code>--hard</code> also destroys your files.</p></div>
+      <div class="ls-card"><b>Exam default</b><p>&ldquo;Go back to commit X / delete later commits&rdquo;: <code>git reset --hard X</code>.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>You staged a wrong file. Command to unstage it without losing your edit?</summary><p><code>git restore --staged file.txt</code></p></details>
+      <details><summary>Which undo is safe on a branch your team shares?</summary><p><code>git revert</code>, because it adds a commit instead of rewriting history.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="git-remote" data-title="Remotes and GitHub" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; deck 05, slides 16&ndash;21</p><h1>Remote repositories: push, pull, fetch</h1><p class="lede">&ldquo;Upload your work to GitHub&rdquo; and &ldquo;get the latest version&rdquo; are the last lines of most Git questions.</p></header>
+  <section class="lesson">
+    <div class="ls-bar"><b>Learn it</b><span>about 15 minutes</span></div>
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>A remote and the workflow</h3>
+        <p>A <b>remote</b> is a copy of your repository on a server such as GitHub. Its usual name is <code>origin</code>. Your commits stay local until you push.</p>
+        <div class="flow" aria-label="Push and pull"><b>Local repository</b><span>git push &rarr;</span><b>GitHub (origin)</b></div>
+        <div class="flow" aria-label="Pull and fetch"><b>GitHub (origin)</b><span>git fetch / git pull &rarr;</span><b>Local repository</b></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The remote commands</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+          <tr><td><code>git remote add origin &lt;url&gt;</code></td><td>Connect the local repository to GitHub: &ldquo;set up the remote repository within your local system&rdquo;, &ldquo;link it to&hellip;&rdquo;</td></tr>
+          <tr><td><code>git push -u origin main</code></td><td>Upload commits the <b>first time</b> (<code>-u</code> remembers the link)</td></tr>
+          <tr><td><code>git push</code></td><td>Upload new commits afterwards</td></tr>
+          <tr><td><code>git pull</code></td><td>Download <b>and merge</b> the remote changes: &ldquo;bring the recent version to your machine&rdquo;, &ldquo;sync the local main with the remote&rdquo;</td></tr>
+          <tr><td><code>git fetch</code></td><td>Download <b>without merging</b> (safer: look first)</td></tr>
+          <tr><td><code>git remote -v</code></td><td>List the connected remotes</td></tr></tbody></table></div>
+        <p>If a push is rejected, the remote has work you do not. Run <code>git pull</code> first, fix any conflicts, then push again. The terminal has a button that makes a teammate push, so you can see this.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>GitHub setup in one breath</h3><p>Create an account (free plan; students can apply for the Student Developer Pack), set up <b>SSH</b> so you do not type a password every time (generate a key with <code>ssh-keygen -t ed25519 -C "you@email.com"</code>, add the public key under Settings &rarr; SSH keys, test with <code>ssh -T git@github.com</code>), then create a repository with &ldquo;New repository&rdquo;, and connect it with <code>git remote add origin</code>. Clone URLs can be HTTPS (<code>https://github.com/user/project.git</code>) or SSH (<code>git@github.com:user/project.git</code>).</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Best practices (slide 20)</h3>
+        <ul><li><b>Commit often</b>: small focused commits are easier to review and revert.</li><li><b>Write good messages</b>: imperative mood, explain why.</li><li><b>Pull before push</b>: avoids rejected pushes and conflicts.</li><li><b>Never force-push main</b>: <code>--force</code> rewrites remote history.</li><li><b>Use .gitignore early</b> for secrets, <code>node_modules</code>, build output and OS files.</li><li><b>Review before commit</b> with <code>git diff</code> and <code>git status</code>.</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>In one line</b><p><code>push</code> uploads, <code>pull</code> downloads and merges, <code>fetch</code> downloads only.</p></div>
+      <div class="ls-card"><b>Scope</b><p>Slide 23 of the deck says pull requests, forking, branching strategies, rebase, stash and cherry-pick are not examined, so they are not in this guide.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Difference between <code>git pull</code> and <code>git fetch</code>?</summary><p>Fetch only downloads the remote changes. Pull downloads and then merges them into your current branch.</p></details>
+      <details><summary>What does the <code>-u</code> in <code>git push -u origin main</code> do?</summary><p>It sets <code>origin/main</code> as the upstream, so later <code>git push</code> and <code>git pull</code> need no arguments.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="git-exam" data-title="Writing the Git answer" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; the answer technique for Q1</p><h1>From the task to the command</h1><p class="lede">Q1 gives you a numbered list of tasks. Your answer is a numbered list of commands. Use the phrase table below to turn each task into its command quickly.</p></header>
+  <section class="plan-wrap">
+    <h2>Phrase to command</h2>
+    <div class="scroll"><table class="ls-t wrap"><thead><tr><th>If the task says&hellip;</th><th>Write</th></tr></thead><tbody>
+      <tr><td>Initialise or initiate a repository</td><td><code>git init</code></td></tr>
+      <tr><td>Download or make a repository from a link</td><td><code>git clone &lt;url&gt;</code></td></tr>
+      <tr><td>Set up or link the remote repository</td><td><code>git remote add origin &lt;url&gt;</code></td></tr>
+      <tr><td>Set your name and email</td><td><code>git config --global user.name "Name"</code> and <code>git config --global user.email "x@y.com"</code></td></tr>
+      <tr><td>Create a file named X</td><td><code>touch X</code></td></tr>
+      <tr><td>Save a version of the files; commit with the message &ldquo;M&rdquo;</td><td><code>git add X</code> then <code>git commit -m "M"</code></td></tr>
+      <tr><td>Commit only f1</td><td><code>git add f1.txt</code> then <code>git commit -m "..."</code> (do not add f2)</td></tr>
+      <tr><td>Create 2 branches A and B</td><td><code>git branch A</code> and <code>git branch B</code></td></tr>
+      <tr><td>Create and switch to a branch in a single command</td><td><code>git switch -c name</code> or <code>git checkout -b name</code></td></tr>
+      <tr><td>Commit X in branch A</td><td><code>git checkout A</code>, then <code>git add X</code>, <code>git commit -m "..."</code></td></tr>
+      <tr><td>Edit a file and commit it again</td><td>edit it, then <code>git add file</code> and <code>git commit -m "..."</code> (or <code>git commit -am</code> for a tracked file)</td></tr>
+      <tr><td>Delete a file and commit</td><td><code>git rm file</code> then <code>git commit -m "..."</code></td></tr>
+      <tr><td>Show the history of a file, or all commits that updated it</td><td><code>git log file</code></td></tr>
+      <tr><td>Show the differences between two commits</td><td><code>git diff hash1 hash2</code></td></tr>
+      <tr><td>Show the status</td><td><code>git status</code></td></tr>
+      <tr><td>Revert or go back to commit X, delete later commits</td><td><code>git reset --hard X</code> (use <code>git revert X</code> only if told to keep history)</td></tr>
+      <tr><td>Merge all the branches into master / main</td><td><code>git checkout master</code>, then <code>git merge A</code>, <code>git merge B</code></td></tr>
+      <tr><td>Delete the branch</td><td><code>git branch -d name</code></td></tr>
+      <tr><td>Upload everything to GitHub; save changes to the remote</td><td><code>git push</code> (<code>git push -u origin master</code> the first time)</td></tr>
+      <tr><td>Get the latest version; bring the recent version; sync with the remote</td><td><code>git pull</code> (or <code>git pull origin master</code>)</td></tr>
+    </tbody></table></div>
+    <div class="cols">
+      <div class="rule"><span class="k">Three habits that protect marks</span><ol><li>Use the branch name the question uses (master or main).</li><li>Switch branches <b>before</b> you commit on them, and say so.</li><li>End with merge and push if the question says upload.</li></ol></div>
+      <div class="rule" style="border-top-color:var(--W)"><span class="k" style="color:var(--W)">The marking</span><p>The official Summer 2025 rubric gives 0.5 for each simple line (clone, config, branches, reset) and 1 for each commit step and the final merge-and-push. Write every command, and write them in order.</p></div>
+      <div class="rule" style="border-top-color:var(--A)"><span class="k" style="color:var(--A)">The theory part</span><p>Spring 2026: why staging is required. Summer 2026: the two types of merge. Fall 2023: explain Git and GitHub. Summer 2024: how Git helps version control. The answers are on the concepts and branching pages.</p></div>
+    </div>
+  </section>
+  <h2>Model answers for recent papers</h2>
+  <section class="card paperq">
+    <div class="hd"><h3>Summer 2025 Q1(a): ShopEase, the official answer [6]</h3></div>
+    <div class="qtext"><span class="k"><span>Question as printed</span></span><p>I. Download a repository from https://github.com/ShoeMart/ShopEase.git. II. Set user name as ShopOps and user email as ops@shoemart.com. III. Create two new branches named hotfix-payment and feature-discounts. IV. Move to the branch hotfix-payment, add file named payment-fix.js, then commit with message &ldquo;Fix payment rounding bug&rdquo;. V. Add file named coupons.md to the branch feature-discounts, then commit with message &ldquo;Document coupon rules&rdquo;. VI. Delete coupons.md, then commit with the message &ldquo;Remove coupons draft&rdquo;. VII. Delete the current commit and go back to the previous commit (code: f00d1123). VIII. Merge all the branches into master and upload the branch to GitHub.</p></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">OFFICIAL SOLUTION</span>
+<div>I. <code>git clone https://github.com/ShoeMart/ShopEase.git</code></div>
+<div>II. <code>git config user.name "ShopOps"</code> and <code>git config user.email ops@shoemart.com</code> (or the same with <code>--global</code>)</div>
+<div>III. <code>git branch hotfix-payment</code>, <code>git branch feature-discounts</code></div>
+<div>IV. <code>git checkout hotfix-payment</code>, <code>git add payment-fix.js</code>, <code>git commit -m "Fix payment rounding bug"</code></div>
+<div>V. <code>git checkout feature-discounts</code>, <code>git add coupons.md</code>, <code>git commit -m "Document coupon rules"</code></div>
+<div>VI. <code>git rm coupons.md</code>, <code>git commit -m "Remove coupons draft"</code></div>
+<div>VII. <code>git reset --hard f00d1123</code></div>
+<div>VIII. <code>git checkout master</code>, <code>git merge hotfix-payment</code>, <code>git merge feature-discounts</code>, <code>git push</code> (or <code>git push origin master</code>)</div></div></div></details>
+  </section>
+  <section class="card paperq">
+    <div class="hd"><h3>Fall 2025 Q1(a): PROJECT-X [6]</h3></div>
+    <div class="qtext"><span class="k"><span>Question as printed</span></span><p>I. Create a new local GIT repository on your machine and link it to https://www.github.com/dev/PROJECT-X.git. II. Create 2 new files named Alpha.txt and Beta.txt, and save a version of the files after staging them separately. III. Create 2 new branches named Eagle and Falcon. IV. On the Falcon branch, save the recent edit of the Beta.txt file, and on the Eagle branch, save the recent edit of the Alpha.txt file. V. You forgot to set your username and email. Set your username to DevMaster and your email to dev@example.com globally. VI. Someone modified the remote repository. Switch to the master branch and get the latest changes of the project to your machine. Merge all the work and branches, and upload everything to GitHub.</p></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS (IN THE QUESTION&rsquo;S ORDER)</span>
+<div>I. <code>git init</code>, <code>git remote add origin https://www.github.com/dev/PROJECT-X.git</code></div>
+<div>II. <code>touch Alpha.txt Beta.txt</code>, <code>git add Alpha.txt</code>, <code>git commit -m "Add Alpha"</code>, <code>git add Beta.txt</code>, <code>git commit -m "Add Beta"</code></div>
+<div>III. <code>git branch Eagle</code>, <code>git branch Falcon</code></div>
+<div>IV. <code>git checkout Falcon</code>, (edit Beta.txt), <code>git add Beta.txt</code>, <code>git commit -m "Update Beta"</code>, <code>git checkout Eagle</code>, (edit Alpha.txt), <code>git add Alpha.txt</code>, <code>git commit -m "Update Alpha"</code></div>
+<div>V. <code>git config --global user.name "DevMaster"</code>, <code>git config --global user.email "dev@example.com"</code></div>
+<div>VI. <code>git checkout master</code>, <code>git pull origin master</code>, <code>git merge Eagle</code>, <code>git merge Falcon</code>, <code>git push -u origin master</code></div></div>
+<p class="note"><b class="k">NOTE</b>In real Git the commits in II would fail until the name and email in V are set. The paper&rsquo;s order is deliberate (&ldquo;you forgot&rdquo;), so follow it, and the Git terminal&rsquo;s task for this paper turns that check off.</p></div></details>
+  </section>
+  <section class="card paperq">
+    <div class="hd"><h3>Spring 2026 Q1(b): login and signup [4]</h3></div>
+    <div class="qtext"><span class="k"><span>Question as printed</span></span><p>I. Set up the remote repository https://github.com/company/project.git within your local system. II. Create 2 separate branches for managing tasks related to login and signup. Assume &ldquo;login.html&rdquo; and &ldquo;signup.html&rdquo; have been created within the separate branches, and commit the changes. III. Merge the login branch with the signup branch, and save the changes to the remote repository. IV. Sync the local main branch with the updated remote repository.</p></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span>
+<div>I. <code>git remote add origin https://github.com/company/project.git</code></div>
+<div>II. <code>git checkout -b login</code>, <code>git add login.html</code>, <code>git commit -m "Add login page"</code>, <code>git checkout -b signup</code>, <code>git add signup.html</code>, <code>git commit -m "Add signup page"</code></div>
+<div>III. (on signup) <code>git merge login</code>, <code>git push origin signup</code></div>
+<div>IV. <code>git checkout main</code>, <code>git pull origin main</code></div></div>
+<p class="note"><b class="k">NOTE</b>Step III says merge login <i>into</i> signup, so you must be on signup. A new branch made with <code>-b</code> starts from the branch you were on; to keep each page on its own branch, make the second branch from main (<code>git checkout main</code>, then <code>git checkout -b signup</code>).</p></div></details>
+  </section>
+  <section class="card paperq">
+    <div class="hd"><h3>Summer 2026 Q1(b): inventory-app [4]</h3></div>
+    <div class="qtext"><span class="k"><span>Question as printed</span></span><p>I. Set up the remote repository https://github.com/team/inventory-app.git within your local system. II. Create and switch to a new branch named SK/feature-barcode-Scanner to implement barcode scanner feature in a single command. III. Stage the files scanner.js and scanner.css and save a version of the project. IV. Delete the local feature branch SK/feature-barcode-Scanner after it has been merged with the main branch. Update your changes with the remote repository.</p></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span>
+<div>I. <code>git remote add origin https://github.com/team/inventory-app.git</code></div>
+<div>II. <code>git switch -c SK/feature-barcode-Scanner</code> (or <code>git checkout -b SK/feature-barcode-Scanner</code>)</div>
+<div>III. <code>git add scanner.js scanner.css</code>, <code>git commit -m "Add barcode scanner"</code></div>
+<div>IV. <code>git switch main</code>, <code>git merge SK/feature-barcode-Scanner</code>, <code>git branch -d SK/feature-barcode-Scanner</code>, <code>git push origin main</code></div></div></div></details>
+  </section>
+  <p class="note"><b class="k">MORE</b>Every past Q1 from Spring 2023 to Summer 2026 is a task in the Git terminal, with a checker and the model answer. Open it next.</p>
+</article>
+
+<article class="page" id="git-lab" data-title="Git terminal" data-group="Git" hidden>
+  <header class="hero"><p class="eyebrow"><b>Git</b> &middot; practise freely</p><h1>The Git terminal</h1><p class="lede">A working Git in your browser. Type real commands, watch the files and the commit graph change, and load any past midterm Q1 to have it checked. Nothing here can break anything.</p></header>
+  <div data-widget="gitlab"></div>
+  <div class="cols">
+    <div class="card"><span class="k">What works</span><p><code>init, clone, config, remote, status, add, commit (-m, -am), log (--oneline, --graph, a file), diff, show, rm, restore, reset, revert, branch, checkout, switch, merge, push, pull, fetch</code>, plus <code>touch, echo "text" &gt; file, echo "text" &gt;&gt; file, cat, ls, rm</code>.</p></div>
+    <div class="card"><span class="k">Try these</span><p>Make a conflict: edit the same file on two branches and merge. Make a push rejected with the teammate button, then pull. Run <code>git reset --hard</code>, then <code>git log</code>. Merge with and without a new commit on main to see fast-forward against three-way.</p></div>
+    <div class="card"><span class="k">Past papers</span><p>Pick a paper from the list. Write your answer as a list of commands (or type them one at a time), run it, and press Check. The model solution can replay itself step by step.</p></div>
+  </div>
+</article>

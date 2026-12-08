@@ -1,0 +1,66 @@
+<article class="page" id="start" data-title="Start here" data-group="Start" data-skip="1" hidden>
+  <header class="hero">
+    <p class="eyebrow"><b>CSE 3421</b> &middot; Software Engineering</p>
+    <h1>Software Engineering, midterm</h1>
+    <p class="lede">Everything the midterm asks, taught page by page and practised in simulators: process models, requirements, Git, API, security and refactoring. It is built from your slides and the eleven past midterms, and it leaves out everything that is not on the paper.</p>
+  </header>
+  <section class="plan-wrap">
+    <h2>Study plan</h2>
+    <ol class="plan">
+      <li><a href="#midterm"><span class="pn">0</span><span class="pt"><b>How the midterm works</b><span>All eleven papers on one page: the same five questions every time, and what each one wants.</span></span><span class="pm">10 min</span></a></li>
+      <li><a href="#waterfall"><span class="pn">1</span><span class="pt"><b>Process models</b><span>Waterfall, Agile, XP, Scrum, Kanban, Scrumban and Spiral, then how to pick the right one for a scenario.</span></span><span class="pm">2 h</span></a></li>
+      <li><a href="#requirements"><span class="pn">2</span><span class="pt"><b>Requirements and documentation</b><span>Functional and non-functional, elicitation, verification against validation, and the types of documentation.</span></span><span class="pm">40 min</span></a></li>
+      <li><a href="#git-concepts"><span class="pn">3</span><span class="pt"><b>Git and GitHub</b><span>The six marks you can always collect. Learn the commands, then write them in the Git terminal.</span></span><span class="pm">1.5 h</span></a></li>
+      <li><a href="#api-basics"><span class="pn">4</span><span class="pt"><b>API</b><span>REST, GraphQL, WebSocket, gRPC, SOAP and RPC, and an HTTP request you can send.</span></span><span class="pm">40 min</span></a></li>
+      <li><a href="#sec-basics"><span class="pn">5</span><span class="pt"><b>Web and application security</b><span>The CIA triad, authentication and authorization, the attacks the papers name, OAuth, JWT and OIDC.</span></span><span class="pm">1.5 h</span></a></li>
+      <li><a href="#refactor-why"><span class="pn">6</span><span class="pt"><b>Code refactoring</b><span>Why and when, the techniques the papers reward, and a practice lab on real exam code.</span></span><span class="pm">1 h</span></a></li>
+      <li><a href="#papers"><span class="pn">&middot;</span><span class="pt"><b>Exam practice</b><span>Past paper answers, scenario trainers, a quiz, a timed mock midterm and a one-page revision sheet.</span></span><span class="pm">2 h</span></a></li>
+    </ol>
+  </section>
+  <section class="howto">
+    <div><h3>How a page works</h3><p>Each topic has a short lesson, the exact things to write in the exam, and a check yourself section. Mark a page understood when you could explain it without the screen. The route at the top fills in as you do.</p></div>
+    <div><h3>Practise, do not just read</h3><p>Every question type has a simulator: a <b>Git terminal</b> that checks your commands, a <b>Kanban board</b>, a <b>spiral stepper</b>, <b>scenario trainers</b> for models, XP, Scrum and attacks, a <b>JWT workbench</b>, an <b>HTTP inspector</b> and a <b>refactoring lab</b>.</p></div>
+    <div><h3>What is not here</h3><p>Design patterns, architecture, testing, ethics and the critical path method belong to the final. They are not in this guide. Past midterm questions on them (a UML pattern in Spring 2023, load testing in Summer 2023) are marked as no longer set.</p></div>
+  </section>
+  <section class="plan-wrap">
+    <h2>Where the marks are</h2>
+    <div class="scroll"><table><thead><tr><th>Question</th><th>Marks</th><th>It is always</th><th>Practise on</th></tr></thead><tbody>
+      <tr><td><b>Q1</b></td><td class="m">6</td><td>Write Git commands for a list of tasks (sometimes 2 marks of Git theory first)</td><td><a href="#git-lab">Git terminal</a></td></tr>
+      <tr><td><b>Q2</b></td><td class="m">2 + 4</td><td>A requirements question, then a security scenario: name the attacks or the violated principles</td><td><a href="#requirements">Requirements</a>, <a href="#sec-attacks">attacks</a></td></tr>
+      <tr><td><b>Q3</b></td><td class="m">2 + 4</td><td>Documentation or requirements, then a scenario where you choose and defend a process model</td><td><a href="#choose">Choose a model</a></td></tr>
+      <tr><td><b>Q4</b></td><td class="m">2 + 4</td><td>Scrum difference, then identify the XP practices or Scrum events in a story</td><td><a href="#scrum">Scrum</a>, <a href="#xp">XP</a></td></tr>
+      <tr><td><b>Q5</b></td><td class="m">2 + 4</td><td>Refactoring in words, then refactor a piece of Java</td><td><a href="#refactor-lab">Refactoring lab</a></td></tr>
+    </tbody></table></div>
+  </section>
+</article>
+
+<article class="page" id="midterm" data-title="How the midterm works" data-group="Start" hidden>
+  <header class="hero"><p class="eyebrow"><b>Start</b> &middot; eleven midterms, Spring 2023 to Summer 2026</p><h1>The same five questions, every time</h1><p class="lede">Read the table once. After that, you know what to expect in each question and which page of this guide answers it.</p></header>
+  <div class="scroll"><table><thead><tr><th>Paper</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr></thead><tbody>
+    <tr><td><b>262</b> Summer 2026</td><td>Two merge types (2) + Git (4)</td><td>Elicitation techniques (2) + 4 security cases: which principle is violated</td><td>Two kinds of documentation (2) + which model is each developer proposing: Scrum and Spiral</td><td>Sprint Review vs Retrospective (2) + XP principles in a story</td><td>Overloaded class (2) + refactor code</td></tr>
+    <tr><td><b>261</b> Spring 2026</td><td>Why staging (2) + Git (4)</td><td>Functional vs non-functional (2) + attacks: malware, man in the middle</td><td>Elicitation vs validation (2) + model: gaming app</td><td>Product vs Sprint Backlog (2) + Scrum events and artifacts in a story</td><td>Large Customer class (2) + refactor code</td></tr>
+    <tr><td><b>253</b> Fall 2025</td><td>Git (6)</td><td>Verification vs validation (2) + 4 attacks: phishing, keylogger, social engineering, logic bomb</td><td>Technical vs architectural documentation (2) + model: fintech app</td><td>Why Spiral is a meta-model (2) + XP practices in a story</td><td>Middle class (2) + refactor code</td></tr>
+    <tr><td><b>252</b> Summer 2025</td><td>Git (6)</td><td>Requirements specification (2) + attacks: ransomware, brute force</td><td>Which documentation (2) + model: Spiral</td><td>Daily Scrum vs Sprint Planning (2) + XP practices in a story</td><td>Pull up method (2) + refactor code</td></tr>
+    <tr><td><b>251</b> Spring 2025</td><td>Git (6)</td><td>Functional vs non-functional (2) + principles: plain-text passwords, tampering, outages</td><td>User-end vs technical documentation (2) + model: Waterfall</td><td>Review vs Retrospective (2) + Spiral risk handling vs Waterfall (4)</td><td>Editing a parameter (2) + refactor code</td></tr>
+    <tr><td><b>243</b> Fall 2024</td><td>Git (6)</td><td>Verification vs validation (2) + principles violated</td><td>Architectural vs technical documentation (2) + model: Spiral</td><td>Scrum Master vs Product Owner (2) + XP advantages and disadvantages</td><td>Repeated temp variable (2) + refactor code</td></tr>
+    <tr><td><b>242</b> Summer 2024</td><td>Git in version control (2) + Git (4)</td><td>Elicitation (2) + attacks: free Wi-Fi, pre-installed OS</td><td>Which documentation (2) + models for a precise machine</td><td>Pair programming, 40-hour week (2) + XP links (4)</td><td>Refactor code (6)</td></tr>
+    <tr><td><b>241</b> Spring 2024</td><td>Git (6)</td><td>BRS, functional vs non-functional (2) + model: changing and critical</td><td>Documentation (2) + attacks: stolen recipes, forged posts</td><td>Scrum Master, stand-up (2) + XP: metaphor, on-site customer</td><td>When to refactor (2) + refactor code</td></tr>
+    <tr><td><b>233</b> Fall 2023</td><td>Git and GitHub (2) + Git (4)</td><td>Documentation (2) + model: Spiral</td><td>Verification vs validation (2) + security properties</td><td>Product Owner vs Scrum Master (2) + XP principles</td><td>Refactor code (6)</td></tr>
+    <tr><td><b>232</b> Summer 2023</td><td>BRS and FRS (2) + model: Spiral</td><td>Elicitation (2) + security properties</td><td>Testing (final topic) + XP: on-site customer, collective ownership</td><td>Git (6)</td><td>When to refactor (2) + refactor code</td></tr>
+    <tr><td><b>231</b> Spring 2023</td><td>Scrum roles (2+4)</td><td>Git (6)</td><td>Refactoring in words (2) + refactor code</td><td>UML design pattern (final topic)</td><td>Model: Spiral (1+3+2)</td></tr>
+  </tbody></table></div>
+  <div class="cols">
+    <div class="card"><span class="k">Git: 11 of 11</span><p>A list of tasks to write as commands. Always worth 4 to 6 marks. Newer papers ask a small piece of theory with it.</p></div>
+    <div class="card"><span class="k">A model scenario: 11 of 11</span><p>Spiral for risk, Waterfall for stable and approved, Agile for changing requirements. Name it, give reasons from the story, describe how it works.</p></div>
+    <div class="card"><span class="k">Security: 10 of 11</span><p>Name the attack or the violated principle for each case, and give the reason in one sentence from the story.</p></div>
+    <div class="card"><span class="k">Refactoring: 11 of 11</span><p>Always a 4 to 6 mark code question. The rubric rewards renaming, encapsulating, extracting and replacing algorithms.</p></div>
+    <div class="card"><span class="k">API: asked 0 of 11</span><p>API is in the outline (week 4), so it can appear. Learn it briefly: the deck is short and the answers are definitions and comparisons.</p></div>
+    <div class="card"><span class="k">Scrum or XP: 11 of 11</span><p>Either a difference between two Scrum ideas, or a story where you name the XP practices or Scrum events inside it.</p></div>
+  </div>
+  <h2>How to answer each kind of question</h2>
+  <div class="cols">
+    <div class="rule"><span class="k">Scenario questions</span><ol><li>Name the model, attack or practice first, in the first line.</li><li>Give reasons <b>quoted from the story</b>: a phrase from the scenario, then why it points there.</li><li>For a model: add how it works (the steps) in the scenario&rsquo;s terms.</li></ol></div>
+    <div class="rule" style="border-top-color:var(--W)"><span class="k" style="color:var(--W)">Difference questions</span><ol><li>A two-column table or two parallel sentences.</li><li>One clear contrast per mark.</li><li>One example if the question says so.</li></ol></div>
+    <div class="rule" style="border-top-color:var(--A)"><span class="k" style="color:var(--A)">Git and code questions</span><ol><li>One numbered line per task, in the order the question gives.</li><li>Git: write the exact command, do not describe it.</li><li>Refactoring: list each smell you fixed and the technique name, then the new code.</li></ol></div>
+  </div>
+</article>
