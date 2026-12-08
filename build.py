@@ -36,11 +36,20 @@ HEAD = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSE 3421 Software Engineering Guide</title>
-<meta name="description" content="A midterm study guide for CSE 3421 Software Engineering: process models, Git, API, web security and refactoring, with a Git terminal, scenario trainers, a Kanban board and exam answers.">
+<meta name="description" content="A step-by-step midterm study guide for CSE 3421 Software Engineering: process models, requirements, Git, API, web security and refactoring explained in everyday words, with comparisons, the real past-paper questions and answers, a Git terminal and a mock midterm.">
 <meta name="theme-color" content="#16223A">
 <meta property="og:title" content="CSE 3421 Software Engineering Guide">
-<meta property="og:description" content="Process models, Git, API, security and refactoring for the CSE 3421 midterm, with simulators you can practise in.">
+<meta property="og:description" content="Every idea in everyday words, side-by-side comparisons, the real questions from eleven past midterms with answers, and simulators to practise in.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CSE 3421 Software Engineering Guide">
+<meta property="og:url" content="https://spicyfalcon619.github.io/cse3421-se-guide/">
+<meta property="og:image" content="https://raw.githubusercontent.com/SpicyFalcon619/cse3421-se-guide/main/docs/screenshots/start.png">
+<meta property="og:image:alt" content="The start page of the CSE 3421 Software Engineering midterm guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSE 3421 Software Engineering Guide">
+<meta name="twitter:description" content="Every idea in everyday words, side-by-side comparisons, and the real questions from eleven past midterms with answers.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/SpicyFalcon619/cse3421-se-guide/main/docs/screenshots/start.png">
+<link rel="canonical" href="https://spicyfalcon619.github.io/cse3421-se-guide/">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

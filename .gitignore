@@ -3,3 +3,4 @@ __pycache__/
 dist/
 .playwright-cli/
 *.png
+!docs/screenshots/*.png
