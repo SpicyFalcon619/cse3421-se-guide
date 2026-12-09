@@ -366,13 +366,13 @@ var EZ = {
   ],
   'refactor-catalog': [
     { t: 'Three techniques for tidying a method', lead: 'These come from the composing-methods part of your syllabus.', cards: [
-      { n: 'Extract Method', x: 'Cut a chunk out of a long method, give it its own name, and call it instead. Use it for a long method, or a block with a comment saying what it does: <code>// factorial</code> becomes <code>factorial(n)</code>. This is the technique you will use most.' },
-      { n: 'Inline Method', x: 'The opposite. If a tiny method adds nothing, paste its body back where it is called and delete it. It is for methods that only say what the line already says.' },
-      { n: 'Introduce Explaining Variable', x: 'Give a confusing calculation or condition a clear name. For example <code>boolean isLargeOrder = total &gt; 5000;</code> explains what the check means.' }
+      { n: 'Extract Method', x: 'Cut a chunk out of a long method, give it its own name, and call it instead. Use it when one method does two jobs. For example <code>show()</code> works out a student&rsquo;s average and prints Pass or Fail: it becomes <code>calculateAverage()</code> and <code>printVerdict()</code>. This is the technique you will use most.' },
+      { n: 'Inline Method', x: 'The opposite. If a tiny method adds nothing, paste its body back where it is called and delete it. For example <code>canVote()</code> only calls <code>isAdult()</code>, which only says <code>age &gt;= 18</code>: put that line straight into <code>canVote()</code>.' },
+      { n: 'Introduce Explaining Variable', x: 'Give a confusing calculation or condition a clear name. For example <code>if (age &gt;= 18 &amp;&amp; hasTicket &amp;&amp; !isBanned)</code> becomes <code>boolean oldEnough = age &gt;= 18;</code> and <code>boolean allowed = hasTicket &amp;&amp; !isBanned;</code>, then <code>if (oldEnough &amp;&amp; allowed)</code>.' }
     ] },
     { t: 'Two bigger techniques', lead: 'For methods and classes that have grown too big.', cards: [
-      { n: 'Replace Method with Method Object', x: 'When a huge method has so many tangled local variables that you cannot use Extract Method, turn the method into its own small class and make its local variables the fields. Then you can use Extract Method inside it freely.' },
-      { n: 'Extract Class', x: 'A class doing two jobs becomes two classes, each doing one: move the related fields and methods into a new class and let the old one use it. For example a Customer class that also does billing and address formatting becomes Customer, Billing and AddressFormatter.' }
+      { n: 'Replace Method with Method Object', x: 'When a long method has so many shared variables that you cannot use Extract Method, turn the method into its own small class and make its variables the fields. For example <code>netSalary()</code> shares bonus, gross, tax and pension between its steps: it becomes a <code>SalaryCalculator</code> class with those four as fields. Then you can use Extract Method inside it freely.' },
+      { n: 'Extract Class', x: 'A class doing two jobs becomes two classes, each doing one. For example a <code>Student</code> class that also holds street and city becomes <code>Student</code> plus <code>Address</code>: everything about addresses moves into the new class and the student just has one.' }
     ] }
   ]
 };

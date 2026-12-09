@@ -44,7 +44,7 @@ SE_WIDGETS.mock = function (el) {
   function theory(topics) { return pick(THEORY.filter(function (t) { return topics.indexOf(t.t) >= 0 && t.m <= 4 && !t.out; })); }
   function build() {
     var g = pick(GIT_TASKS), t2 = theory(['req']), t3 = theory(['req']), t4 = theory(['scrum', 'models']), t5 = theory(['refactor']);
-    var s1 = scen('attacks'), s2 = scen('principles'), m = scen('models'), x = scen(Math.random() < .6 ? 'xp' : 'scrum'), r = pick(REFACTOR.filter(function (x) { return !x.out; }));
+    var s1 = scen('attacks'), s2 = scen('principles'), m = scen('models'), x = scen(Math.random() < .6 ? 'xp' : 'scrum'), r = pick(REFACTOR.filter(function (x) { return !x.out && !x.easy; }));
     while (t3 === t2) t3 = theory(['req']);
     paper = [
       { n: 1, parts: [{ marks: 6, label: g.paper, body: '<ol>' + g.steps.map(function (s) { return '<li>' + seEsc(s) + '</li>'; }).join('') + '</ol><p class="sp-note">Write the commands on paper, then practise or check them in the Git terminal.</p>', ans: '<ol>' + g.model.map(function (c) { return '<li><code>' + seEsc(c) + '</code></li>'; }).join('') + '</ol>' }] },

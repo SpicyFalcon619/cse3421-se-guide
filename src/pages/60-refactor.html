@@ -35,149 +35,173 @@
 </article>
 
 <article class="page" id="refactor-catalog" data-title="The five techniques" data-group="Refactoring" hidden>
-  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; the five techniques</p><h1>The five techniques</h1><p class="lede">Each slide has the same shape: what it is, when you see it, the steps, and a before and after. Learn to spot the sign, name the technique, and write the result.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; the five techniques</p><h1>The five techniques</h1><p class="lede">Each technique is shown with a tiny example you can read in ten seconds: student marks, a cinema ticket, a salary slip and a student&rsquo;s address. Learn to spot the sign, name the technique, and write the result.</p></header>
   <section class="lesson">
     <div class="ls-grid"><div class="ls-main">
       <div class="beat"><span class="bn">1</span><div><h3>Extract Method</h3>
-        <div class="write"><span class="k">WHAT</span><div>You have a fragment of code that belongs together. Turn it into a <b>method</b> named for its <b>purpose</b>. This improves clarity and removes repetition.</div></div>
-        <p><b>The signs:</b> a method that is long; a block with a comment above it saying what it does (&ldquo;// factorial&rdquo;); the same lines in two places; a constructor that also prints and calculates.</p>
-        <p><b>The steps:</b></p>
-        <ol><li>Pick the fragment that does one job.</li><li>Create a new method. Name it for <b>what it does</b>, not how.</li><li>Move the code into it.</li><li>Replace the original code with a call.</li><li>Watch the local variables: a variable the fragment only reads becomes a <b>parameter</b>; a variable it changes and the caller needs becomes the <b>return value</b>.</li></ol>
+        <p><b>What it does:</b> takes a chunk of code out of a method, gives it its own name, and calls it instead.</p>
+        <p><b>When you see it:</b> one method does <b>two or more jobs</b>, or you feel like writing a comment that says what a block does.</p>
         <div class="cols">
-          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">public void accept(Packet p) {
-    if ((p.getAddressee() == this) &amp;&amp;
-        (this.isASCII(p.getContents())))
-        this.print(p);
-    else super.accept(p);
+          <div class="card"><span class="k">Before</span><pre class="rf-code">public void show(int m1, int m2, int m3) {
+    int sum = m1 + m2 + m3;
+    double average = sum / 3.0;
+    System.out.println("Average: " + average);
+    if (average &gt;= 40) {
+        System.out.println("Pass");
+    } else {
+        System.out.println("Fail");
+    }
 }</pre></div>
-          <div class="card"><span class="k">After</span><pre class="rf-code">public void accept(Packet p) {
-    if (this.isDestFor(p)) this.print(p);
-    else super.accept(p);
+          <div class="card"><span class="k">After</span><pre class="rf-code">public void show(int m1, int m2, int m3) {
+    double average = calculateAverage(m1, m2, m3);
+    System.out.println("Average: " + average);
+    printVerdict(average);
 }
-public boolean isDestFor(Packet p) {
-    return (p.getAddressee() == this) &amp;&amp;
-           (this.isASCII(p.getContents()));
+
+private double calculateAverage(int m1, int m2, int m3) {
+    int sum = m1 + m2 + m3;
+    return sum / 3.0;
+}
+
+private void printVerdict(double average) {
+    if (average &gt;= 40) {
+        System.out.println("Pass");
+    } else {
+        System.out.println("Fail");
+    }
 }</pre></div></div>
-        <p><b>In the exam:</b> this is the technique you will use most. A constructor or method that does two or three jobs becomes one short method that calls one method per job.</p></div></div>
+        <p><b>Why it is better:</b> <code>show()</code> now reads like a list of steps, and each small method does exactly one job. The program does exactly the same thing.</p>
+        <p><b>How to do it:</b> pick the block, give it a name that says <i>what it does</i>, move it into a new method, and call it. Anything the block needs goes in as a <b>parameter</b>, and anything it works out comes back as the <b>return value</b>.</p></div></div>
       <div class="beat"><span class="bn">2</span><div><h3>Inline Method</h3>
-        <div class="write"><span class="k">WHAT</span><div>The opposite of Extract Method. When a method&rsquo;s body is <b>just as clear as its name</b>, put the body into the caller and delete the method. This removes needless indirection.</div></div>
-        <p><b>The signs:</b> a method that is one line and only calls another method; a set of tiny methods that make you jump around to follow one idea.</p>
+        <p><b>What it does:</b> the opposite of Extract Method. It puts a method&rsquo;s body back into the place that calls it, and deletes the method.</p>
+        <p><b>When you see it:</b> a method is so short and obvious that its name tells you <b>nothing the line does not</b>, and the only thing it adds is an extra jump.</p>
         <div class="cols">
-          <div class="card"><span class="k">Before</span><pre class="rf-code">int getRating() {
-    return moreThanFiveLateDeliveries();
+          <div class="card"><span class="k">Before</span><pre class="rf-code">public boolean canVote(int age) {
+    return isAdult(age);
 }
-boolean moreThanFiveLateDeliveries() {
-    return _numberOfLateDeliveries &gt; 5;
+
+private boolean isAdult(int age) {
+    return age &gt;= 18;
 }</pre></div>
-          <div class="card"><span class="k">After</span><pre class="rf-code">int getRating() {
-    return (_numberOfLateDeliveries &gt; 5);
+          <div class="card"><span class="k">After</span><pre class="rf-code">public boolean canVote(int age) {
+    return age &gt;= 18;
 }</pre></div></div>
-        <p><b>The steps:</b> check that no subclass overrides the method, replace every call with the method&rsquo;s body, then delete the method.</p>
-        <p class="note"><b class="k">TOGETHER</b>Extract Method and Inline Method undo each other. Use Extract when a method is too big and Inline when a method is too small to be worth having. If a question gives you a pile of one-line methods, the answer is Inline Method.</p></div></div>
+        <p><b>Why it is better:</b> one method instead of two, and nothing to jump to. The answer for every age is the same.</p>
+        <p class="note"><b class="k">TOGETHER</b>Extract Method is for a method that is too big. Inline Method is for a method that is too small to be worth having.</p></div></div>
       <div class="beat"><span class="bn">3</span><div><h3>Introduce Explaining Variable</h3>
-        <div class="write"><span class="k">WHAT</span><div>You have a <b>complex expression</b>. Put the result of the expression, or of parts of it, into a <b>temporary variable with a name that explains the purpose</b>. This breaks a hard expression into readable pieces.</div></div>
-        <p><b>The signs:</b> a long condition with several <code>&amp;&amp;</code> or <code>||</code>; a formula you have to read three times; a number comparison whose meaning is not obvious (<code>X &gt; 5000</code>).</p>
+        <p><b>What it does:</b> gives a confusing calculation or condition a <b>name</b>, by putting it into a variable.</p>
+        <p><b>When you see it:</b> a long condition with several <code>&amp;&amp;</code> or <code>||</code> that you have to read twice to understand.</p>
         <div class="cols">
-          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">if ((platform.toUpperCase().indexOf("MAC") &gt; -1) &amp;&amp;
-    (browser.toUpperCase().indexOf("IE") &gt; -1) &amp;&amp;
-    wasInitialized() &amp;&amp; resize &gt; 0) {
-    // ACTION
+          <div class="card"><span class="k">Before</span><pre class="rf-code">if (age &gt;= 18 &amp;&amp; hasTicket &amp;&amp; !isBanned) {
+    System.out.println("Welcome");
+} else {
+    System.out.println("Sorry");
 }</pre></div>
-          <div class="card"><span class="k">After</span><pre class="rf-code">final boolean isMacOs     = platform.toUpperCase().indexOf("MAC") &gt; -1;
-final boolean isIEBrowser = browser.toUpperCase().indexOf("IE") &gt; -1;
-final boolean wasResized  = resize &gt; 0;
-if (isMacOs &amp;&amp; isIEBrowser &amp;&amp; wasInitialized() &amp;&amp; wasResized) {
-    // ACTION
+          <div class="card"><span class="k">After</span><pre class="rf-code">boolean oldEnough = age &gt;= 18;
+boolean allowed = hasTicket &amp;&amp; !isBanned;
+if (oldEnough &amp;&amp; allowed) {
+    System.out.println("Welcome");
+} else {
+    System.out.println("Sorry");
 }</pre></div></div>
-        <p><b>The steps:</b> declare a variable, assign it the expression (or a part of it), replace that part with the variable, and name it for its <b>meaning</b>, not its value.</p></div></div>
+        <p><b>Why it is better:</b> the <code>if</code> now reads almost like English: if old enough and allowed. The variable names explain the rules. Name the variable for what it <b>means</b>, not for its value.</p></div></div>
       <div class="beat"><span class="bn">4</span><div><h3>Replace Method with Method Object</h3>
-        <div class="write"><span class="k">WHAT</span><div>You have a long method with many local variables that are tangled together, so you <b>cannot use Extract Method</b>. Turn the method into <b>its own object</b> (a class) with the local variables as its <b>fields</b>. Now you can split it freely.</div></div>
-        <p><b>Why it is needed:</b> Extract Method is hard when the fragment uses many locals, because each one would have to be passed in or returned. If the locals are fields, every new method can see them.</p>
-        <p><b>The steps:</b></p>
-        <ol><li>Create a new class named after the method, such as <code>PriceCalculator</code>.</li><li>Give it a field for the original object and a field for every local variable and parameter.</li><li>Write a constructor that takes the original object and the parameters.</li><li>Copy the method body into a method called <code>compute()</code>, replacing local variables with the fields.</li><li>In the original class, replace the method body with <code>return new PriceCalculator(this).compute();</code>.</li><li>Now use <b>Extract Method</b> inside <code>compute()</code>.</li></ol>
+        <p><b>What it does:</b> turns one big method into <b>its own small class</b>, so the method&rsquo;s variables become the class&rsquo;s fields. After that you can split it up freely.</p>
+        <p><b>When you see it:</b> you want to use Extract Method, but the steps <b>share too many variables</b>. Pulling out one step would need a long list of parameters, which is just as messy.</p>
         <div class="cols">
-          <div class="card"><span class="k">Before</span><pre class="rf-code">class Order {
-    private double quantity, itemPrice;
-    double price() {
-        double basePrice = quantity * itemPrice;
-        double discount = 0;
-        if (basePrice &gt; 1000)
-            discount = basePrice * 0.05;
-        double shipping =
-            Math.min(basePrice * 0.1, 100);
-        return basePrice - discount + shipping;
+          <div class="card"><span class="k">Before</span><pre class="rf-code">public double netSalary() {
+    double bonus = basic * bonusPercent / 100;
+    double gross = basic + bonus;
+    double tax = 0;
+    if (gross &gt; 50000) {
+        tax = (gross - 50000) * 0.2;
     }
+    double pension = gross * 0.05;
+    return gross - tax - pension;
 }</pre></div>
-          <div class="card"><span class="k">After</span><pre class="rf-code">class Order {
-    private double quantity, itemPrice;
-    double price() {
-        return new PriceCalculator(this).compute();
-    }
-    double getQuantity() { return quantity; }
-    double getItemPrice() { return itemPrice; }
+          <div class="card"><span class="k">After</span><pre class="rf-code">public double netSalary() {
+    return new SalaryCalculator(basic, bonusPercent).compute();
 }
-class PriceCalculator {
-    private final Order order;
-    private double basePrice, discount, shipping;
-    PriceCalculator(Order order) { this.order = order; }
+
+class SalaryCalculator {
+    private double basic, bonusPercent;
+    private double bonus, gross, tax, pension;
+
+    SalaryCalculator(double basic, double bonusPercent) {
+        this.basic = basic;
+        this.bonusPercent = bonusPercent;
+    }
+
     double compute() {
-        basePrice = order.getQuantity() * order.getItemPrice();
-        discount = calculateDiscount();
-        shipping = calculateShipping();
-        return basePrice - discount + shipping;
+        bonus = basic * bonusPercent / 100;
+        gross = basic + bonus;
+        tax = calculateTax();
+        pension = gross * 0.05;
+        return gross - tax - pension;
     }
-    private double calculateDiscount() {
-        return basePrice &gt; 1000 ? basePrice * 0.05 : 0;
-    }
-    private double calculateShipping() {
-        return Math.min(basePrice * 0.1, 100);
+
+    private double calculateTax() {
+        if (gross &gt; 50000) return (gross - 50000) * 0.2;
+        return 0;
     }
 }</pre></div></div>
-        <p>The slide&rsquo;s own picture is the same idea: <code>Order.price()</code> becomes a <code>PriceCalculator</code> with fields <code>primaryBasePrice</code> and <code>secondaryBasePrice</code> and a method <code>compute()</code>.</p></div></div>
+        <p><b>Why it is better:</b> <code>bonus</code>, <code>gross</code>, <code>tax</code> and <code>pension</code> are now fields, so every step can use them without passing anything. Now <code>calculateTax()</code> can be pulled out with a simple Extract Method.</p>
+        <p><b>The steps:</b> 1) create a class named after the method; 2) give it a field for every parameter and local variable; 3) copy the body into a method called <code>compute()</code>; 4) make the old method call <code>new SalaryCalculator(...).compute()</code>; 5) now use Extract Method inside the new class.</p></div></div>
       <div class="beat"><span class="bn">5</span><div><h3>Extract Class</h3>
-        <div class="write"><span class="k">WHAT</span><div>You have a class doing the work of <b>two</b>. Create a <b>new class</b> and move the relevant fields and methods into it. Large classes are hard to understand.</div></div>
-        <p><b>The signs:</b> many fields; groups of fields that go together (an office phone and a home phone); methods that have nothing to do with each other (storing personal details, billing, formatting an address).</p>
-        <p><b>The steps:</b></p>
-        <ol><li>Decide which fields and methods belong together.</li><li>Create the new class.</li><li>Move those fields and methods into it.</li><li>Give the old class a link to the new one, and let it delegate.</li></ol>
+        <p><b>What it does:</b> splits a class that does the work of <b>two</b> into two classes, each doing one job.</p>
+        <p><b>When you see it:</b> a class has <b>groups of fields that belong together</b>, or methods that have nothing to do with each other.</p>
         <div class="cols">
-          <div class="card"><span class="k">Before (from the deck)</span><pre class="rf-code">class Person {
-    String name;
-    String officeAreaCode;
-    String officeNumber;
-    String homeAreaCode;
-    String homeNumber;
-    String getOfficePhone() { ... }
-    String getHomePhone() { ... }
+          <div class="card"><span class="k">Before</span><pre class="rf-code">public class Student {
+    private String name;
+    private String street;
+    private String city;
+
+    public String fullAddress() {
+        return street + ", " + city;
+    }
+    public void print() {
+        System.out.println(name + " lives at "
+            + fullAddress());
+    }
 }</pre></div>
-          <div class="card"><span class="k">After</span><pre class="rf-code">class PhoneNumber {
-    String areaCode;
-    String number;
-    String getPhoneNumber() { ... }
+          <div class="card"><span class="k">After</span><pre class="rf-code">public class Address {
+    private String street;
+    private String city;
+
+    public String full() {
+        return street + ", " + city;
+    }
 }
-class Person {
-    String name;
-    PhoneNumber officePhone;
-    PhoneNumber homePhone;
+
+public class Student {
+    private String name;
+    private Address address;
+
+    public void print() {
+        System.out.println(name + " lives at "
+            + address.full());
+    }
 }</pre></div></div>
-        <div class="write"><span class="k">THE EXAM ANSWER (Spring 2026 and Summer 2026 Q5a)</span><div>Apply <b>Extract Class</b>. For <code>Customer</code>: a <code>PersonalDetails</code> class, a <code>Billing</code> class and an <code>AddressFormatter</code> class, with <code>Customer</code> holding them. For <code>Student</code>: <code>CgpaCalculator</code>, <code>EmailComposer</code>, <code>StudentRepository</code> and <code>ProfilePrinter</code>. <b>Why it helps:</b> each class has one job and one reason to change, so it is easier to read, test and maintain.</div></div></div></div>
+        <p><b>Why it is better:</b> <code>Student</code> now only knows who the student is. Everything about addresses lives in one small class that any other class could reuse.</p>
+        <div class="write"><span class="k">THE EXAM ANSWER (Spring 2026 and Summer 2026 Q5a)</span><div>Apply <b>Extract Class</b>. For a large <code>Customer</code> class: a <code>PersonalDetails</code> class, a <code>Billing</code> class and an <code>AddressFormatter</code> class, with <code>Customer</code> holding them. For a <code>Student</code> class that calculates CGPA, writes emails, saves to a database and prints: <code>CgpaCalculator</code>, <code>EmailComposer</code>, <code>StudentRepository</code> and <code>ProfilePrinter</code>. <b>Why it helps:</b> each class has one job and one reason to change, so it is easier to read, test and maintain.</div></div></div></div>
       <div class="beat"><span class="bn">6</span><div><h3>How to answer a &ldquo;refactor this code&rdquo; question</h3>
-        <ol><li><b>Read the code and list its smells:</b> a method doing several jobs, a confusing condition, a class doing two jobs, the same lines repeated.</li><li><b>Pick the technique for each smell</b> from the five. A method with comments naming each block: Extract Method. A condition you have to decode: Introduce Explaining Variable. Several repeated classes or a class with two jobs: Extract Class.</li><li><b>Write the new code.</b> Give the new methods and variables meaningful names, and replace unclear names like <code>a</code>, <code>b</code>, <code>f1</code>, <code>X</code>.</li><li><b>Write the technique beside each change</b>, for example <code>// Extract Method</code>. This is how the marker sees that you know what you did.</li><li><b>Check behaviour:</b> it must print and return exactly what the original did.</li></ol>
-        <p class="note"><b class="k">GOOD HABIT</b>Older papers also rewarded clear names and private fields. They are not techniques on your syllabus, but they cost nothing: use good names every time you write new code.</p></div></div>
+        <ol><li><b>Read the code and list its smells:</b> a method doing several jobs, a confusing condition, a class doing two jobs, the same lines repeated.</li><li><b>Pick the technique for each smell</b> from the five. A method with comments naming each block: Extract Method. A condition you have to decode: Introduce Explaining Variable. A class with two jobs: Extract Class.</li><li><b>Write the new code.</b> Give the new methods and variables meaningful names, and replace unclear names like <code>a</code>, <code>b</code>, <code>f1</code>, <code>X</code>.</li><li><b>Write the technique beside each change</b>, for example <code>// Extract Method</code>. This is how the marker sees that you know what you did.</li><li><b>Check behaviour:</b> it must print and return exactly what the original did.</li></ol>
+        <p class="note"><b class="k">START EASY</b>The lab has five warm-ups, one for each technique, before the real past-paper questions. Do those first.</p></div></div>
     </div><aside class="ls-side">
-      <div class="ls-card"><b>Spot and name</b><p>Long method: Extract Method. Tiny pointless method: Inline Method. Hard expression: Explaining Variable.</p></div>
-      <div class="ls-card"><b>The big ones</b><p>Locals stop you extracting: Method Object. A class with two jobs: Extract Class.</p></div>
+      <div class="ls-card"><b>Spot and name</b><p>One method, two jobs: Extract Method. Pointless tiny method: Inline Method. Confusing condition: Explaining Variable.</p></div>
+      <div class="ls-card"><b>The big ones</b><p>Shared variables stop you extracting: Method Object. A class with two jobs: Extract Class.</p></div>
       <div class="ls-card"><b>Always</b><p>Same behaviour. Name the technique beside each change.</p></div>
     </aside></div>
     <div class="ls-check"><b class="k">Check yourself</b>
       <details><summary>A constructor stores two numbers and also prints five calculated results. Which technique?</summary><p>Extract Method: move the printing into its own method, for example <code>printResults()</code>.</p></details>
-      <details><summary>When do you use Replace Method with Method Object instead of Extract Method?</summary><p>When the method has so many tangled local variables that you cannot pull out a piece without passing many values. Turning the method into a class makes the locals fields, so you can then extract freely.</p></details>
+      <details><summary>When do you use Replace Method with Method Object instead of Extract Method?</summary><p>When the steps share so many variables that pulling one out would need a long list of parameters. Turning the method into a class makes those variables fields, so you can then extract freely.</p></details>
       <details><summary>What is the difference between Extract Method and Extract Class?</summary><p>Extract Method moves a block of code into a new method in the same class. Extract Class moves a group of fields and methods into a new class.</p></details>
     </div>
   </section>
 </article>
 
 <article class="page" id="refactor-lab" data-title="Refactoring lab" data-group="Refactoring" hidden>
-  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; practise freely</p><h1>Refactor real exam code</h1><p class="lede">Eight real questions from the past papers, solved with only the five techniques in your syllabus. Read the code, pick the techniques, write your own answer, then compare with a model answer that has been compiled and checked to print exactly what the original printed.</p></header>
+  <header class="hero"><p class="eyebrow"><b>Refactoring</b> &middot; practise freely</p><h1>Refactor real exam code</h1><p class="lede">Start with the five easy warm-ups, one for each technique, then try eight real past-paper questions. Read the code, pick the techniques, write your own answer, then compare with a model answer that has been compiled and checked to print exactly what the original printed.</p></header>
   <div data-widget="refactor"></div>
   <div class="cols">
     <div class="rule"><span class="k">How to write it in the exam</span><ol><li>List the smells you see.</li><li>Name the technique for each: Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object, Extract Class.</li><li>Write the new code with clear names.</li><li>Write the technique name beside each change.</li><li>Check that the behaviour is unchanged.</li></ol></div>

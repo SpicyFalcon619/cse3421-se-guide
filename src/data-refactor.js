@@ -5,6 +5,204 @@
 var RF_TECH = ['Extract Method', 'Inline Method', 'Introduce Explaining Variable', 'Replace Method with Method Object', 'Extract Class'];
 
 var REFACTOR = [
+  { id: 'w1', easy: true, src: 'Warm-up 1: Extract Method', code:
+`public class Result {
+    public void show(int m1, int m2, int m3) {
+        int sum = m1 + m2 + m3;
+        double average = sum / 3.0;
+        System.out.println("Average: " + average);
+        if (average >= 40) {
+            System.out.println("Pass");
+        } else {
+            System.out.println("Fail");
+        }
+    }
+}`,
+  needs: [['Extract Method', 'show() does two jobs: it works out the average, and it prints the verdict. Give each job its own method with a clear name.']],
+  model:
+`public class Result {
+    public void show(int m1, int m2, int m3) {
+        double average = calculateAverage(m1, m2, m3);
+        System.out.println("Average: " + average);
+        printVerdict(average);
+    }
+
+    private double calculateAverage(int m1, int m2, int m3) {
+        int sum = m1 + m2 + m3;
+        return sum / 3.0;
+    }
+
+    private void printVerdict(double average) {
+        if (average >= 40) {
+            System.out.println("Pass");
+        } else {
+            System.out.println("Fail");
+        }
+    }
+}`, note: 'show() now reads like a short list of steps: work out the average, print it, print the verdict. The three marks go in as parameters, and the average comes back as the return value.' },
+
+  { id: 'w2', easy: true, src: 'Warm-up 2: Inline Method', code:
+`public class Voter {
+    public boolean canVote(int age) {
+        return isAdult(age);
+    }
+
+    private boolean isAdult(int age) {
+        return age >= 18;
+    }
+}`,
+  needs: [['Inline Method', 'isAdult() is one line, and canVote() only passes the call along. The extra method adds a jump and no meaning: put its body straight into canVote().']],
+  model:
+`public class Voter {
+    public boolean canVote(int age) {
+        return age >= 18;
+    }
+}`, note: 'Same answer for every age, with one method instead of two. Inline Method is the opposite of Extract Method: use it when a method does not earn its name.' },
+
+  { id: 'w3', easy: true, src: 'Warm-up 3: Introduce Explaining Variable', code:
+`public class Cinema {
+    public void enter(int age, boolean hasTicket, boolean isBanned) {
+        if (age >= 18 && hasTicket && !isBanned) {
+            System.out.println("Welcome");
+        } else {
+            System.out.println("Sorry");
+        }
+    }
+}`,
+  needs: [['Introduce Explaining Variable', 'The condition packs three rules into one line. Give the parts names: oldEnough, and allowed (ticket and not banned).']],
+  model:
+`public class Cinema {
+    public void enter(int age, boolean hasTicket, boolean isBanned) {
+        boolean oldEnough = age >= 18;
+        boolean allowed = hasTicket && !isBanned;
+        if (oldEnough && allowed) {
+            System.out.println("Welcome");
+        } else {
+            System.out.println("Sorry");
+        }
+    }
+}`, note: 'The if now reads almost like English: if old enough and allowed. The variable names explain the rules.' },
+
+  { id: 'w4', easy: true, src: 'Warm-up 4: Replace Method with Method Object', code:
+`public class Employee {
+    private double basic;
+    private double bonusPercent;
+
+    public Employee(double basic, double bonusPercent) {
+        this.basic = basic;
+        this.bonusPercent = bonusPercent;
+    }
+
+    public double netSalary() {
+        double bonus = basic * bonusPercent / 100;
+        double gross = basic + bonus;
+        double tax = 0;
+        if (gross > 50000) {
+            tax = (gross - 50000) * 0.2;
+        }
+        double pension = gross * 0.05;
+        return gross - tax - pension;
+    }
+}`,
+  needs: [['Replace Method with Method Object', 'netSalary() shares four variables (bonus, gross, tax, pension) between its steps, so pulling a step out with Extract Method would need many parameters. Turn the method into a class so those variables become fields, then split it up.']],
+  model:
+`public class Employee {
+    private double basic;
+    private double bonusPercent;
+
+    public Employee(double basic, double bonusPercent) {
+        this.basic = basic;
+        this.bonusPercent = bonusPercent;
+    }
+
+    public double netSalary() {
+        return new SalaryCalculator(basic, bonusPercent).compute();
+    }
+}
+
+class SalaryCalculator {
+    private double basic;
+    private double bonusPercent;
+    private double bonus;
+    private double gross;
+    private double tax;
+    private double pension;
+
+    SalaryCalculator(double basic, double bonusPercent) {
+        this.basic = basic;
+        this.bonusPercent = bonusPercent;
+    }
+
+    double compute() {
+        bonus = basic * bonusPercent / 100;
+        gross = basic + bonus;
+        tax = calculateTax();
+        pension = gross * 0.05;
+        return gross - tax - pension;
+    }
+
+    private double calculateTax() {
+        if (gross > 50000) {
+            return (gross - 50000) * 0.2;
+        }
+        return 0;
+    }
+}`, note: 'The four variables are now fields, so every step can see them without any parameters. compute() lists the steps, and calculateTax() could be pulled out with Extract Method. The result is exactly the same.' },
+
+  { id: 'w5', easy: true, src: 'Warm-up 5: Extract Class', code:
+`public class Student {
+    private String name;
+    private String street;
+    private String city;
+
+    public Student(String name, String street, String city) {
+        this.name = name;
+        this.street = street;
+        this.city = city;
+    }
+
+    public String fullAddress() {
+        return street + ", " + city;
+    }
+
+    public void print() {
+        System.out.println(name + " lives at " + fullAddress());
+    }
+}`,
+  needs: [['Extract Class', 'Student holds two kinds of thing: who the student is, and where they live (street, city and the address text). The address parts belong together, so move them into a new Address class.']],
+  model:
+`public class Address {
+    private String street;
+    private String city;
+
+    public Address(String street, String city) {
+        this.street = street;
+        this.city = city;
+    }
+
+    public String full() {
+        return street + ", " + city;
+    }
+}
+
+public class Student {
+    private String name;
+    private Address address;
+
+    public Student(String name, String street, String city) {
+        this.name = name;
+        this.address = new Address(street, city);
+    }
+
+    public String fullAddress() {
+        return address.full();
+    }
+
+    public void print() {
+        System.out.println(name + " lives at " + fullAddress());
+    }
+}`, note: 'Student now only knows its name and has an Address. Everything about addresses lives in one small class, which any other class could reuse.' },
+
   { id: 'r262', src: 'Summer 2026 Q5b', marks: 4, code:
 `public class Y {
     public void A(double price, int quantity) {

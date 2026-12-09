@@ -1,8 +1,9 @@
 /* Refactoring lab: read real exam code, pick the techniques, write your own, compare with a compiled model answer. */
 SE_WIDGETS.refactor = function (el) {
   var LIST = REFACTOR.filter(function (r) { return !r.out; });
+  function opts() { function o(r, i) { return '<option value="' + i + '">' + seEsc(r.src + (r.marks ? ' (' + r.marks + ' marks)' : '')) + '</option>'; } var a = '', b = ''; LIST.forEach(function (r, i) { if (r.easy) a += o(r, i); else b += o(r, i); }); return '<optgroup label="Warm-ups: start here">' + a + '</optgroup><optgroup label="Real past-paper questions">' + b + '</optgroup>'; }
   var idx = 0, picks = {}, checked = {}, shown = {};
-  el.innerHTML = '<div class="card wd rf"><div class="wd-bar"><label class="f">QUESTION <select data-r="sel" aria-label="Choose a question">' + LIST.map(function (r, i) { return '<option value="' + i + '">' + seEsc(r.src + ' (' + r.marks + ' marks)') + '</option>'; }).join('') + '</select></label></div>' +
+  el.innerHTML = '<div class="card wd rf"><div class="wd-bar"><label class="f">QUESTION <select data-r="sel" aria-label="Choose a question">' + opts() + '</select></label></div>' +
     '<div class="rf-grid"><div class="rf-col"><div class="rf-h">1. The code to refactor</div><pre class="rf-code" data-r="code" tabindex="0"></pre></div>' +
     '<div class="rf-col"><div class="rf-h">2. Which refactorings does it need?</div><div class="sc-opts" data-r="chips"></div><div class="gl-row"><button class="btn pri" type="button" data-r="check">Check my picks</button></div><div data-r="res" aria-live="polite"></div>' +
     '<div class="rf-h">3. Write your refactoring</div><textarea data-r="mine" rows="9" spellcheck="false" placeholder="Write your refactored code here. It is kept in this browser." aria-label="Your refactored code"></textarea>' +

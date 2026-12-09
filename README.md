@@ -60,7 +60,7 @@ Final-half topics (design patterns, architecture, testing, ethics, project manag
 - **Kanban board** with a WIP limit and flow numbers, and a **spiral model** walk-through.
 - **Scenario trainers** for process models, XP practices, Scrum events and artifacts, requirements, attacks and security principles, using the real story texts.
 - **HTTP inspector**, **JWT workbench** (real HS256 through the browser's crypto API) and an **OAuth** sequence stepper.
-- **Refactoring lab**: eight real exam questions with model answers that are compiled and shown to print exactly what the original code printed.
+- **Refactoring lab**: five easy warm-ups (one for each technique, on student marks, a cinema ticket, a salary slip and an address), then eight real exam questions. Every model answer is compiled and shown to print exactly what the original code printed.
 - **Quiz** and a **mock midterm** (90-minute clock, a fresh paper each time, self-marking).
 
 ![The Git terminal checking a past paper task](docs/screenshots/git-terminal.png)

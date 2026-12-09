@@ -255,29 +255,29 @@ var FIG = {};
   FIG.refwhy = function () {
     var o = B(10, 16, 280, 190, '', 'r') + T(150, 36, 'Before: one tangled method', 'ft ftb');
     [150, 200, 120, 220, 170, 90, 210].forEach(function (w, i) { o += '<rect class="fb m" x="' + (30 + (i % 3) * 8) + '" y="' + (58 + i * 20) + '" width="' + w + '" height="10" rx="4"/>'; });
-    o += B(430, 16, 280, 190, '', 'g') + T(570, 36, 'After: small, named methods', 'ft ftb') + B(450, 56, 240, 34, 'calculateTotal()', 's', { bold: false }) + B(450, 100, 240, 34, 'saveOrder()', 'a', { bold: false }) + B(450, 144, 240, 34, 'sendConfirmationSms()', 'w', { bold: false });
+    o += B(430, 16, 280, 190, '', 'g') + T(570, 36, 'After: small, named methods', 'ft ftb') + B(450, 56, 240, 34, 'show()', 's') + B(450, 100, 240, 34, 'calculateAverage()', 'a', { bold: false }) + B(450, 144, 240, 34, 'printVerdict()', 'w', { bold: false });
     o += L(290, 111, 430, 111) + T(360, 94, 'same behaviour', 'ft ftb');
     return S(720, 222, 'Refactoring: the same behaviour with a cleaner inside', o);
   };
   FIG.refextract = function () {
-    var o = B(10, 16, 270, 230, '', 's') + T(145, 36, 'processOrder()', 'ft ftb') + B(26, 56, 238, 54, 'calculate the total', 'w', { bold: false }) + B(26, 120, 238, 54, 'save to the database', 'a', { bold: false }) + B(26, 184, 238, 48, 'send the SMS', 'g', { bold: false });
-    o += L(280, 130, 420, 130) + T(350, 112, 'Extract Method', 'ft ftb');
-    o += B(430, 16, 300, 46, 'processOrder()', 's') + L(580, 62, 580, 86) + B(430, 86, 300, 40, 'calculateTotal()', 'w', { bold: false }) + L(580, 126, 580, 142) + B(430, 142, 300, 40, 'saveOrder()', 'a', { bold: false }) + L(580, 182, 580, 198) + B(430, 198, 300, 40, 'sendConfirmationSms()', 'g', { bold: false });
-    return S(750, 256, 'Extract Method: three jobs in one method become three small methods that processOrder calls', o);
+    var o = B(10, 16, 270, 190, '', 's') + T(145, 36, 'show()', 'ft ftb') + B(26, 56, 238, 62, 'work out the average', 'w', { bold: false }) + B(26, 130, 238, 62, 'print Pass or Fail', 'g', { bold: false });
+    o += L(280, 110, 420, 110) + T(350, 92, 'Extract Method', 'ft ftb');
+    o += B(430, 16, 300, 46, 'show()', 's') + L(580, 62, 580, 84) + B(430, 84, 300, 46, 'calculateAverage()', 'w', { bold: false }) + L(580, 130, 580, 152) + B(430, 152, 300, 46, 'printVerdict()', 'g', { bold: false });
+    return S(750, 216, 'Extract Method: one method with two jobs becomes show() calling calculateAverage() and printVerdict()', o);
   };
   FIG.refclass = function () {
-    var o = B(10, 16, 270, 236, '', 's') + T(145, 36, 'Customer', 'ft ftb') + B(26, 56, 238, 56, ['personal details', 'name, phone, email'], 'w', { nobold: true }) + B(26, 122, 238, 56, ['billing', 'invoices, payments, total'], 'a', { nobold: true }) + B(26, 188, 238, 52, ['address formatting', 'format, print label'], 'g', { nobold: true });
-    o += L(280, 134, 420, 134) + T(350, 116, 'Extract Class', 'ft ftb');
-    o += B(430, 16, 300, 46, 'Customer', 's') + L(580, 62, 580, 80) + B(430, 80, 300, 48, 'PersonalDetails', 'w', { bold: false }) + L(580, 128, 580, 144) + B(430, 144, 300, 48, 'Billing', 'a', { bold: false }) + L(580, 192, 580, 208) + B(430, 208, 300, 44, 'AddressFormatter', 'g', { bold: false });
-    return S(750, 268, 'Extract Class: one class doing three jobs becomes Customer plus three focused classes', o);
+    var o = B(10, 16, 270, 190, '', 's') + T(145, 36, 'Student', 'ft ftb') + B(26, 56, 238, 62, ['who the student is', 'name'], 'w', { nobold: true }) + B(26, 130, 238, 62, ['where they live', 'street, city, full address'], 'g', { nobold: true });
+    o += L(280, 110, 420, 110) + T(350, 92, 'Extract Class', 'ft ftb');
+    o += B(430, 16, 300, 66, ['Student', 'name, and an Address'], 's') + L(580, 82, 580, 114) + B(430, 114, 300, 70, ['Address', 'street, city, full()'], 'g');
+    return S(750, 216, 'Extract Class: a Student that also holds an address becomes Student plus a separate Address class', o);
   };
   FIG.refmo = function () {
-    var o = B(10, 16, 270, 200, '', 'r') + T(145, 36, 'price()', 'ft ftb') + T(145, 56, 'many tangled local variables', 'fts');
-    [[60, 100], [140, 90], [220, 110], [90, 160], [190, 160], [150, 130]].forEach(function (p, i) { o += C(p[0], p[1], 15, ['a', 'b', 'c', 'd', 'e', 'f'][i], 'm'); });
-    o += '<line class="fl m" x1="60" y1="100" x2="140" y2="90"/><line class="fl m" x1="140" y1="90" x2="220" y2="110"/><line class="fl m" x1="60" y1="100" x2="90" y2="160"/><line class="fl m" x1="220" y1="110" x2="190" y2="160"/><line class="fl m" x1="90" y1="160" x2="190" y2="160"/><line class="fl m" x1="150" y1="130" x2="60" y2="100"/><line class="fl m" x1="150" y1="130" x2="220" y2="110"/>';
+    var o = B(10, 16, 270, 200, '', 'r') + T(145, 36, 'netSalary()', 'ft ftb') + T(145, 56, 'its steps share four variables', 'fts');
+    o += '<line class="fl m" x1="65" y1="103" x2="175" y2="93"/><line class="fl m" x1="65" y1="103" x2="75" y2="163"/><line class="fl m" x1="65" y1="103" x2="205" y2="163"/><line class="fl m" x1="175" y1="93" x2="75" y2="163"/><line class="fl m" x1="175" y1="93" x2="205" y2="163"/><line class="fl m" x1="75" y1="163" x2="205" y2="163"/>';
+    o += B(30, 90, 70, 26, 'bonus', 'm', { bold: false }) + B(140, 80, 70, 26, 'gross', 'm', { bold: false }) + B(40, 150, 70, 26, 'tax', 'm', { bold: false }) + B(170, 150, 80, 26, 'pension', 'm', { bold: false });
     o += L(280, 116, 410, 116) + T(345, 98, 'Method Object', 'ft ftb');
-    o += B(420, 16, 150, 46, ['Order', 'price()'], 's') + L(495, 62, 495, 86) + B(420, 86, 320, 130, ['PriceCalculator', 'fields: basePrice, discount, shipping', 'compute()', 'calculateDiscount()', 'calculateShipping()'], 'a', { nobold: false });
-    return S(750, 232, 'Replace Method with Method Object: the method becomes a class whose fields are its old local variables', o);
+    o += B(420, 16, 150, 46, ['Employee', 'netSalary()'], 's') + L(495, 62, 495, 86) + B(420, 86, 320, 118, ['SalaryCalculator', 'fields: bonus, gross, tax, pension', 'compute()', 'calculateTax()'], 'a', { nobold: false });
+    return S(750, 232, 'Replace Method with Method Object: netSalary becomes a SalaryCalculator class whose fields are the old shared variables', o);
   };
 })();
 

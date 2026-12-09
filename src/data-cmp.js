@@ -331,7 +331,7 @@ var CMP = {
       ['Moves code into', 'A new method', 'A new class', 'A new class made from one method'],
       ['Moves', 'A block of lines', 'Fields and methods', 'One whole method and its variables'],
       ['Use when', 'A method does several things', 'A class does several things', 'Extract Method is blocked by many locals'],
-      ['Example', '// factorial becomes factorial(n)', 'Customer, Billing, AddressFormatter', 'Order.price() becomes PriceCalculator']
+      ['Example', 'show() becomes calculateAverage() and printVerdict()', 'Student becomes Student and Address', 'netSalary() becomes a SalaryCalculator class']
     ], pick: 'Method too big: Extract Method. Class too big: Extract Class. Locals in the way: Method Object.' }
   ]
 };

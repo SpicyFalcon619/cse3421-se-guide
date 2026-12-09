@@ -4,7 +4,7 @@ var fs = require('fs'), path = require('path'), os = require('os'), cp = require
 var D = require('../src/data-refactor.js'), R = D.REFACTOR, fail = 0;
 function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } else console.log('ok  ', m); }
 
-ok(R.length >= 9, 'has the past-paper snippets (' + R.length + ')');
+ok(R.length >= 14, 'has the past-paper snippets (' + R.length + ')');
 ok(D.RF_TECH.length === 5, 'the technique list is the five in the syllabus');
 R.forEach(function (r) {
   ok(r.needs.length > 0 && r.model && r.code && r.src, r.id + ' has code, needs and a model');
@@ -22,6 +22,12 @@ function build(src, driver) {
 }
 /* [id, driver for the original, driver for the model] */
 var SAME = [
+  ['w1', 'Result r = new Result(); r.show(50, 60, 70); r.show(10, 20, 30); r.show(40, 40, 40); r.show(39, 40, 41);', 'Result r = new Result(); r.show(50, 60, 70); r.show(10, 20, 30); r.show(40, 40, 40); r.show(39, 40, 41);'],
+  ['w2', 'Voter v = new Voter(); for (int a = 15; a <= 20; a++) System.out.println(a + " " + v.canVote(a));', 'Voter v = new Voter(); for (int a = 15; a <= 20; a++) System.out.println(a + " " + v.canVote(a));'],
+  ['w3', 'Cinema c = new Cinema(); c.enter(20, true, false); c.enter(17, true, false); c.enter(30, false, false); c.enter(30, true, true);', 'Cinema c = new Cinema(); c.enter(20, true, false); c.enter(17, true, false); c.enter(30, false, false); c.enter(30, true, true);'],
+  ['w4', 'double[][] t = {{30000, 10}, {50000, 0}, {60000, 20}, {100000, 5}}; for (double[] r : t) System.out.println(new Employee(r[0], r[1]).netSalary());', 'double[][] t = {{30000, 10}, {50000, 0}, {60000, 20}, {100000, 5}}; for (double[] r : t) System.out.println(new Employee(r[0], r[1]).netSalary());'],
+  ['w5', 'Student s = new Student("Amina", "12 Lake Road", "Dhaka"); s.print(); System.out.println(s.fullAddress());', 'Student s = new Student("Amina", "12 Lake Road", "Dhaka"); s.print(); System.out.println(s.fullAddress());'],
+
   ['r262', 'Y y = new Y(); y.A(100, 2); y.A(6000, 1); y.A(0, 0); y.A(2500, 2);', 'OrderProcessor y = new OrderProcessor(); y.processOrder(100, 2); y.processOrder(6000, 1); y.processOrder(0, 0); y.processOrder(2500, 2);'],
   ['r261', 'new A().X(0); new A().X(1); new A().X(6); new A().X(10);', 'new MathReport().printReport(0); new MathReport().printReport(1); new MathReport().printReport(6); new MathReport().printReport(10);'],
   ['r253', 'new A(1); new A(2); new A(10); new A(50); new B(7, 2); new B(100, 3);', 'new PrimeSumCalculator(1); new PrimeSumCalculator(2); new PrimeSumCalculator(10); new PrimeSumCalculator(50); new Division(7, 2); new Division(100, 3);'],
