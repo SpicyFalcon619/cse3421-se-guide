@@ -28,16 +28,16 @@ var FIG = {};
 
   /* ---------- process models ---------- */
   FIG.waterfall = function () {
-    var names = ['1 Requirements', '2 Design', '3 Build', '4 Test', '5 Deliver', '6 Maintain'], o = '', w = 108, h = 44, gx = 104, gy = 46;
-    names.forEach(function (n, i) { o += B(10 + i * gx, 12 + i * gy, w, h, n, 's'); if (i < 5) o += Q(10 + i * gx + w, 12 + i * gy + h / 2, 10 + (i + 1) * gx + w / 2, 12 + i * gy + h / 2, 10 + (i + 1) * gx + w / 2, 12 + (i + 1) * gy, 's'); });
-    o += B(10, 256, 330, 56, ['Each stage ends with documents and an approval', 'The customer sees the product only at the end'], 'w', { nobold: true });
-    o += B(10, 322, 330, 40, 'No going back up the steps', 'r');
-    return S(720, 372, 'Waterfall: six stages in a straight line, each finished before the next, with no going back', o);
+    var names = [['1 System', 'requirements'], ['2 Software', 'requirements'], ['3 Analysis'], ['4 Program', 'design'], ['5 Coding'], ['6 Testing'], ['7 Operations']], o = '', w = 118, h = 46, gx = 104, gy = 44;
+    names.forEach(function (n, i) { o += B(10 + i * gx, 12 + i * gy, w, h, n, 's', { bold: true }); if (i < 6) o += Q(10 + i * gx + w, 12 + i * gy + h / 2, 10 + (i + 1) * gx + w / 2, 12 + i * gy + h / 2, 10 + (i + 1) * gx + w / 2, 12 + (i + 1) * gy, 's'); });
+    o += B(10, 212, 300, 56, ['Each phase ends with documents and a review', 'The customer sees the product only at the end'], 'w', { nobold: true });
+    o += B(10, 278, 300, 56, ['In theory there is no going back up the steps', 'In practice late problems force it, and it is costly'], 'r', { nobold: true });
+    return S(770, 346, 'Waterfall: seven phases in a straight line, each finished and approved before the next; going back is costly', o);
   };
   FIG.agile = function () {
     var o = T(10, 42, 'Waterfall', 'ft ftb', 'start');
-    [['Requirements', 100], ['Design', 100], ['Build', 100], ['Test', 100]].forEach(function (b, i) { o += B(110 + i * 106, 20, b[1], 44, b[0], 's', { bold: false }); });
-    o += B(540, 20, 170, 44, 'Customer finally sees it', 'g');
+    ['Requirements', 'Analysis', 'Design', 'Coding', 'Testing'].forEach(function (b, i) { o += B(110 + i * 90, 20, 84, 44, b, 's', { bold: false }); });
+    o += B(562, 20, 148, 44, ['Operations', 'customer sees it'], 'g');
     o += T(110, 84, 'One big delivery, feedback only at the very end', 'fts', 'start');
     o += T(10, 164, 'Agile', 'ft ftb', 'start');
     for (var i = 0; i < 4; i++) { var x = 110 + i * 152; o += B(x, 138, 112, 40, 'Build a bit', 'a', { bold: false }) + L(x + 56, 178, x + 56, 204) + B(x, 204, 112, 34, 'Feedback', 'g', { bold: false }); if (i < 3) o += L(x + 112, 221, x + 152, 160, 'm'); }
@@ -273,7 +273,7 @@ var FIG = {};
 
 /* Which figure goes after which explanation slide. after = the title of the Understand it slide; null = after the last one. */
 var FIGS = {
-  waterfall: [{ id: 'waterfall', t: 'Waterfall as a picture', after: 'Waterfall', lead: 'Six stages down a staircase. You finish one, get it approved, and only then step down.' }],
+  waterfall: [{ id: 'waterfall', t: 'Waterfall as a picture', after: 'Waterfall', lead: 'Seven phases down a staircase. You finish one, get it approved, and only then step down.' }],
   agile: [{ id: 'agile', t: 'Waterfall against Agile delivery', after: 'Agile', lead: 'Same project, two ways of delivering it.' }],
   xp: [{ id: 'xpwheel', t: 'The twelve practices in one picture', after: 'What XP is' }, { id: 'tdd', t: 'The test-driven development loop', after: 'Habits about writing the code', lead: 'The habit that surprises people most: the test comes before the code.' }],
   scrum: [{ id: 'sprint', t: 'One sprint as a picture', after: 'What Scrum is', lead: 'Follow the arrows: the wish list goes in, a working increment comes out, and then the team shows it and improves.' }],
