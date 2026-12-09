@@ -56,6 +56,13 @@
       while (inner.firstChild) s.appendChild(inner.firstChild);
       slides.push({ title: title, node: s, part: 'Exam details' });
     });
+    if (window.PC && PC[p.id]) {
+      var pcs = el('article', 'slide pc-slide'), pc = PC[p.id]; if (pc.lead) pcs.appendChild(el('p', 'sl-lead', pc.lead));
+      pcs.appendChild(el('div', 'pc-g' + (pc.items.length === 1 ? ' one' : ''), pc.items.map(function (it) {
+        return '<div class="pc-c"><div class="pc-h"><h3>' + it.n + '</h3><span class="pc-tag src-' + it.s + '">' + esc(PC_SRC[it.s]) + '</span></div><div class="pc-cols"><div class="pc-p"><b>Strengths</b><ul>' + it.pros.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="pc-n"><b>Weaknesses</b><ul>' + it.cons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></div>';
+      }).join('')));
+      slides.push({ title: 'Strengths and weaknesses', node: pcs, part: 'Exam details' });
+    }
     var side = [].slice.call(lesson.querySelectorAll('.ls-side .ls-card'));
     if (side.length) { var sm = el('article', 'slide sum'), grid = el('div', 'sum-grid'); side.forEach(function (c) { grid.appendChild(c); }); sm.appendChild(grid); slides.push({ title: 'In short', node: sm, part: 'Finish' }); }
     var chk = lesson.querySelector('.ls-check');

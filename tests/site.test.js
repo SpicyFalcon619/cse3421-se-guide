@@ -5,7 +5,7 @@ function ok(c, m) { if (!c) { console.log('FAIL', m); fail++; } }
 
 /* load the data files the way the browser does */
 var ctx = { module: undefined, console: console }; vm.createContext(ctx);
-['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js', 'data-cmp.js', 'figs.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
+['data-scenarios.js', 'data-quiz.js', 'data-refactor.js', 'data-git-tasks.js', 'data-papers.js', 'data-ez.js', 'data-cmp.js', 'figs.js', 'data-pc.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), ctx, { filename: f }); });
 var SC = vm.runInContext('SCENARIOS', ctx), Q = vm.runInContext('QUIZ', ctx), T = vm.runInContext('THEORY', ctx), TT = vm.runInContext('TH_TOPICS', ctx), QT = vm.runInContext('QZ_TOPICS', ctx);
 
 var n = 0;
@@ -83,6 +83,12 @@ Object.keys(FS).forEach(function (pid) {
 Object.keys(FG).forEach(function (k) { ok(used[k], 'figure ' + k + ' is used by a page'); });
 console.log(nf + ' diagrams checked');
 
+
+/* strengths and weaknesses slides */
+var PCD = vm.runInContext('PC', ctx), PCS = vm.runInContext('PC_SRC', ctx), npc = 0;
+Object.keys(PCD).forEach(function (pid) { PCD[pid].items.forEach(function (it) { npc++; ok(it.n && PCS[it.s] && it.pros.length >= 1 && it.cons.length >= 1, pid + ' "' + it.n + '" has strengths, weaknesses and a source'); ok(!/Inline Class|Pull Up|Substitute Algorithm/.test(JSON.stringify(it)), pid + ' "' + it.n + '" keeps to the five refactoring techniques'); }); });
+console.log(npc + ' strengths and weaknesses entries checked');
+
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
@@ -94,6 +100,7 @@ var widgetSrc = fs.readdirSync(path.join(root, 'src')).filter(function (f) { ret
 var used = {}; (html.match(/data-widget="([a-z]+)"/g) || []).forEach(function (m) { used[m.match(/"([a-z]+)"/)[1]] = 1; });
 Object.keys(used).forEach(function (w) { ok(new RegExp('SE_WIDGETS\\.' + w + '\\s*=').test(widgetSrc), 'widget defined: ' + w); });
 (html.match(/data-widget="scenario" data-set="([a-z]+)"/g) || []).forEach(function (m) { var s = m.match(/data-set="([a-z]+)"/)[1]; ok(SC[s], 'scenario set exists: ' + s); });
+Object.keys(PCD).forEach(function (pid) { ok(ids[pid], 'strengths and weaknesses belong to a real page: ' + pid); });
 Object.keys(FS).forEach(function (pid) { ok(ids[pid], 'diagrams belong to a real page: ' + pid); });
 Object.keys(CM).forEach(function (pid) { ok(ids[pid], 'comparisons belong to a real page: ' + pid); });
 Object.keys(EZ).forEach(function (pid) { ok(ids[pid], 'plain-language slides belong to a real page: ' + pid); });

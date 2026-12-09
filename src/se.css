@@ -406,3 +406,18 @@
 .fig .fl.dash { stroke-dasharray: 6 5; }
 .fig .fh { fill: var(--ink); } .fig .fh.m { fill: var(--muted); } .fig .fh.s { fill: var(--S); } .fig .fh.g { fill: var(--G); } .fig .fh.r { fill: var(--R); }
 .fig .sec { stroke-width: 1.2; } .fig .sec.s { fill: var(--Sbg); stroke: var(--S); } .fig .sec.r { fill: var(--Rbg); stroke: var(--R); } .fig .sec.g { fill: var(--Gbg); stroke: var(--G); } .fig .sec.w { fill: var(--Wbg); stroke: var(--W); }
+
+/* Strengths and weaknesses */
+.pc-g { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); align-items: start; }
+.pc-g.one { grid-template-columns: minmax(0, 860px); }
+.pc-c { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); padding: 14px 18px 16px; box-shadow: var(--sh-1); min-width: 0; }
+.pc-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.pc-h h3 { margin: 0; font: 400 1.3rem var(--display); }
+.pc-tag { font: 700 .62rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--tint); color: var(--muted); }
+.pc-tag.src-deck { background: var(--Gbg); color: var(--G); } .pc-tag.src-mix { background: var(--Sbg); color: var(--S); }
+.pc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pc-cols b { display: block; margin-bottom: 4px; font: 700 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.pc-p b { color: var(--G); } .pc-n b { color: var(--R); }
+.pc-cols ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 5px; font-size: .98rem; line-height: 1.5; }
+.pc-p ul li::marker { color: var(--G); } .pc-n ul li::marker { color: var(--R); }
+@media (max-width: 560px) { .pc-cols { grid-template-columns: 1fr; } .pc-g { grid-template-columns: minmax(0, 1fr); } }
