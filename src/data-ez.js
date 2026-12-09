@@ -11,6 +11,19 @@ var EZ = {
       { n: 'Where Waterfall hurts', x: 'The customer sees nothing until the very end. If a mistake was made early, you find out in testing, and in practice that forces the team back up through the earlier phases, which is slow and expensive. So when a story mentions high risk or requirements that keep changing, Waterfall is the wrong answer.' }
     ] }
   ],
+  iterative: [
+    { t: 'Iterative: repeat and improve', cards: [
+      { n: 'Iterative', x: '<b>Iterative</b> means you repeat a cycle of plan, build, test and review, and each pass makes what you already have better. Think of writing an essay: you write a rough draft of the whole thing, then revise it again and again. The first version is rough, and every round improves it.<br>Each repeat is called an <b>iteration</b>. In Spiral it is a loop, in Scrum it is a sprint. The point is that you learn from every round instead of trying to get everything right in one go, as Waterfall does.' }
+    ] },
+    { t: 'Incremental: build piece by piece', cards: [
+      { n: 'Incremental', x: '<b>Incremental</b> means you build the product in pieces, called <b>increments</b>, and each piece is finished and working before you start the next. Think of building a house room by room: after the first increment there is already a room someone can use. Each increment adds new working features, so the customer gets something usable early.<br>In Scrum the <b>Increment</b> is the working result of each sprint.' }
+    ] },
+    { t: 'The difference', lead: 'Same cycle, two different questions.', cards: [
+      { n: 'Iterative asks: how good is it?', x: 'You repeat and <b>refine</b>. The same product gets better each round: a rough version, then a better one, then a good one. What grows is the <b>quality</b>.' },
+      { n: 'Incremental asks: how much of it exists?', x: 'You <b>add</b> finished pieces. The product gets bigger each round: one piece, then two, then three. What grows is the <b>size</b>.' },
+      { n: 'Agile, Scrum and Spiral do both', x: 'In every short cycle they add a new working piece <b>and</b> use feedback to improve what already exists. That is why your slides call Spiral &ldquo;iterative and incremental&rdquo; and Agile &ldquo;incremental&rdquo; and &ldquo;adaptive&rdquo;. Waterfall does neither: it goes through the phases once and delivers once.' }
+    ] }
+  ],
   agile: [
     { t: 'Agile', cards: [
       { n: 'Agile', x: '<b>Agile</b> means building a little, showing it to the customer, listening to them, adjusting, and repeating. Instead of one big delivery at the end you deliver small working pieces again and again (the technical words are <b>iterative and incremental</b>). Think of building one room of a house, letting the owner live in it, then planning the next room.<br>Choose it when the customer is not sure what they want, the requirements keep changing, or the client wants quick regular updates.' }

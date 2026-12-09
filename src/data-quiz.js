@@ -93,6 +93,8 @@ var THEORY = [
 /* multiple-choice quiz: q, options, answer index, explanation, topic */
 var QUIZ = [
   { t: 'models', q: 'A tax-records system needs strict approval at each stage and costly changes later. Which model?', o: ['Waterfall', 'Spiral', 'Scrum', 'Kanban'], a: 0, e: 'Sequential phases with sign-off and fixed requirements: Waterfall.' },
+  { t: 'models', q: 'A team builds a shop one finished feature at a time and the customer can use each feature as soon as it is done. This is mainly…', o: ['Iterative', 'Incremental', 'Waterfall', 'Kanban'], a: 1, e: 'Incremental means building in finished pieces, called increments.' },
+  { t: 'models', q: 'A team repeats a short cycle and improves the same product using feedback each time. This is mainly…', o: ['Incremental', 'Iterative', 'Waterfall', 'Verification'], a: 1, e: 'Iterative means repeating a cycle and improving what you already have.' },
   { t: 'models', q: 'Which phase of a Spiral loop is the most critical?', o: ['Planning', 'Risk analysis', 'Development', 'Review'], a: 1, e: 'Risk analysis evaluates solutions and resolves risks, often with a prototype, before building.' },
   { t: 'models', q: 'Why is Spiral called a meta-model?', o: ['It has no phases', 'It contains Waterfall, Prototyping and Evolutionary models', 'It is used only for metadata', 'It needs no customer'], a: 1, e: 'It includes the stepwise Waterfall approach, uses prototypes for risk handling, and supports evolutionary development.' },
   { t: 'models', q: 'Requirements change often and a client wants quick regular updates. Best fit?', o: ['Waterfall', 'An Agile model', 'No model', 'Only Spiral with no loops'], a: 1, e: 'Agile accepts change and delivers small increments often.' },

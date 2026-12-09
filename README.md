@@ -6,10 +6,10 @@
 
 [![Live site](https://img.shields.io/badge/live%20site-open%20the%20guide-2F5BD3)](https://spicyfalcon619.github.io/cse3421-se-guide/)
 [![Test and deploy](https://github.com/SpicyFalcon619/cse3421-se-guide/actions/workflows/pages.yml/badge.svg)](https://github.com/SpicyFalcon619/cse3421-se-guide/actions/workflows/pages.yml)
-![Pages](https://img.shields.io/badge/pages-36-8EADFF)
-![Diagrams](https://img.shields.io/badge/diagrams-31-6B5BD3)
+![Pages](https://img.shields.io/badge/pages-37-8EADFF)
+![Diagrams](https://img.shields.io/badge/diagrams-32-6B5BD3)
 ![Past questions](https://img.shields.io/badge/past%20questions-99-2D766E)
-![Comparison tables](https://img.shields.io/badge/comparison%20tables-42-A4640A)
+![Comparison tables](https://img.shields.io/badge/comparison%20tables-43-A4640A)
 
 It needs nothing else: no lecture slides, no sign-up, no install. Open the link and start at the first topic.
 
@@ -30,7 +30,7 @@ It needs nothing else: no lecture slides, no sign-up, no install. Open the link 
 
 All the slides of a topic are visible by default, so you can scroll through them or jump with the numbered buttons. A switch at the top shows one slide at a time instead (Previous and Next, or the arrow keys), and the choice is remembered. Each topic has four parts:
 
-1. **Understand it**: one idea per card, explained simply the way a teacher would say it, with the exam terms, when to use it and an example woven in, plus a drawn diagram wherever a picture makes it click (31 of them: the Scrum sprint, the four places a file passes through in Git, merges, reset against revert, the spiral, security attack flows, OAuth, Extract Method and more). This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
+1. **Understand it**: one idea per card, explained simply the way a teacher would say it, with the exam terms, when to use it and an example woven in, plus a drawn diagram wherever a picture makes it click (32 of them: the Scrum sprint, the four places a file passes through in Git, merges, reset against revert, the spiral, security attack flows, OAuth, Extract Method and more). This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
 2. **Compare**: side-by-side tables that make things easy to judge: all seven process models, all six API styles, every attack, merge types, revert against reset, push against pull, verification against validation, and more.
 3. **Exam details**: the fuller tables and the wording the exam wants.
 4. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
@@ -45,7 +45,7 @@ All the slides of a topic are visible by default, so you can scroll through them
 
 | Topic | What it covers |
 | --- | --- |
-| Process models and requirements | Waterfall, Agile, XP (all twelve practices), Scrum, Kanban, Scrumban, Spiral, how to choose one for a scenario, and requirements: functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS |
+| Process models and requirements | Waterfall, iterative and incremental, Agile, XP (all twelve practices), Scrum, Kanban, Scrumban, Spiral, how to choose one for a scenario, and requirements: functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS |
 | Git and GitHub | Version control, every exam command, branches and merging, undoing, remotes, and how to write the Q1 answer |
 | API | What an API is, REST, GraphQL, WebSocket, gRPC, SOAP, RPC |
 | Web and application security | CIA and the principles, logins and passwords, every attack the papers name, SQL injection, XSS, CSRF, OAuth 2.0, JWT, OpenID Connect |
@@ -95,7 +95,7 @@ src/pages/*.html        the lessons (each beat becomes a slide)
 src/deck.js             turns lessons into slide decks
 src/data-ez.js          the plain-language explanation cards: every concept explained simply
 src/data-cmp.js         the side-by-side comparison tables
-src/figs.js             the 31 diagrams, drawn as SVG that follows the theme
+src/figs.js             the 32 diagrams, drawn as SVG that follows the theme
 src/data-papers.js      every question of the eleven papers, pointing at its answer
 src/widgets-*.js        the simulators and the question and comparison browsers
 src/git-engine.js       the Git engine

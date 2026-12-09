@@ -5,7 +5,7 @@
    Nothing here asks the reader to open anything else. */
 (function () {
   var SRC = {
-    waterfall: 'lecture deck 02', agile: 'lecture deck 02', xp: 'lecture deck 02', scrum: 'lecture deck 03', kanban: 'lecture deck 03', spiral: 'lecture deck 04',
+    waterfall: 'lecture deck 02', iterative: 'lecture decks 02, 03 and 04, which use the two words without defining them', agile: 'lecture deck 02', xp: 'lecture deck 02', scrum: 'lecture deck 03', kanban: 'lecture deck 03', spiral: 'lecture deck 04',
     'git-concepts': 'lecture deck 05', 'git-commands': 'lecture deck 05', 'git-branch': 'lecture deck 05', 'git-undo': 'lecture deck 05', 'git-remote': 'lecture deck 05',
     'api-basics': 'lecture deck 06', 'api-styles': 'lecture deck 06', 'sec-basics': 'lecture deck 07', 'sec-creds': 'lecture deck 07', 'sec-tokens': 'lecture deck 07',
     'sec-attacks': 'lecture deck 07, plus the attacks that the past papers name', 'refactor-why': 'lecture deck 08', 'refactor-catalog': 'lecture deck 08 (only the five techniques on your syllabus)',

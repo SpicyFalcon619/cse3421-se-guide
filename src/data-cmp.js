@@ -12,6 +12,16 @@ var CMP = {
       ['Choose it when', 'Fixed needs and strict approvals', 'Needs unclear or changing', 'Big, risky or sensitive project with money and time']
     ], pick: 'Fixed and approved: Waterfall. Changing: Agile. Risky and big: Spiral.' }
   ],
+  iterative: [
+    { t: 'Waterfall, iterative, incremental and Agile', lead: 'Iterative and incremental are ideas. Agile, Scrum and Spiral use both.', head: ['', 'Waterfall', 'Iterative', 'Incremental', 'Agile, Scrum, Spiral (both)'], rows: [
+      ['Main idea', 'One pass through all the phases', 'Repeat a cycle and improve each time', 'Build in finished pieces', 'Short cycles that add a working piece and improve with feedback'],
+      ['After the first round', 'Nothing usable yet', 'A rough version of the whole thing', 'One finished, working piece', 'A small working piece, already improved by feedback'],
+      ['What grows', 'Nothing until the end', 'Quality: the same product gets better', 'Size: more of the product exists', 'Both size and quality'],
+      ['Customer feedback', 'At the end', 'After every iteration', 'After every increment', 'After every cycle'],
+      ['If the needs change', 'Costly', 'Fix it in the next iteration', 'Add or change the next piece', 'Welcome'],
+      ['In your slides', 'The seven phases', 'Spiral loops, Scrum sprints, XP iterations', 'The Scrum Increment, XP small releases', 'Agile, Scrum, XP and Spiral']
+    ], pick: 'Iterative: repeat and refine. Incremental: add piece by piece. Agile uses both.' }
+  ],
   agile: [
     { t: 'Agile against Waterfall', lead: 'Two opposite ways of thinking.', head: ['', 'Waterfall', 'Agile'], rows: [
       ['Delivery', 'One big delivery at the end', 'Small deliveries again and again'],

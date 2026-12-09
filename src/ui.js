@@ -54,8 +54,8 @@
   });
   /* ---------- page heroes: numbered kicker, meta line, actions, and a plate ---------- */
   var META = {
-    start: '36 pages &middot; about 8 hours with practice', midterm: '10 min',
-    waterfall: '15 min', agile: '15 min', xp: '25 min', scrum: '25 min', kanban: '20 min', spiral: '15 min', choose: '20 min',
+    start: '37 pages &middot; about 8 hours with practice', midterm: '10 min',
+    waterfall: '15 min', iterative: '15 min', agile: '15 min', xp: '25 min', scrum: '25 min', kanban: '20 min', spiral: '15 min', choose: '20 min',
     requirements: '25 min',
     'git-concepts': '15 min', 'git-commands': '20 min', 'git-branch': '20 min', 'git-undo': '15 min', 'git-remote': '15 min', 'git-exam': '25 min', 'git-lab': 'any time',
     'api-basics': '15 min', 'api-styles': '20 min', 'api-lab': 'any time',
@@ -64,7 +64,7 @@
     'q-topic': 'any time', 'q-trimester': 'any time', 'q-last5': '2 h', trainer: 'any time', quiz: '20 min', mock: '90 min', compare: '30 min', cheat: '10 min'
   };
   var ROUTE = [
-    { k: 'M', t: 'Models', to: 'waterfall', pages: ['waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements'] },
+    { k: 'M', t: 'Models', to: 'waterfall', pages: ['waterfall', 'iterative', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements'] },
     { k: 'G', t: 'Git', to: 'git-concepts', pages: ['git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab'] },
     { k: 'A', t: 'API', to: 'api-basics', pages: ['api-basics', 'api-styles', 'api-lab'] },
     { k: 'S', t: 'Security', to: 'sec-basics', pages: ['sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab'] },

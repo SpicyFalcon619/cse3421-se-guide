@@ -45,6 +45,16 @@ var FIG = {};
     o += L(10, 282, 706, 282, 'm') + T(690, 298, 'time', 'fts', 'end');
     return S(720, 306, 'Waterfall delivers once at the end; Agile delivers a little and gets feedback again and again', o);
   };
+  FIG.iterincr = function () {
+    var o = T(10, 36, 'Waterfall', 'ft ftb', 'start') + B(120, 14, 410, 44, 'All the phases once, one after another', 's', { bold: false }) + L(530, 36, 560, 36) + B(560, 14, 190, 44, 'one delivery at the end', 'g', { bold: false });
+    o += T(10, 118, 'Iterative', 'ft ftb', 'start') + B(120, 90, 170, 56, ['Round 1', 'a rough version'], 'm') + L(290, 118, 320, 118) + B(320, 90, 170, 56, ['Round 2', 'the same, better'], 'a') + L(490, 118, 520, 118) + B(520, 90, 170, 56, ['Round 3', 'better again'], 'g');
+    o += T(120, 164, 'the same whole product gets better each round: quality grows', 'fts', 'start');
+    o += T(10, 224, 'Incremental', 'ft ftb', 'start') + B(120, 196, 130, 56, ['Increment 1', 'a finished piece'], 's') + T(262, 224, '+', 'ft ftb') + B(274, 196, 130, 56, ['Increment 2', 'another piece'], 's') + T(416, 224, '+', 'ft ftb') + B(428, 196, 130, 56, ['Increment 3', 'another piece'], 's') + L(558, 224, 590, 224) + B(590, 196, 160, 56, ['The whole product', 'built piece by piece'], 'g');
+    o += T(120, 270, 'the product grows by finished, working pieces: size grows', 'fts', 'start');
+    o += T(10, 330, 'Agile, Scrum,', 'ft ftb', 'start') + T(10, 348, 'Spiral', 'ft ftb', 'start') + B(120, 306, 170, 56, ['Cycle 1', 'add piece 1'], 'w') + L(290, 334, 310, 334) + B(310, 306, 170, 56, ['Cycle 2', 'add piece 2, improve 1'], 'w') + L(480, 334, 500, 334) + B(500, 306, 170, 56, ['Cycle 3', 'add piece 3, improve more'], 'w');
+    o += T(120, 380, 'every short cycle adds a piece and improves what exists: both grow', 'fts', 'start');
+    return S(760, 398, 'Waterfall delivers once; iterative repeats and improves the same product; incremental adds finished pieces; Agile, Scrum and Spiral do both', o);
+  };
   FIG.xpwheel = function () {
     var o = '';
     o += B(10, 10, 340, 128, ['Customer and plan', 'Planning Game', 'Small Releases', 'On-Site Customer'], 's');
@@ -274,6 +284,7 @@ var FIG = {};
 /* Which figure goes after which explanation slide. after = the title of the Understand it slide; null = after the last one. */
 var FIGS = {
   waterfall: [{ id: 'waterfall', t: 'Waterfall as a picture', after: 'Waterfall', lead: 'Seven phases down a staircase. You finish one, get it approved, and only then step down.' }],
+  iterative: [{ id: 'iterincr', t: 'Iterative and incremental, drawn', after: 'The difference', lead: 'Four ways of delivering the same product.' }],
   agile: [{ id: 'agile', t: 'Waterfall against Agile delivery', after: 'Agile', lead: 'Same project, two ways of delivering it.' }],
   xp: [{ id: 'xpwheel', t: 'The twelve practices in one picture', after: 'What XP is' }, { id: 'tdd', t: 'The test-driven development loop', after: 'Habits about writing the code', lead: 'The habit that surprises people most: the test comes before the code.' }],
   scrum: [{ id: 'sprint', t: 'One sprint as a picture', after: 'What Scrum is', lead: 'Follow the arrows: the wish list goes in, a working increment comes out, and then the team shows it and improves.' }],
