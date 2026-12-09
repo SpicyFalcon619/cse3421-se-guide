@@ -252,7 +252,7 @@ public class Tournament {
         }
         return pairs / 2;
     }
-}`, note: 'Everything printed is identical. The official rubric for this paper also rewarded renaming every variable, making fields private and replacing the double loop with k*(k-1)/2; the first two are done here, and the loop shortcut is a Substitute Algorithm, which is outside your syllabus.' },
+}`, note: 'Everything printed is identical. The official rubric for this paper also rewarded renaming every variable, making fields private and replacing the double loop with k*(k-1)/2; the first two are done here. The loop shortcut is not one of your five techniques, so the model leaves the loops as they are.' },
 
   { id: 'r251', src: 'Spring 2025 Q5b', marks: 4, code:
 `public class A {
@@ -501,7 +501,7 @@ public class Burger {
     public int totalPrice(int quantity) {
         return item.totalPrice(quantity);
     }
-}`, note: 'Identical output. The loop in totalPrice simply multiplies price by quantity; replacing it with quantity * price is a Substitute Algorithm, which is outside your syllabus, so the model leaves it.' },
+}`, note: 'Identical output. The loop in totalPrice simply multiplies price by quantity; replacing it with quantity * price would also work, but that is not one of your five techniques, so the model leaves it.' },
 
   { id: 'r241', src: 'Spring 2024 Q5b', marks: 4, code:
 `class c1{
