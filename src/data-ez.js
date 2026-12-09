@@ -119,7 +119,7 @@ var EZ = {
   requirements: [
     { t: 'What a requirement is', cards: [
       { n: 'Requirement', x: 'A <b>requirement</b> is something the customer needs the software to do, or a quality it must have. <b>Requirements engineering</b> is the job of finding those needs, sorting them out, writing them down and checking them.' },
-      { n: 'Why it comes first', x: 'Most failed projects built the wrong thing, rather than building the right thing badly. A misunderstanding found in the requirements costs one conversation; the same misunderstanding found after delivery costs a rebuild.' }
+      { n: 'Why it comes first', x: 'It is the first step of every process model: in Waterfall it is stage 1, and in Agile the backlog keeps collecting them. Most failed projects built the wrong thing, rather than building the right thing badly. A misunderstanding found in the requirements costs one conversation; the same misunderstanding found after delivery costs a rebuild.' }
     ] },
     { t: 'The four steps in order', cards: [
       { n: 'Elicitation', x: 'Ask people what they need. This means gathering requirements from the <b>stakeholders</b>, the people who care about the system.' },

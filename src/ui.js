@@ -64,8 +64,7 @@
     'q-topic': 'any time', 'q-trimester': 'any time', 'q-last5': '2 h', trainer: 'any time', quiz: '20 min', mock: '90 min', compare: '30 min', cheat: '10 min'
   };
   var ROUTE = [
-    { k: 'M', t: 'Models', to: 'waterfall', pages: ['waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose'] },
-    { k: 'R', t: 'Requirements', to: 'requirements', pages: ['requirements'] },
+    { k: 'M', t: 'Models', to: 'waterfall', pages: ['waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements'] },
     { k: 'G', t: 'Git', to: 'git-concepts', pages: ['git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab'] },
     { k: 'A', t: 'API', to: 'api-basics', pages: ['api-basics', 'api-styles', 'api-lab'] },
     { k: 'S', t: 'Security', to: 'sec-basics', pages: ['sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab'] },

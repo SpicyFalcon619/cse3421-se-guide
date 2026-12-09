@@ -19,7 +19,7 @@ It needs nothing else: no lecture slides, no sign-up, no install. Open the link 
 
 | I want to&hellip; | Go to |
 | --- | --- |
-| Learn a topic from zero | [Process models](https://spicyfalcon619.github.io/cse3421-se-guide/#waterfall), [Requirements](https://spicyfalcon619.github.io/cse3421-se-guide/#requirements), [Git](https://spicyfalcon619.github.io/cse3421-se-guide/#git-concepts), [API](https://spicyfalcon619.github.io/cse3421-se-guide/#api-basics), [Security](https://spicyfalcon619.github.io/cse3421-se-guide/#sec-basics), [Refactoring](https://spicyfalcon619.github.io/cse3421-se-guide/#refactor-why) |
+| Learn a topic from zero | [Process models](https://spicyfalcon619.github.io/cse3421-se-guide/#waterfall) (with [requirements](https://spicyfalcon619.github.io/cse3421-se-guide/#requirements)), [Git](https://spicyfalcon619.github.io/cse3421-se-guide/#git-concepts), [API](https://spicyfalcon619.github.io/cse3421-se-guide/#api-basics), [Security](https://spicyfalcon619.github.io/cse3421-se-guide/#sec-basics), [Refactoring](https://spicyfalcon619.github.io/cse3421-se-guide/#refactor-why) |
 | See the real exam questions | [By topic](https://spicyfalcon619.github.io/cse3421-se-guide/#q-topic), [by trimester](https://spicyfalcon619.github.io/cse3421-se-guide/#q-trimester), [the last five trimesters](https://spicyfalcon619.github.io/cse3421-se-guide/#q-last5) |
 | Judge between two things | [All comparisons](https://spicyfalcon619.github.io/cse3421-se-guide/#compare) |
 | Practise Git commands | [Git terminal](https://spicyfalcon619.github.io/cse3421-se-guide/#git-lab) |
@@ -45,8 +45,7 @@ All the slides of a topic are visible by default, so you can scroll through them
 
 | Topic | What it covers |
 | --- | --- |
-| Process models | Waterfall, Agile, XP (all twelve practices), Scrum, Kanban, Scrumban, Spiral, and how to choose one for a scenario |
-| Requirements | Functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS |
+| Process models and requirements | Waterfall, Agile, XP (all twelve practices), Scrum, Kanban, Scrumban, Spiral, how to choose one for a scenario, and requirements: functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS |
 | Git and GitHub | Version control, every exam command, branches and merging, undoing, remotes, and how to write the Q1 answer |
 | API | What an API is, REST, GraphQL, WebSocket, gRPC, SOAP, RPC |
 | Web and application security | CIA and the principles, logins and passwords, every attack the papers name, SQL injection, XSS, CSRF, OAuth 2.0, JWT, OpenID Connect |
