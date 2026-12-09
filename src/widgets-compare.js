@@ -10,7 +10,7 @@ function seCmpHTML(c) {
 SE_WIDGETS.compare = function (el) {
   var TOPICS = [
     ['Process models', ['waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose']],
-    ['Requirements and docs', ['requirements', 'docs']],
+    ['Requirements', ['requirements']],
     ['Git', ['git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote']],
     ['API', ['api-basics', 'api-styles']],
     ['Security', ['sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens']],

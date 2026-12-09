@@ -21,11 +21,11 @@ var THEORY = [
   { t: 'req', src: 'Spring 2026 Q3a', m: 2, q: 'Differentiate between Requirement Elicitation and Requirement Validation.',
     a: '<p><b>Elicitation</b> happens at the start and <i>gathers</i> the requirements from stakeholders (interviews, surveys, observation). <b>Validation</b> happens at the end and <i>checks</i> that the documented requirements are correct and are really what the stakeholders meant (prototypes, reviews, acceptance).</p>' },
   /* documentation */
-  { t: 'docs', src: 'Fall 2023 Q2a', m: 2, q: 'Which types of software documentation are more beneficial for the current and potential users of a software? Describe these documentation in brief.',
+  { t: 'docs', out: true, src: 'Fall 2023 Q2a', m: 2, q: 'Which types of software documentation are more beneficial for the current and potential users of a software? Describe these documentation in brief.',
     a: '<ul><li><b>Current users: user-end documentation</b> (manuals, tutorials, FAQs, help pages) tells them how to install and use the software.</li><li><b>Potential users: marketing documentation</b> (brochures, product pages) tells them what it offers and why to buy it.</li></ul>' },
-  { t: 'docs', src: 'Fall 2024 Q3a, Fall 2025 Q3a', m: 2, q: 'How are Architectural Documentation different from Technical Documentation? Explain with suitable examples.',
+  { t: 'docs', out: true, src: 'Fall 2024 Q3a, Fall 2025 Q3a', m: 2, q: 'How are Architectural Documentation different from Technical Documentation? Explain with suitable examples.',
     a: '<ul><li><b>Architectural:</b> the big picture: the major components, how they connect and where they run. <i>Example: a diagram of web app, API gateway, order service and database.</i></li><li><b>Technical:</b> the detail inside the parts, for developers: how a class, function or API call works. <i>Example: the reference for a connectDevice() function with its parameters and return values.</i></li></ul>' },
-  { t: 'docs', src: 'Spring 2025 Q3a', m: 2, q: 'How is User-End Documentation different from Technical Documentation? Provide examples.',
+  { t: 'docs', out: true, src: 'Spring 2025 Q3a', m: 2, q: 'How is User-End Documentation different from Technical Documentation? Provide examples.',
     a: '<ul><li><b>User-end:</b> for the people who use the software, explaining how to install and use it. <i>Examples: user manual, quick-start guide, FAQ.</i></li><li><b>Technical:</b> for developers and maintainers, explaining how it is built and how to change it. <i>Examples: code comments, API reference, setup and build notes.</i></li></ul>' },
   /* scrum */
   { t: 'scrum', src: 'Spring 2023 Q1(i)', m: 2, q: 'Explain the roles of people involved in scrum activity.',
@@ -111,7 +111,6 @@ var QUIZ = [
   { t: 'req', q: '“The system must support 10,000 simultaneous users.” This is…', o: ['A functional requirement', 'A non-functional requirement', 'A BRS', 'A test case'], a: 1, e: 'It says how well (performance and scalability), not what.' },
   { t: 'req', q: '“Are we building the right product?” is the question of…', o: ['Verification', 'Validation', 'Elicitation', 'Specification'], a: 1, e: 'Validation checks the requirements against what the customer wants.' },
   { t: 'req', q: 'Which models are used in requirements specification?', o: ['ER and data flow diagrams', 'Waterfall and Spiral', 'Scrum and Kanban', 'Unit tests'], a: 0, e: 'ER diagrams, DFDs, FDDs and data dictionaries.' },
-  { t: 'docs', q: 'A diagram of services, tokens and a ledger describes which documentation?', o: ['User-end', 'Marketing', 'Architectural', 'Technical'], a: 2, e: 'It shows how the parts are organised and interact.' },
   { t: 'git', q: 'Which command saves a version of the staged files?', o: ['git add', 'git commit -m "msg"', 'git push', 'git clone'], a: 1, e: 'git commit records the staged snapshot.' },
   { t: 'git', q: 'Which creates a branch and switches to it in one command?', o: ['git branch x', 'git checkout -b x', 'git merge x', 'git switch'], a: 1, e: 'git checkout -b x (or git switch -c x).' },
   { t: 'git', q: 'Which command discards later commits and the changes in them, going back to a commit?', o: ['git revert <hash>', 'git reset --hard <hash>', 'git checkout <hash>', 'git stash'], a: 1, e: 'reset --hard moves the branch back and resets the files. revert makes a new commit that undoes one.' },
@@ -140,6 +139,6 @@ var QUIZ = [
   { t: 'refactor', q: 'Which is true of refactoring?', o: ['It adds features', 'It preserves external behaviour', 'It is done only before a deadline', 'It replaces testing'], a: 1, e: 'Same behaviour, better structure.' },
   { t: 'refactor', q: 'When should you NOT refactor?', o: ['The third time you repeat code', 'Before adding a hard feature', 'When a deadline is very close', 'During code review'], a: 2, e: 'The benefit would arrive after the deadline.' }
 ];
-var QZ_TOPICS = { models: 'Process models', xp: 'XP', scrum: 'Scrum', req: 'Requirements', docs: 'Documentation', git: 'Git', api: 'API', security: 'Security', refactor: 'Refactoring' };
+var QZ_TOPICS = { models: 'Process models', xp: 'XP', scrum: 'Scrum', req: 'Requirements', git: 'Git', api: 'API', security: 'Security', refactor: 'Refactoring' };
 var TH_TOPICS = { req: 'Requirements', docs: 'Documentation', scrum: 'Scrum', models: 'Models', xp: 'XP', git: 'Git', refactor: 'Refactoring' };
 if (typeof module !== 'undefined') module.exports = { THEORY: THEORY, QUIZ: QUIZ };

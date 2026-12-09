@@ -9,11 +9,11 @@
     'git-concepts': 'lecture deck 05', 'git-commands': 'lecture deck 05', 'git-branch': 'lecture deck 05', 'git-undo': 'lecture deck 05', 'git-remote': 'lecture deck 05',
     'api-basics': 'lecture deck 06', 'api-styles': 'lecture deck 06', 'sec-basics': 'lecture deck 07', 'sec-creds': 'lecture deck 07', 'sec-tokens': 'lecture deck 07',
     'sec-attacks': 'lecture deck 07, plus the attacks that the past papers name', 'refactor-why': 'lecture deck 08', 'refactor-catalog': 'lecture deck 08 (only the five techniques on your syllabus)',
-    requirements: 'standard textbook definitions and the past-paper solutions, because there is no lecture deck for this', docs: 'standard textbook definitions and the past-paper solutions, because there is no lecture deck for this',
+    requirements: 'standard textbook definitions and the past-paper solutions, because there is no lecture deck for this',
     choose: 'the past papers'
   };
   var TOPICQ = {
-    waterfall: 'waterfall', agile: 'agile', xp: 'xp', scrum: 'scrum', kanban: 'kanban', spiral: 'spiral', choose: 'models', requirements: 'req', docs: 'docs',
+    waterfall: 'waterfall', agile: 'agile', xp: 'xp', scrum: 'scrum', kanban: 'kanban', spiral: 'spiral', choose: 'models', requirements: 'req',
     'git-concepts': 'git-theory', 'git-branch': 'git-theory', 'git-exam': 'git', 'sec-basics': 'principles', 'sec-attacks': 'attacks', 'refactor-why': 'refactor-theory', 'refactor-catalog': 'refactor-code'
   };
   /* Every slide is visible by default. The reader can switch to one at a time, and the choice is remembered. */

@@ -28,8 +28,8 @@
   }
   function block(paper, part, withPaper) {
     var src = (withPaper ? paper.name + ' (' + paper.code + '), ' : '') + 'Q' + part.n;
-    return '<div class="qq' + (part.out ? ' out' : '') + '"><div class="qq-h"><span class="qq-src">' + seEsc(src) + (paper.official ? ' &middot; official solution' : '') + '</span><span>' + (part.out ? '<span class="qq-tag">not in your syllabus</span> ' : '') + '<span class="qq-m">' + part.m + ' marks &middot; ' + (TOPIC_NAME[part.t] || part.t) + '</span></span></div>' +
-      (part.out ? '<p class="qq-note">' + (part.t === 'outside' ? 'A final-half topic.' : 'This needs a technique that is not in your syllabus. Read it only if you have time.') + '</p>' : '') +
+    return '<div class="qq' + (part.out ? ' out' : '') + '"><div class="qq-h"><span class="qq-src">' + seEsc(src) + (paper.official ? ' &middot; official solution' : '') + '</span><span>' + (part.out ? '<span class="qq-tag">not in your syllabus</span> ' : '') + '<span class="qq-m">' + part.m + ' marks &middot; ' + (part.lbl || TOPIC_NAME[part.t] || part.t) + '</span></span></div>' +
+      (part.out ? '<p class="qq-note">' + (part.note ? part.note : (part.t === 'outside' ? 'A final-half topic.' : 'This needs a technique that is not in your syllabus. Read it only if you have time.')) + '</p>' : '') +
       '<div class="qq-body">' + question(part) + '</div><details class="exam"><summary>Answer</summary><div class="in">' + answer(part.a) + '</div></details></div>';
   }
   window.seQBlock = block;

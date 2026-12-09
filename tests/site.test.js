@@ -86,7 +86,7 @@ console.log(nf + ' diagrams checked');
 /* pages */
 var dir = path.join(root, 'src', 'pages'), html = fs.readdirSync(dir).map(function (f) { return fs.readFileSync(path.join(dir, f), 'utf8'); }).join('\n');
 var ids = {}; (html.match(/<article class="page" id="([^"]+)"/g) || []).forEach(function (m) { var id = m.match(/id="([^"]+)"/)[1]; ok(!ids[id], 'page id unique: ' + id); ids[id] = 1; });
-['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'docs', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'q-topic', 'q-trimester', 'q-last5', 'trainer', 'quiz', 'mock', 'compare', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
+['start', 'midterm', 'waterfall', 'agile', 'xp', 'scrum', 'kanban', 'spiral', 'choose', 'requirements', 'git-concepts', 'git-commands', 'git-branch', 'git-undo', 'git-remote', 'git-exam', 'git-lab', 'api-basics', 'api-styles', 'api-lab', 'sec-basics', 'sec-creds', 'sec-attacks', 'sec-tokens', 'sec-lab', 'refactor-why', 'refactor-catalog', 'refactor-lab', 'q-topic', 'q-trimester', 'q-last5', 'trainer', 'quiz', 'mock', 'compare', 'cheat'].forEach(function (id) { ok(ids[id], 'page exists: ' + id); });
 (html.match(/href="#([a-z0-9-]+)"/g) || []).forEach(function (m) { var id = m.match(/#([a-z0-9-]+)/)[1]; ok(ids[id], 'link target exists: #' + id); });
 
 /* widgets used by pages must be defined */

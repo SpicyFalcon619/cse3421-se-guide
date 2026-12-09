@@ -102,7 +102,7 @@ var FIG = {};
     q.forEach(function (t, i) { var y = 10 + i * 85; o += B(10, y, 380, 50, t, 'm', { nobold: true }) + L(390, y + 25, 500, y + 25) + T(445, y + 12, 'yes', 'fts') + B(500, y, 210, 50, m[i][0], m[i][1]); if (i < 3) o += L(200, y + 50, 200, y + 85, 'm') + T(212, y + 68, 'no', 'fts', 'start'); });
     return S(720, 332, 'Choosing a model: ask four questions in order and stop at the first yes', o);
   };
-  /* ---------- requirements and documentation ---------- */
+  /* ---------- requirements ---------- */
   FIG.reqflow = function () {
     var s = [['Elicitation', 'ask people', 's', 'raw list of needs'], ['Analysis', 'sort the answers', 'w', 'clean, ranked list'], ['Specification', 'write it down', 'a', 'the SRS document'], ['Validation', 'check it is right', 'g', 'approved requirements']], o = '';
     s.forEach(function (x, i) { var X = 10 + i * 180; o += B(X, 24, 160, 56, [x[0], x[1]], x[2]); if (i < 3) o += L(X + 160, 52, X + 180, 52); o += L(X + 80, 80, X + 80, 112, 'm', true) + B(X, 112, 160, 40, x[3], 'm', { bold: false }); });
@@ -119,11 +119,6 @@ var FIG = {};
     o += L(200, 84, 265, 84, 'g') + L(265, 112, 200, 112, 'g') + L(455, 84, 520, 84) + L(520, 112, 455, 112);
     o += T(232, 28, 'Validation', 'ft ftb') + T(232, 164, 'Are we building the right product?', 'fts') + T(487, 28, 'Verification', 'ft ftb') + T(487, 164, 'Are we building the product right?', 'fts');
     return S(720, 190, 'Validation checks the requirements against the customer; verification checks them against the specification and standards', o);
-  };
-  FIG.docs = function () {
-    var r = [['People who use it', 'User-end documentation', 's', 'manual, FAQ, quick-start guide'], ['Developers', 'Technical documentation', 'a', 'code comments, API reference'], ['Architects', 'Architectural documentation', 'w', 'diagram of how the parts connect'], ['Client and team', 'Requirements documentation', 'g', 'the SRS, user stories'], ['Buyers', 'Marketing documentation', 'r', 'brochure, product page']], o = '';
-    r.forEach(function (x, i) { var y = 10 + i * 62; o += B(10, y, 170, 46, x[0], 'm', { bold: false }) + L(180, y + 23, 250, y + 23) + B(250, y, 220, 46, x[1], x[2]) + T(486, y + 23, x[3], 'fts', 'start'); });
-    return S(720, 322, 'Each kind of documentation has its own reader', o);
   };
   /* ---------- git ---------- */
   FIG.gitplaces = function () {
@@ -286,7 +281,6 @@ var FIGS = {
   spiral: [{ id: 'spiral', t: 'The spiral as a picture', after: 'What the Spiral model is', lead: 'Each time round you plan, find the risks, build and review. The loops get bigger.' }],
   choose: [{ id: 'choose', t: 'Choosing a model as a flowchart', after: null, lead: 'Ask the questions in order and stop at the first yes.' }],
   requirements: [{ id: 'reqflow', t: 'The four steps as a picture', after: 'The four steps in order' }, { id: 'frnfr', t: 'Functional and non-functional, drawn', after: 'Two kinds of requirement' }, { id: 'vv', t: 'Verification and validation, drawn', after: 'Verification and validation' }],
-  docs: [{ id: 'docs', t: 'Who reads what', after: null, lead: 'Ask who would read the sentence, and you know the kind of documentation.' }],
   'git-concepts': [{ id: 'gitchain', t: 'A history is a chain of commits', after: 'Four words you will keep seeing' }, { id: 'gitplaces', t: 'The four places, drawn', after: 'The places a file passes through', lead: 'Three places are on your computer. The fourth is online.' }],
   'git-branch': [{ id: 'gitmerge', t: 'Fast-forward and three-way merges, drawn', after: 'Merging' }],
   'git-undo': [{ id: 'gitundo', t: 'Revert, reset and checkout, drawn', after: 'Going back' }],

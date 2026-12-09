@@ -148,18 +148,6 @@ var EZ = {
       { n: 'Validation', x: 'Are we building the <b>right</b> product? You check the requirements against the customer, with prototypes and acceptance tests.<br>Example: the client sees a prototype and says they need weekly reports, not daily ones.' }
     ] }
   ],
-  docs: [
-    { t: 'Documentation for people who use and build', lead: 'Different readers need different documents. The easy test is to ask who would read this sentence.', cards: [
-      { n: 'User-end documentation', x: 'Instructions for the people using the software, like the manual that comes with a gadget: how to install it and use it. Examples are a user manual, a quick-start guide and an FAQ. A sentence such as &ldquo;connect the cable to the Type-C port&rdquo; belongs here.' },
-      { n: 'Technical documentation', x: 'Notes for programmers about how the software is built and how to change it, such as code comments, an API reference or setup notes. A sentence such as &ldquo;this function returns the device ID&rdquo; belongs here.' },
-      { n: 'Architectural documentation', x: 'The big picture: a map of the main parts and how they connect and where they run. A diagram of the web app, API gateway, order service and database is architectural, and so is &ldquo;the platform splits into services and requests are authenticated&rdquo;.' }
-    ] },
-    { t: 'Documentation for the deal and the sale', cards: [
-      { n: 'Requirements documentation', x: 'The written agreement between the client and the team about what the software must do, such as the SRS, use cases and user stories. Spot it by &ldquo;a document both sides agree on&rdquo;.' },
-      { n: 'Marketing documentation', x: 'Material that tries to make people want to buy it, such as a brochure or product page. &ldquo;Pay in seconds and grab attractive cashbacks&rdquo; is marketing, because it promotes benefits instead of explaining how anything works.' },
-      { n: 'The quick test', x: 'User: how do I use it? Technical: how is it built? Architectural: how do the parts fit? Requirements: what must it do? Marketing: why should I buy it?' }
-    ] }
-  ],
   'git-concepts': [
     { t: 'Version control, Git and GitHub', cards: [
       { n: 'Version control', x: 'Think of save points in a video game. You can save at any moment and go back to any earlier save, and the system also records who changed what. That is <b>version control</b>.' },

@@ -126,14 +126,6 @@ var CMP = {
       ['Prototyping', 'Showing something real to react to', 'Time spent building a model']
     ], pick: 'Pick two from this table and give one line each.' }
   ],
-  docs: [
-    { t: 'The five types of documentation', head: ['', 'User-end', 'Technical', 'Architectural', 'Requirements', 'Marketing'], rows: [
-      ['Reader', 'People using the software', 'Developers and maintainers', 'Architects and stakeholders', 'Client and team', 'Prospective buyers'],
-      ['Purpose', 'How to install and use it', 'How it works and how to change it', 'How the parts fit together', 'What it must do', 'Why to buy it'],
-      ['Example', 'Manual, FAQ, quick-start', 'Code comments, API reference', 'Component and deployment diagrams', 'SRS, user stories', 'Brochure, product page'],
-      ['Clue phrase', '“connect the cable to the port”', '“this function returns the device ID”', '“the platform splits into services, requests are authenticated”', '“what the system must provide, basis of agreement”', '“pay in seconds, attractive cashbacks”']
-    ], pick: 'Ask who would read the sentence.' }
-  ],
   'git-concepts': [
     { t: 'Git against GitHub', head: ['', 'Git', 'GitHub (or GitLab)'], rows: [
       ['What it is', 'A version control program', 'A website that hosts Git projects'],

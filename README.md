@@ -6,10 +6,10 @@
 
 [![Live site](https://img.shields.io/badge/live%20site-open%20the%20guide-2F5BD3)](https://spicyfalcon619.github.io/cse3421-se-guide/)
 [![Test and deploy](https://github.com/SpicyFalcon619/cse3421-se-guide/actions/workflows/pages.yml/badge.svg)](https://github.com/SpicyFalcon619/cse3421-se-guide/actions/workflows/pages.yml)
-![Pages](https://img.shields.io/badge/pages-37-8EADFF)
-![Diagrams](https://img.shields.io/badge/diagrams-32-6B5BD3)
+![Pages](https://img.shields.io/badge/pages-36-8EADFF)
+![Diagrams](https://img.shields.io/badge/diagrams-31-6B5BD3)
 ![Past questions](https://img.shields.io/badge/past%20questions-99-2D766E)
-![Comparison tables](https://img.shields.io/badge/comparison%20tables-43-A4640A)
+![Comparison tables](https://img.shields.io/badge/comparison%20tables-42-A4640A)
 
 It needs nothing else: no lecture slides, no sign-up, no install. Open the link and start at the first topic.
 
@@ -30,7 +30,7 @@ It needs nothing else: no lecture slides, no sign-up, no install. Open the link 
 
 All the slides of a topic are visible by default, so you can scroll through them or jump with the numbered buttons. A switch at the top shows one slide at a time instead (Previous and Next, or the arrow keys), and the choice is remembered. Each topic has four parts:
 
-1. **Understand it**: one idea per card, explained simply the way a teacher would say it, with the exam terms, when to use it and an example woven in, plus a drawn diagram wherever a picture makes it click (32 of them: the Scrum sprint, the four places a file passes through in Git, merges, reset against revert, the spiral, security attack flows, OAuth, Extract Method and more). This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
+1. **Understand it**: one idea per card, explained simply the way a teacher would say it, with the exam terms, when to use it and an example woven in, plus a drawn diagram wherever a picture makes it click (31 of them: the Scrum sprint, the four places a file passes through in Git, merges, reset against revert, the spiral, security attack flows, OAuth, Extract Method and more). This covers every concept: each model, each XP practice, each Scrum role and event, each Git command, each API style, each attack, each refactoring technique.
 2. **Compare**: side-by-side tables that make things easy to judge: all seven process models, all six API styles, every attack, merge types, revert against reset, push against pull, verification against validation, and more.
 3. **Exam details**: the fuller tables and the wording the exam wants.
 4. **Finish**: In short, Check yourself, and the real exam questions on that topic with answers.
@@ -46,20 +46,20 @@ All the slides of a topic are visible by default, so you can scroll through them
 | Topic | What it covers |
 | --- | --- |
 | Process models | Waterfall, Agile, XP (all twelve practices), Scrum, Kanban, Scrumban, Spiral, and how to choose one for a scenario |
-| Requirements and documentation | Functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS, the five kinds of documentation |
+| Requirements | Functional and non-functional, elicitation, specification, verification and validation, BRS, FRS and SRS |
 | Git and GitHub | Version control, every exam command, branches and merging, undoing, remotes, and how to write the Q1 answer |
 | API | What an API is, REST, GraphQL, WebSocket, gRPC, SOAP, RPC |
 | Web and application security | CIA and the principles, logins and passwords, every attack the papers name, SQL injection, XSS, CSRF, OAuth 2.0, JWT, OpenID Connect |
 | Code refactoring | What it is, and the five techniques on the syllabus: Extract Method, Inline Method, Introduce Explaining Variable, Replace Method with Method Object, Extract Class |
 | Questions | All eleven midterms, Spring 2023 to Summer 2026, with answers, plus a table of what repeats in the last five |
 
-Final-half topics (design patterns, architecture, testing, ethics, project management) are deliberately left out. Past questions that need techniques outside the syllabus are flagged "not in your syllabus".
+Final-half topics (design patterns, architecture, testing, ethics, project management) are deliberately left out. Past questions that need techniques outside the syllabus, or that ask about software documentation (no longer examined), are flagged "not in your syllabus".
 
 ## Simulators
 
 - **Git terminal**: a working Git in the browser, with a live file list and a commit graph. It checks eleven past Q1 tasks by the final state of the repository, so any valid order of commands passes.
 - **Kanban board** with a WIP limit and flow numbers, and a **spiral model** walk-through.
-- **Scenario trainers** for process models, XP practices, Scrum events and artifacts, documentation types, attacks and security principles, using the real story texts.
+- **Scenario trainers** for process models, XP practices, Scrum events and artifacts, requirements, attacks and security principles, using the real story texts.
 - **HTTP inspector**, **JWT workbench** (real HS256 through the browser's crypto API) and an **OAuth** sequence stepper.
 - **Refactoring lab**: eight real exam questions with model answers that are compiled and shown to print exactly what the original code printed.
 - **Quiz** and a **mock midterm** (90-minute clock, a fresh paper each time, self-marking).
@@ -71,7 +71,7 @@ Final-half topics (design patterns, architecture, testing, ethics, project manag
 ## Honest notes on the content
 
 - Only the Summer 2025 paper has an official solution. Every other model answer is worked out from the lecture slides and standard definitions, and is labelled as such.
-- There is no lecture deck for requirements or documentation, and the slides do not name phishing, keyloggers, logic bombs, ransomware and similar attacks that the papers ask for. Those pages use standard definitions and say so.
+- There is no lecture deck for requirements, and the slides do not name phishing, keyloggers, logic bombs, ransomware and similar attacks that the papers ask for. Those pages use standard definitions and say so.
 - Spring 2024 Q3a refers to a figure that is not in the paper text this guide was built from; that answer says so.
 - Pages marked "practice" are stories written for this guide, not taken from a paper.
 - If your lecturer words something differently from the guide, trust the lecturer.
@@ -96,7 +96,7 @@ src/pages/*.html        the lessons (each beat becomes a slide)
 src/deck.js             turns lessons into slide decks
 src/data-ez.js          the plain-language explanation cards: every concept explained simply
 src/data-cmp.js         the side-by-side comparison tables
-src/figs.js             the 32 diagrams, drawn as SVG that follows the theme
+src/figs.js             the 31 diagrams, drawn as SVG that follows the theme
 src/data-papers.js      every question of the eleven papers, pointing at its answer
 src/widgets-*.js        the simulators and the question and comparison browsers
 src/git-engine.js       the Git engine

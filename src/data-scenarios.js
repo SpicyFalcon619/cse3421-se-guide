@@ -69,7 +69,7 @@ var SCENARIOS = {
       ans: ['Spiral'], why: ['Each cycle begins by identifying and analysing risks: the risk analysis quadrant.', 'Prototypes or experiments to reduce the risks: prototyping.', 'Then develop and test: the development quadrant.'] }
   ] },
 
-  docs: { title: 'Documentation and requirements', multi: false, opts: SC_DOCS, ask: 'Which kind of documentation is this?', items: [
+  docs: { title: 'Documentation (not in the syllabus; kept for the past-paper answers)', out: true, multi: false, opts: SC_DOCS, ask: 'Which kind of documentation is this?', items: [
     { src: 'Summer 2024 Q3a, first phrase', text: '“The keyboard needs to be assembled by placing the switches in their proper positions and then pushing the keycaps onto them. The keyboard supports a Type-C connector and should be connected to the Type-C port on your computer.”',
       ans: ['User-end documentation'], why: ['Steps that tell the user how to put it together and connect it: user-end documentation.'] },
     { src: 'Summer 2024 Q3a, second phrase', text: '“The switches have a lifespan of 50 million keystrokes.”',
@@ -83,7 +83,10 @@ var SCENARIOS = {
     { src: 'Summer 2026 Q3a, second document', text: 'The development team also prepares a visual representation showing how the user interface, application server, database, and authentication service are organized and interact.',
       ans: ['Architectural documentation'], why: ['A picture of the major components and how they interact: architectural documentation.'] },
     { src: 'Practice (written for this guide)', text: '“Call connectDevice() with a valid token. It returns the device ID, or error 401 if the token has expired.”',
-      ans: ['Technical documentation'], why: ['It explains how a function behaves, for a developer: technical documentation.'] },
+      ans: ['Technical documentation'], why: ['It explains how a function behaves, for a developer: technical documentation.'] }
+  ] },
+
+  req: { title: 'Requirements', multi: false, opts: ['Functional requirement', 'Non-functional requirement'], ask: 'Choose the right answer.', items: [
     { src: 'Practice: functional or non-functional', text: '“A registered customer shall be able to reset a forgotten password by email.”', opts: ['Functional requirement', 'Non-functional requirement'],
       ans: ['Functional requirement'], why: ['It says what the system does (a feature). Non-functional requirements say how well: speed, security, usability.'] },
     { src: 'Practice: functional or non-functional', text: '“Every page must load in under two seconds for 1,000 simultaneous users.”', opts: ['Functional requirement', 'Non-functional requirement'],
@@ -135,5 +138,5 @@ var SCENARIOS = {
     { src: 'Slide: RPC', text: 'The client calls getTotal(42) as if it were a local function. The method name and arguments define the request, and the work runs on a remote machine.', ans: ['RPC'], why: ['A named operation called on a remote machine like a local function: RPC.'] }
   ] }
 };
-SCENARIOS.mix = { title: 'Mixed practice', multi: false, mix: ['models', 'xp', 'scrum', 'docs', 'attacks', 'principles'] };
+SCENARIOS.mix = { title: 'Mixed practice', multi: false, mix: ['models', 'xp', 'scrum', 'req', 'attacks', 'principles'] };
 SCENARIOS.secmix = { title: 'Security practice', multi: false, mix: ['attacks', 'principles'] };
